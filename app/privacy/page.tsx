@@ -6,11 +6,11 @@ import { site } from '@/lib/site';
 /**
  * ⚠️ LAWYER REVIEW REQUIRED BEFORE LAUNCH.
  *
- * What follows is an accurate description of what THIS WEBSITE does, which is
- * very little: it is statically generated, sets no cookies and runs no analytics.
- * It has one form, on /book-consultation, described below. That is unusual and
- * worth stating plainly — it is verifiable by anyone who opens dev tools, and this
- * audience has good reason to be suspicious.
+ * What follows is an accurate description of what THIS WEBSITE does. It is
+ * statically generated and carries one tracker: the Meta pixel, added on the
+ * owner's decision of 14 Dec 2026 (components/MetaPixel.tsx). It has one form, on
+ * /book-consultation, described below. Keep this page and that component in step:
+ * until that date the page truthfully promised no cookies and no pixels.
  *
  * What it does NOT cover, and a lawyer must supply:
  *   • how the firm handles client data once someone becomes a client (passports,
@@ -29,7 +29,7 @@ import { site } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Privacy',
   description:
-    'What this website collects (almost nothing), and what happens to your information when you contact us.',
+    'What this website collects, how we use the Meta pixel, and what happens to your information when you contact us.',
   alternates: { canonical: '/privacy' },
   robots: { index: true, follow: true },
 };
@@ -40,7 +40,7 @@ export default function PrivacyPage() {
       <PageHero
         eyebrow="Privacy"
         title="Privacy"
-        subtitle="Short version: reading this website collects nothing about you. If you fill in our form or message us, we receive what you send. Here is the longer version."
+        subtitle="Short version: we use the Meta (Facebook) pixel to measure our advertising, so Meta learns which of our pages you visit. If you fill in our form or message us, we receive what you send. Here is the longer version."
       />
 
       <Prose>
@@ -51,13 +51,47 @@ export default function PrivacyPage() {
 
         <h2>What this website collects</h2>
         <p>
-          If you are only reading it, nothing. There are no cookies, no analytics, no tracking pixels
-          and no advertising scripts. We do not know you visited. If you choose the light or dark
-          theme, that choice is saved in your own browser and is not sent to us.
+          We advertise on Facebook and Instagram, and this website carries one tracking tool: the
+          Meta pixel. When you open a page, it tells Meta which page you opened and when, along with
+          your IP address and details of your browser and device. It also tells Meta when you tap a
+          WhatsApp or phone link, and when you send our consultation form. It sets cookies in your
+          browser to recognise you on your next visit.
         </p>
         <p>
-          You do not have to take our word for that — open your browser’s developer tools and look.
-          It is one of the few claims on any immigration website you can check in ten seconds.
+          Meta can match this to your Facebook or Instagram account. We use it to see which adverts
+          work and to show our adverts to people who may need us. We see totals, not a list of who
+          visited. Meta also uses the information under{' '}
+          <a
+            href="https://www.facebook.com/privacy/policy/"
+            className="link-underline font-semibold text-accent-500"
+            rel="noopener nofollow"
+            target="_blank"
+          >
+            its own privacy policy
+          </a>
+          .
+        </p>
+        <p>
+          What you type into our form is <strong className="text-ink-900">not</strong> sent to Meta by
+          the pixel: not your name, your number or your situation.
+        </p>
+        <p>
+          You can refuse it. Blocking cookies in your browser or using a tracker blocker stops it, and
+          this website works just the same. You can also limit how Meta uses activity from other
+          websites in the{' '}
+          <a
+            href="https://accountscenter.facebook.com/info_and_permissions/off_facebook_activity/"
+            className="link-underline font-semibold text-accent-500"
+            rel="noopener nofollow"
+            target="_blank"
+          >
+            settings of your Facebook or Instagram account
+          </a>
+          .
+        </p>
+        <p>
+          We use no other analytics or advertising tools. If you choose the light or dark theme, that
+          choice is saved in your own browser and is not sent to us.
         </p>
         <p>
           Our hosting provider keeps ordinary server logs, as every web host does. We do not use them
@@ -134,6 +168,15 @@ export default function PrivacyPage() {
           Meta carries the messages; what happens to them afterwards is on us.
         </p>
 
+        <h2>If one of our adverts brought you to us</h2>
+        <p>
+          When you reach us through an advert on Facebook or Instagram, we tell Meta how far it went:
+          that we received your enquiry, that you may qualify, or that you became a client. This helps
+          our adverts reach people we can actually help. We send Meta its own reference number for
+          your click or form, the step, and the time. We do not send your name, your phone number,
+          your documents or what you paid.
+        </p>
+
         <h2>What we will never ask you for here</h2>
         <p>
           Your CNIC or passport, to book a meeting. No legitimate firm needs your identity documents
@@ -172,9 +215,10 @@ export default function PrivacyPage() {
           firm knowingly and repeatedly serves real UK-resident clients — and no example in
           either guidance squarely addresses that middle case. GENUINE JUDGMENT CALL.
 
-          Note the site's zero-tracking design also closes the Art. 3(2)(b) monitoring
-          route: no analytics, no pixels, nothing observing UK visitors' behaviour. That
-          hook cannot be triggered by a page that does not watch anybody.
+          CHANGED 14 Dec 2026: the site now loads the Meta pixel for every visitor, with no
+          consent prompt. Until then its zero-tracking design closed the Art. 3(2)(b)
+          monitoring route; it no longer does, and UK/EU cookie rules (PECR / ePrivacy)
+          ask for consent before such a script runs. FOR COUNSEL to weigh.
 
           If in scope, Art. 27 requires a UK representative in writing. Its exemption is
           CONJUNCTIVE — occasional AND not large-scale Art. 9/Art. 10 data AND unlikely to

@@ -9,6 +9,7 @@ import { StructuredData } from '@/components/StructuredData';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SocialIcon } from '@/components/SocialIcon';
 import { RelatedGuides } from '@/components/RelatedGuides';
+import { MetaPixel } from '@/components/MetaPixel';
 import { getWhatsAppChannel } from '@/lib/wa-channel';
 
 /* Premium type pairing: Fraunces (a modern, high-contrast serif) for display,
@@ -200,6 +201,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             </div>
           </div>
         </footer>
+        <MetaPixel />
       </body>
     </html>
   );

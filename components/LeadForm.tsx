@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { trackLead } from '@/components/MetaPixel';
 
 /**
  * The website enquiry form.
@@ -139,6 +140,7 @@ export function LeadForm({ page = 'contact' }: { page?: string }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
+      if (res.ok) trackLead();
       setStatus(res.ok ? 'sent' : 'error');
     } catch {
       setStatus('error');
