@@ -12,7 +12,9 @@ import {
   CTASection,
   Prose,
   Icon,
+  ShortAnswer,
 } from '@/components/ui';
+import { CompareTable } from '@/components/CompareTable';
 import { ReviewedBy } from '@/components/ReviewedBy';
 import { SERVICE } from '@/lib/site';
 
@@ -151,13 +153,20 @@ export default function JudicialReviewPage() {
           <span aria-hidden="true">→</span>
         </Link>
       </PageHero>
+      <ShortAnswer question="What is judicial review of a Canadian visa refusal?">
+        Judicial review asks the Federal Court whether an officer’s decision was reasonable and
+        fair. It is not a new application and does not grant a visa. If it succeeds, the case
+        usually goes back to a different officer. The Act allows 15 days to file for a matter
+        arising in Canada and 60 days for one arising outside.
+      </ShortAnswer>
       <OnThisPage path="/refusals/judicial-review" />
 
       {/* ===================== WHAT IT IS ===================== */}
       <Section tone="paper">
         <SectionHeading
           eyebrow="The remedy, plainly"
-          title="What judicial review actually is"
+          title="What is judicial review?"
+          id="what-judicial-review-actually-is"
         />
         <Prose>
           <p>
@@ -187,7 +196,8 @@ export default function JudicialReviewPage() {
       <Section tone="alt">
         <SectionHeading
           eyebrow="Four things to be clear about"
-          title="What the Federal Court will and will not do"
+          title="What can the Federal Court do about a visa refusal?"
+          id="what-the-federal-court-will-and-will-not-do"
           subtitle="These are the points most often misunderstood before people reach counsel — and misunderstanding them is what makes this route feel like a disappointment even when it succeeds."
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -219,7 +229,7 @@ export default function JudicialReviewPage() {
       <Section tone="paper">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <SectionHeading eyebrow="The first gate" title="Leave: permission to be heard at all" />
+            <SectionHeading eyebrow="The first gate" title="What is leave, and why do you need it?" id="leave-permission-to-be-heard-at-all" />
             <Prose>
               <p>
                 Immigration matters do not proceed straight to a hearing. The Act requires you to
@@ -241,7 +251,7 @@ export default function JudicialReviewPage() {
           </div>
 
           <div>
-            <SectionHeading eyebrow="The second gate" title="Time, and why it is already running" />
+            <SectionHeading eyebrow="The second gate" title="How long do you have to apply for judicial review?" id="time-and-why-it-is-already-running" />
             <div className="mt-6 space-y-4 text-ink-600 text-pretty leading-relaxed">
               <p>
                 The Act sets a filing period for the application for leave, and it is short:{' '}
@@ -283,7 +293,8 @@ export default function JudicialReviewPage() {
       <Section tone="alt">
         <SectionHeading
           eyebrow="The sequence"
-          title="How a judicial review runs"
+          title="How does judicial review work, step by step?"
+          id="how-a-judicial-review-runs"
           subtitle="Each stage is a filter, and many applications stop before the last one."
         />
         <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -343,7 +354,17 @@ export default function JudicialReviewPage() {
 
       {/* ===================== WHO IT DOES NOT SUIT ===================== */}
       <Section tone="alt">
-        <SectionHeading eyebrow="Being honest about fit" title="Who judicial review does not suit" />
+        <SectionHeading eyebrow="Being honest about fit" title="Who does judicial review not suit?" id="who-judicial-review-does-not-suit" />
+        <CompareTable
+          caption="Judicial review and a fresh application compared"
+          columns={['', 'Judicial review', 'Fresh application']}
+          rows={[
+            { label: 'What is looked at', cells: ['Whether the decision was reasonable and the process fair', 'Your application, assessed again by an officer'] },
+            { label: 'New evidence', cells: ['Generally not allowed. The argument uses the record the officer had', 'Yes. You can fix the weakness and add evidence'] },
+            { label: 'If it goes well', cells: ['The refusal is set aside and the file goes back for a new decision', 'An officer approves the new application'] },
+            { label: 'When it fits', cells: ['The decision itself was flawed', 'The file was thin or poorly documented'] },
+          ]}
+        />
         <div className="mt-8">
           <Callout title="For most refusals, this is not the answer">
             <p>
@@ -389,7 +410,8 @@ export default function JudicialReviewPage() {
       <Section tone="paper">
         <SectionHeading
           eyebrow="Who can act for you"
-          title="This is a lawyer’s work, and we are not pretending otherwise"
+          title="Who can represent you in the Federal Court?"
+          id="this-is-a-lawyers-work-and-we-are-not-pretending-otherwise"
         />
         <Prose>
           <p>

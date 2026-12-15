@@ -71,8 +71,30 @@ const LEGACY_REDIRECTS = [
  */
 
 /** @type {import('next').NextConfig} */
+/**
+ * Security headers on every response (batch 31, 15 Dec 2026).
+ *
+ * The content policy is deliberately narrow: it stops other sites framing our
+ * pages, plug-ins and a changed <base>, and says nothing about scripts. A script
+ * policy would have to allow the Meta pixel, YouTube and Next's inline scripts, and
+ * a mistake there would silently break the pixel or the consultation form.
+ *
+ * HSTS covers this host only. `includeSubDomains` is left out because nobody has
+ * checked that every subdomain answers over HTTPS, and browsers remember the rule
+ * for as long as max-age says (180 days).
+ */
+const SECURITY_HEADERS = [
+  { key: 'Strict-Transport-Security', value: 'max-age=15552000' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+  { key: 'Content-Security-Policy', value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'" },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+];
+
 const nextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
   // NOTE: `output: 'standalone'` was removed. Railway builds this with Railpack
   // (there is no Dockerfile) and starts it with `next start`, which warns and
   // misbehaves under standalone output — the runtime served a stale build. If a
@@ -89,6 +111,7 @@ const nextConfig = {
         source: '/:path*',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400' },
+          ...SECURITY_HEADERS,
         ],
       },
     ];

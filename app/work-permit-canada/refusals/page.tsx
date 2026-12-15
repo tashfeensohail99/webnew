@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { PageHero, Section, SectionHeading, FeatureCard, Callout, FAQ, CTASection, Icon, type IconName } from '@/components/ui';
+import { PageHero, Section, SectionHeading, FeatureCard, Callout, FAQ, CTASection, Icon, type IconName, ShortAnswer } from '@/components/ui';
+import { CompareTable } from '@/components/CompareTable';
 import { ReviewedBy } from '@/components/ReviewedBy';
 import { SERVICE } from '@/lib/site';
 
@@ -139,12 +140,19 @@ export default function C11RefusalsPage() {
           What a C11 plan needs
         </Link>
       </PageHero>
+      <ShortAnswer question="Why are C11 work permits refused?">
+        A C11 decision turns on six rules: significant benefit to Canada, a credible start-up plan,
+        separate and traceable funds, an intention to leave, ability to do the work, and control of
+        at least 51% of the business. The letter names the ground. The officer’s notes usually show
+        what was actually found.
+      </ShortAnswer>
 
       {/* ===================== THE REASONS ===================== */}
       <Section tone="paper">
         <SectionHeading
           eyebrow="The grounds"
-          title="The six rules a C11 decision turns on"
+          title="What are the reasons a C11 work permit is refused?"
+          id="the-six-rules-a-c11-decision-turns-on"
           subtitle={
             <>
               From the Immigration and Refugee Protection Regulations and IRCC’s{' '}
@@ -188,7 +196,8 @@ export default function C11RefusalsPage() {
       <Section tone="alt">
         <SectionHeading
           eyebrow="After a refusal"
-          title="Four ways forward after a C11 refusal"
+          title="What can you do after a C11 refusal?"
+          id="four-ways-forward-after-a-c11-refusal"
           subtitle="Which one fits depends on which rule your application failed — and on whether the officer got it wrong or the file was weak."
         />
         <div className="mt-12 grid gap-6 md:grid-cols-2">
@@ -198,6 +207,16 @@ export default function C11RefusalsPage() {
             </FeatureCard>
           ))}
         </div>
+        <CompareTable
+          caption="Options after a C11 work permit refusal"
+          columns={['Option', 'When it fits', 'What to know']}
+          rows={[
+            { label: 'Read the officer’s notes', cells: ['Straight away, alongside any other step', 'A decision note now comes with most refusals. A court deadline keeps running while you wait for anything more'] },
+            { label: 'Re-apply', cells: ['You can say in one sentence what went wrong, and the new file answers it', 'IRCC lets you apply again at any time unless your letter says otherwise'] },
+            { label: 'Reconsideration', cells: ['The officer made a clear mistake, such as overlooking a document', 'It is not a second chance to argue the same file'] },
+            { label: 'Judicial review', cells: ['The decision was unreasonable or unfair', 'The Act allows 15 days for a matter arising in Canada and 60 days for one arising outside, after the day you are notified'] },
+          ]}
+        />
         <p className="mx-auto mt-10 max-w-3xl text-center text-ink-600 text-pretty">
           If your real goal is to settle in Canada, see{' '}
           <Link href="/business-immigration" className="font-semibold text-accent-500 link-underline">

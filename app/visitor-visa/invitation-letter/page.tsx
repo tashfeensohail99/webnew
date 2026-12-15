@@ -11,7 +11,9 @@ import {
   CTASection,
   Prose,
   Icon,
+  ShortAnswer,
 } from '@/components/ui';
+import { CompareTable } from '@/components/CompareTable';
 import { ReviewedBy } from '@/components/ReviewedBy';
 import { SERVICE } from '@/lib/site';
 
@@ -145,13 +147,20 @@ export default function InvitationLetterPage() {
           <span aria-hidden="true">→</span>
         </Link>
       </PageHero>
+      <ShortAnswer question="Do you need an invitation letter for a Canadian visitor visa?">
+        No. An invitation letter is supporting evidence, not a requirement, and it does not
+        guarantee a visa. If you have a genuine host, a useful letter says who they are, who you
+        are, why you are visiting, how long you will stay and who pays. The officer still decides on
+        your own circumstances.
+      </ShortAnswer>
       <OnThisPage path="/visitor-visa/invitation-letter" />
 
       {/* ===================== WHAT IT IS ===================== */}
       <Section tone="paper">
         <SectionHeading
           eyebrow="Plainly"
-          title="What an invitation letter actually is"
+          title="What is an invitation letter for a Canada visa?"
+          id="what-an-invitation-letter-actually-is"
         />
         <Prose>
           <p>
@@ -184,7 +193,8 @@ export default function InvitationLetterPage() {
       <Section tone="alt">
         <SectionHeading
           eyebrow="Four common misunderstandings"
-          title="What an invitation letter is not"
+          title="What can an invitation letter not do?"
+          id="what-an-invitation-letter-is-not"
           subtitle="Each of these comes up often enough in consultations that it is worth stating directly."
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -195,6 +205,16 @@ export default function InvitationLetterPage() {
           ))}
         </div>
 
+        <CompareTable
+          caption="What the host shows and what you show"
+          columns={['What the officer needs to know', 'Who has to show it', 'What helps']}
+          rows={[
+            { label: 'Who is inviting you', cells: ['Your host', 'Name, address and status in Canada, with a copy of a document proving that status'] },
+            { label: 'Why you are coming, and for how long', cells: ['Both of you, and the answers must match', 'The letter and your own application giving the same purpose and dates'] },
+            { label: 'Who is paying', cells: ['Whoever is paying', 'Documents consistent with the support claimed'] },
+            { label: 'Whether you will leave Canada on time', cells: ['You, not your host', 'Employment, business, property, dependants, and earlier trips you returned from'] },
+          ]}
+        />
         <div className="mt-10">
           <Callout title="The letter cannot fix a weak application">
             <p>
@@ -217,7 +237,8 @@ export default function InvitationLetterPage() {
       <Section tone="paper">
         <SectionHeading
           eyebrow="If you are writing one"
-          title="What a useful letter contains"
+          title="What should an invitation letter include?"
+          id="what-a-useful-letter-contains"
           subtitle="Six things, stated accurately. Length is not the point — a short letter that matches the rest of the file beats a long one that does not."
         />
         <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -264,7 +285,7 @@ export default function InvitationLetterPage() {
           </div>
 
           <div>
-            <SectionHeading eyebrow="What the host is showing" title="What the host should be able to show" />
+            <SectionHeading eyebrow="What the host is showing" title="What should the host be able to show?" id="what-the-host-should-be-able-to-show" />
             <ul className="mt-6 space-y-4">
               {[
                 ['Status in Canada', 'Evidence of citizenship, permanent residence, or the temporary status the host actually holds.'],
@@ -334,7 +355,7 @@ export default function InvitationLetterPage() {
 
       {/* ===================== WHO IT DOES NOT SUIT ===================== */}
       <Section tone="alt">
-        <SectionHeading eyebrow="Being honest about fit" title="When an invitation letter is the wrong focus" />
+        <SectionHeading eyebrow="Being honest about fit" title="When is an invitation letter the wrong focus?" id="when-an-invitation-letter-is-the-wrong-focus" />
         <div className="mt-8">
           <Callout title="If the letter is the strongest part of your file, you have a problem">
             <p>
@@ -394,7 +415,7 @@ export default function InvitationLetterPage() {
 
       {/* ===================== SAMPLE LAYOUT ===================== */}
       <Section tone="alt">
-        <SectionHeading eyebrow="A simple layout" title="How the letter can be set out" />
+        <SectionHeading eyebrow="A simple layout" title="How do you write an invitation letter for a Canada visa?" id="how-the-letter-can-be-set-out" />
         <Prose>
           <p>
             IRCC says this information is only a guide and that the host must write the letter

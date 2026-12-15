@@ -11,7 +11,9 @@ import {
   CTASection,
   Prose,
   Icon,
+  ShortAnswer,
 } from '@/components/ui';
+import { CompareTable } from '@/components/CompareTable';
 import { ReviewedBy } from '@/components/ReviewedBy';
 
 /**
@@ -157,13 +159,20 @@ export default function ManitobaPnpPage() {
           <span aria-hidden="true">→</span>
         </Link>
       </PageHero>
+      <ShortAnswer question="How does the Manitoba Provincial Nominee Program work?">
+        Manitoba runs a points-ranked pool. You submit an expression of interest and, if the
+        province selects you, it sends a Letter of Advice to Apply. You then file a full provincial
+        application. If Manitoba nominates you, IRCC decides separately on permanent residence. Real
+        ties to Manitoba carry weight in how the province selects.
+      </ShortAnswer>
       <OnThisPage path="/pnp/manitoba" />
 
       {/* ===================== WHAT MANITOBA WANTS ===================== */}
       <Section tone="paper">
         <SectionHeading
           eyebrow="Start here"
-          title="What Manitoba is looking for"
+          title="What does Manitoba look for?"
+          id="what-manitoba-is-looking-for"
         />
         <Prose>
           <p>
@@ -196,7 +205,8 @@ export default function ManitobaPnpPage() {
       <Section tone="alt">
         <SectionHeading
           eyebrow="The machinery"
-          title="How a provincial nomination actually works"
+          title="How does a Manitoba nomination work?"
+          id="how-a-provincial-nomination-actually-works"
           subtitle="Two governments, two separate decisions. Understanding the split explains most of what confuses people about PNPs."
         />
         <Prose>
@@ -224,8 +234,8 @@ export default function ManitobaPnpPage() {
             knows: the province decides when it draws and how deep it goes.
           </p>
           <p>
-            For someone in Pakistan, the draws matter more than the score. In its two most recent
-            draws, on 22 October and 5 November 2026, Manitoba considered Skilled Worker Overseas
+            For someone in Pakistan, the draws matter more than the score. In all four of
+            its draws from 22 October to 3 December 2026, Manitoba considered Skilled Worker Overseas
             profiles only where the candidate declared a direct invitation from the province under a
             strategic recruitment initiative. Being in the pool may not be enough, however high you
             score. The pathway also requires an established connection to Manitoba: family or friends
@@ -280,7 +290,8 @@ export default function ManitobaPnpPage() {
       <Section tone="paper">
         <SectionHeading
           eyebrow="Categories, not a current list"
-          title="The kinds of stream Manitoba runs"
+          title="What kinds of stream does the Manitoba PNP have?"
+          id="the-kinds-of-stream-manitoba-runs"
           subtitle="Names and criteria change. The underlying categories are stable, and knowing which one you plausibly fall into is the useful part."
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -313,7 +324,8 @@ export default function ManitobaPnpPage() {
       <Section tone="alt">
         <SectionHeading
           eyebrow="The sequence"
-          title="How the Manitoba PNP process runs"
+          title="How do you apply to the Manitoba PNP?"
+          id="how-the-manitoba-pnp-process-runs"
           subtitle="You have no provincial application at all until the province invites you to file one."
         />
         <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -327,6 +339,16 @@ export default function ManitobaPnpPage() {
             </li>
           ))}
         </ol>
+        <CompareTable
+          caption="Stages of the Manitoba PNP and who decides each"
+          columns={['Stage', 'Who decides', 'What it means']}
+          rows={[
+            { label: 'Expression of interest', cells: ['Nobody yet. You submit it', 'A scored profile in a pool, not an application'] },
+            { label: 'Letter of Advice to Apply', cells: ['Manitoba', 'An invitation to file the full provincial application'] },
+            { label: 'Nomination', cells: ['Manitoba', 'The province wants you. It is not a visa or permanent residence'] },
+            { label: 'Permanent residence', cells: ['IRCC', 'A separate federal decision, which can still be a refusal'] },
+          ]}
+        />
       </Section>
 
       {/* ===================== WHAT GOES WRONG ===================== */}
@@ -376,7 +398,7 @@ export default function ManitobaPnpPage() {
 
       {/* ===================== WHO IT DOES NOT SUIT ===================== */}
       <Section tone="alt">
-        <SectionHeading eyebrow="Being honest about fit" title="Who the Manitoba PNP does not suit" />
+        <SectionHeading eyebrow="Being honest about fit" title="Who does the Manitoba PNP not suit?" id="who-the-manitoba-pnp-does-not-suit" />
         <div className="mt-8">
           <Callout title="If you have no real link to Manitoba, this is probably not your route">
             <p>

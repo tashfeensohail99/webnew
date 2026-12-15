@@ -413,11 +413,12 @@ export const FACTS: Record<string, Fact> = {
   caManitobaStreams: {
     id: 'ca.pnp.mb-streams',
     claim:
-      'Manitoba lists three streams: Skilled Worker (Skilled Worker in Manitoba, Skilled Worker Overseas), International Education and Business Investor. In draws #282 (22 October 2026) and #283 (5 November 2026), Skilled Worker Overseas profiles were considered only where the candidate declared a direct invitation under a strategic recruitment initiative.',
+      'Manitoba lists three streams: Skilled Worker (Skilled Worker in Manitoba, Skilled Worker Overseas), International Education and Business Investor. In draws #282 to #285 (22 October, 5 and 19 November and 3 December 2026), Skilled Worker Overseas profiles were considered only where the candidate declared a direct invitation under a strategic recruitment initiative.',
     provenance: 'primary',
-    source: 'Manitoba Immigration, Expression of Interest draws #282 and #283',
+    source: 'Manitoba Immigration, Expression of Interest draws #282 to #285',
     sourceUrl: 'https://immigratemanitoba.com/draws/',
     checked: '2026-11-08',
+    note: 'The stream list was read on 8 November 2026. The draws were re-read on 15 December 2026.',
   },
   caNovaScotiaStreams: {
     id: 'ca.pnp.ns-streams',

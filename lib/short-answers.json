@@ -28,12 +28,24 @@
   "question": "How do I apply for a Denmark visit visa from Pakistan, and why are so many refused?"
  },
  {
+  "path": "/express-entry/category-based-draws",
+  "question": "What are category-based Express Entry draws?"
+ },
+ {
   "path": "/express-entry/credential-assessment",
   "question": "How do I get my Pakistani degree assessed for Canada, and will my two-year BA or BSc count?"
  },
  {
   "path": "/express-entry/noc-codes",
   "question": "Which NOC code is my job in Pakistan, and why does it matter?"
+ },
+ {
+  "path": "/pnp",
+  "question": "What is a Provincial Nominee Program (PNP)?"
+ },
+ {
+  "path": "/pnp/manitoba",
+  "question": "How does the Manitoba Provincial Nominee Program work?"
  },
  {
   "path": "/pnp/new-brunswick",
@@ -52,8 +64,16 @@
   "question": "How does the Ontario Immigrant Nominee Program work for applicants from Pakistan?"
  },
  {
+  "path": "/pnp/prince-edward-island",
+  "question": "How does the PEI Provincial Nominee Program work?"
+ },
+ {
   "path": "/refusals/gcms-notes",
   "question": "What are GCMS notes, and should I order them after a refusal?"
+ },
+ {
+  "path": "/refusals/judicial-review",
+  "question": "What is judicial review of a Canadian visa refusal?"
  },
  {
   "path": "/refusals/reconsideration",
@@ -66,6 +86,10 @@
  {
   "path": "/study-in-canada/designated-learning-institutions",
   "question": "What is a designated learning institution, and why does it matter?"
+ },
+ {
+  "path": "/study-in-canada/proof-of-funds",
+  "question": "What counts as proof of funds for a Canadian study permit?"
  },
  {
   "path": "/study-in-canada/provincial-attestation-letter",
@@ -88,6 +112,10 @@
   "question": "How much bank balance do I need for a Canada visit visa from Pakistan?"
  },
  {
+  "path": "/visitor-visa/invitation-letter",
+  "question": "Do you need an invitation letter for a Canadian visitor visa?"
+ },
+ {
   "path": "/work-permit-canada",
   "question": "What is the C11 work permit, and who qualifies?"
  },
@@ -96,11 +124,23 @@
   "question": "What does a C11 business plan need to show?"
  },
  {
+  "path": "/work-permit-canada/refusals",
+  "question": "Why are C11 work permits refused?"
+ },
+ {
+  "path": "/work-permits/bridging-open-work-permit",
+  "question": "What is a bridging open work permit, and who can get one?"
+ },
+ {
   "path": "/work-permits/caregivers",
   "question": "How do I get a caregiver work permit for Canada?"
  },
  {
   "path": "/work-permits/international-experience-canada",
   "question": "Can Pakistani citizens apply for IEC?"
+ },
+ {
+  "path": "/work-permits/lmia-exempt",
+  "question": "Which Canadian work permits do not need an LMIA?"
  }
 ]

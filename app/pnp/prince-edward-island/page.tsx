@@ -11,7 +11,9 @@ import {
   CTASection,
   Prose,
   Icon,
+  ShortAnswer,
 } from '@/components/ui';
+import { CompareTable } from '@/components/CompareTable';
 import { ReviewedBy } from '@/components/ReviewedBy';
 
 /**
@@ -174,13 +176,20 @@ export default function PeiPnpPage() {
           <span aria-hidden="true">→</span>
         </Link>
       </PageHero>
+      <ShortAnswer question="How does the PEI Provincial Nominee Program work?">
+        For its main routes, you register an expression of interest and Prince Edward Island invites
+        selected profiles to apply. If the province nominates you, you then apply to IRCC, which
+        makes the final decision on permanent residence. PEI leans towards people with an Island
+        employer and a genuine intention to live there.
+      </ShortAnswer>
       <OnThisPage path="/pnp/prince-edward-island" />
 
       {/* ===================== WHAT A NOMINATION IS ===================== */}
       <Section tone="paper">
         <SectionHeading
           eyebrow="What this actually is"
-          title="A nomination is a province’s endorsement, not permanent residence"
+          title="Is a PEI nomination the same as permanent residence?"
+          id="a-nomination-is-a-provinces-endorsement-not-permanent-residence"
         />
         <Prose>
           <p>
@@ -212,7 +221,8 @@ export default function PeiPnpPage() {
       <Section tone="alt">
         <SectionHeading
           eyebrow="The province’s point of view"
-          title="What Prince Edward Island is generally looking for"
+          title="What does Prince Edward Island look for?"
+          id="what-prince-edward-island-is-generally-looking-for"
           subtitle="Not a checklist of criteria — those change. The underlying logic, which does not."
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -228,7 +238,8 @@ export default function PeiPnpPage() {
       <Section tone="paper">
         <SectionHeading
           eyebrow="Categories, not a list"
-          title="The kinds of stream Prince Edward Island runs"
+          title="What kinds of stream does the PEI PNP have?"
+          id="the-kinds-of-stream-prince-edward-island-runs"
           subtitle="We do not list PEI’s current streams here. The province publishes them on its own site, and that is the version to rely on. These are the recurring shapes."
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -281,7 +292,8 @@ export default function PeiPnpPage() {
       <Section tone="alt">
         <SectionHeading
           eyebrow="The sequence"
-          title="How the PEI PNP process runs"
+          title="How do you apply to the PEI PNP?"
+          id="how-the-pei-pnp-process-runs"
           subtitle="Some provincial routes take a direct application instead of a pool. PEI operates an expression-of-interest pool for its main routes — the structure below reflects that."
         />
         <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -303,7 +315,8 @@ export default function PeiPnpPage() {
           <div>
             <SectionHeading
               eyebrow="Two federal pathways"
-              title="Enhanced and base nomination"
+              title="What is the difference between an enhanced and a base nomination?"
+              id="enhanced-and-base-nomination"
             />
             <Prose>
               <p>
@@ -347,6 +360,16 @@ export default function PeiPnpPage() {
                 is a starting point for it.
               </p>
             </Prose>
+            <CompareTable
+              caption="Enhanced and base nominations compared"
+              columns={['', 'Enhanced nomination', 'Base nomination']}
+              rows={[
+                { label: 'Express Entry profile', cells: ['Needed. The nomination is recorded against it', 'Not needed'] },
+                { label: 'Who it is for', cells: ['People eligible for a federal Express Entry programme', 'Includes people who do not qualify for one'] },
+                { label: 'Applying for permanent residence', cells: ['Through Express Entry', 'Through the separate non-Express Entry provincial nominee route'] },
+                { label: 'What decides which one you use', cells: ['The stream, not your preference', 'The stream, not your preference'] },
+              ]}
+            />
           </div>
 
           <div>
@@ -394,7 +417,7 @@ export default function PeiPnpPage() {
 
       {/* ===================== WHO IT DOES NOT SUIT ===================== */}
       <Section tone="alt">
-        <SectionHeading eyebrow="Being honest about fit" title="Who the PEI PNP does not suit" />
+        <SectionHeading eyebrow="Being honest about fit" title="Who does the PEI PNP not suit?" id="who-the-pei-pnp-does-not-suit" />
         <div className="mt-8">
           <Callout title="If you have no intention of living in Prince Edward Island, do not apply to it">
             <p>

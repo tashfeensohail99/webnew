@@ -11,7 +11,9 @@ import {
   CTASection,
   Prose,
   Icon,
+  ShortAnswer,
 } from '@/components/ui';
+import { CompareTable } from '@/components/CompareTable';
 import { ReviewedBy } from '@/components/ReviewedBy';
 
 /**
@@ -146,13 +148,20 @@ export default function BridgingOpenWorkPermitPage() {
           <span aria-hidden="true">→</span>
         </Link>
       </PageHero>
+      <ShortAnswer question="What is a bridging open work permit, and who can get one?">
+        A bridging open work permit lets certain permanent residence applicants keep working in
+        Canada while their application is decided. You must be in Canada, be the principal applicant
+        in a covered class, hold or be able to maintain or restore worker status, and have reached
+        the processing stage IRCC sets for your class.
+      </ShortAnswer>
       <OnThisPage path="/work-permits/bridging-open-work-permit" />
 
       {/* ===================== WHAT IT IS ===================== */}
       <Section tone="paper">
         <SectionHeading
           eyebrow="The measure, plainly"
-          title="What a bridging open work permit is for"
+          title="What is a bridging open work permit for?"
+          id="what-a-bridging-open-work-permit-is-for"
         />
         <Prose>
           <p>
@@ -182,7 +191,8 @@ export default function BridgingOpenWorkPermitPage() {
       <Section tone="alt">
         <SectionHeading
           eyebrow="Four conditions, all of them"
-          title="What has to be true at the moment you apply"
+          title="Who is eligible for a bridging open work permit?"
+          id="what-has-to-be-true-at-the-moment-you-apply"
           subtitle="These are cumulative. Meeting three of the four is the same as meeting none."
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -224,7 +234,8 @@ export default function BridgingOpenWorkPermitPage() {
       <Section tone="paper">
         <SectionHeading
           eyebrow="The sequence"
-          title="How the bridge is reached, in order"
+          title="How do you get a bridging open work permit?"
+          id="how-the-bridge-is-reached-in-order"
           subtitle="The bridge does not open when you file for permanent residence. It opens at a later, defined point."
         />
         <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -246,7 +257,8 @@ export default function BridgingOpenWorkPermitPage() {
           <div>
             <SectionHeading
               eyebrow="Which applicants, as a category"
-              title="The classes the bridge is built around"
+              title="Which PR applicants can get a bridging permit, and when?"
+              id="the-classes-the-bridge-is-built-around"
             />
             <Prose>
               <p>
@@ -270,26 +282,17 @@ export default function BridgingOpenWorkPermitPage() {
               <p>
                 As of 8 November 2026, IRCC sets these stages:
               </p>
-              <ul>
-                <li>
-                  <strong>Express Entry programs, and provincial nominees through Express Entry:</strong>{' '}
-                  completeness check passed.
-                </li>
-                <li>
-                  <strong>Provincial nominees outside Express Entry:</strong> eligibility assessment
-                  passed.
-                </li>
-                <li>
-                  <strong>Quebec skilled workers and investors:</strong> completeness check passed.
-                </li>
-                <li>
-                  <strong>Caring classes, the 2019 to 2024 home care pilots and the Agri-Food Pilot:</strong>{' '}
-                  approval in principle.
-                </li>
-                <li>
-                  <strong>Home Care Worker Immigration pilots opened in 2025:</strong> not eligible.
-                </li>
-              </ul>
+              <CompareTable
+                caption="When each permanent residence class can apply for a bridging open work permit"
+                columns={['Your PR application', 'Stage it must have reached']}
+                rows={[
+                  { label: 'Express Entry programs, and provincial nominees through Express Entry', cells: ['Completeness check passed'] },
+                  { label: 'Provincial nominees outside Express Entry', cells: ['Eligibility assessment passed'] },
+                  { label: 'Quebec skilled workers and investors', cells: ['Completeness check passed'] },
+                  { label: 'Caring classes, the 2019 to 2024 home care pilots and the Agri-Food Pilot', cells: ['Approval in principle'] },
+                  { label: 'Home Care Worker Immigration pilots opened in 2025', cells: ['Not eligible'] },
+                ]}
+              />
               <p>
                 These are adjusted as pilots begin and end. Check your own class against{' '}
                 <a
@@ -306,7 +309,7 @@ export default function BridgingOpenWorkPermitPage() {
           </div>
 
           <div>
-            <SectionHeading eyebrow="Read the terms" title="Open is not always open" />
+            <SectionHeading eyebrow="Read the terms" title="Is a bridging permit always open?" id="open-is-not-always-open" />
             <ul className="mt-6 space-y-4">
               {[
                 ['Open, in the usual case', 'Not tied to one named employer, so you can generally change jobs without a fresh authorisation.'],
@@ -373,7 +376,7 @@ export default function BridgingOpenWorkPermitPage() {
 
       {/* ===================== WHO IT DOES NOT SUIT ===================== */}
       <Section tone="alt">
-        <SectionHeading eyebrow="Being honest about fit" title="Who the bridging open work permit does not help" />
+        <SectionHeading eyebrow="Being honest about fit" title="Who does a bridging open work permit not help?" id="who-the-bridging-open-work-permit-does-not-help" />
         <div className="mt-8">
           <Callout title="If you are reading this from Pakistan, this is probably not your page">
             <p>

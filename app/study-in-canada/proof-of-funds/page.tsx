@@ -11,7 +11,9 @@ import {
   CTASection,
   Prose,
   Icon,
+  ShortAnswer,
 } from '@/components/ui';
+import { CompareTable } from '@/components/CompareTable';
 import { ReviewedBy } from '@/components/ReviewedBy';
 import { SERVICE } from '@/lib/site';
 
@@ -174,13 +176,20 @@ export default function ProofOfFundsPage() {
           <span aria-hidden="true">→</span>
         </Link>
       </PageHero>
+      <ShortAnswer question="What counts as proof of funds for a Canadian study permit?">
+        An officer looks for three things: that the money exists, that you or your sponsor can
+        actually use it, and that its origin makes sense. Evidence can include bank statements over
+        several months, a Canadian account or GIC in your name, a sanctioned education loan, tuition
+        receipts, or a documented sponsor.
+      </ShortAnswer>
       <OnThisPage path="/study-in-canada/proof-of-funds" />
 
       {/* ===================== WHAT IS BEING TESTED ===================== */}
       <Section tone="paper">
         <SectionHeading
           eyebrow="The actual question"
-          title="What a visa officer is testing"
+          title="What does a visa officer check in your proof of funds?"
+          id="what-a-visa-officer-is-testing"
         />
         <Prose>
           <p>
@@ -215,7 +224,8 @@ export default function ProofOfFundsPage() {
       <Section tone="alt">
         <SectionHeading
           eyebrow="Evidence, in kind"
-          title="What actually counts as proof"
+          title="What counts as proof of funds?"
+          id="what-actually-counts-as-proof"
           subtitle="No single document is required. What matters is that the combination you submit answers all three tests without the officer having to guess."
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -248,7 +258,8 @@ export default function ProofOfFundsPage() {
           <div>
             <SectionHeading
               eyebrow="When someone else is paying"
-              title="Sponsors, and what they have to document"
+              title="What does a sponsor have to document?"
+              id="sponsors-and-what-they-have-to-document"
             />
             <Prose>
               <p>
@@ -273,7 +284,7 @@ export default function ProofOfFundsPage() {
           </div>
 
           <div>
-            <SectionHeading eyebrow="The sponsor’s file" title="Five things it has to make clear" />
+            <SectionHeading eyebrow="The sponsor’s file" title="What should the sponsor’s file make clear?" id="five-things-it-has-to-make-clear" />
             <ul className="mt-6 space-y-4">
               {SPONSOR_POINTS.map(([term, def]) => (
                 <li key={term} className="flex gap-4">
@@ -295,7 +306,8 @@ export default function ProofOfFundsPage() {
       <Section tone="alt">
         <SectionHeading
           eyebrow="The origin test"
-          title="Why a sudden large deposit reads badly"
+          title="Why is a sudden large deposit a problem?"
+          id="why-a-sudden-large-deposit-reads-badly"
         />
         <Prose>
           <p>
@@ -325,6 +337,15 @@ export default function ProofOfFundsPage() {
             is not obliged to assume the best.
           </p>
         </Prose>
+        <CompareTable
+          caption="Evidence to attach to a large recent deposit"
+          columns={['Where the money came from', 'What to attach']}
+          rows={[
+            { label: 'Sale of property', cells: ['The sale deed and the transfer record'] },
+            { label: 'A matured investment or policy', cells: ['The maturity statement'] },
+            { label: 'A gift from a relative', cells: ['The giver’s own financial evidence and a letter explaining the gift'] },
+          ]}
+        />
       </Section>
 
       {/* ===================== WHAT GOES WRONG ===================== */}
@@ -371,7 +392,7 @@ export default function ProofOfFundsPage() {
 
       {/* ===================== WHO IT DOES NOT SUIT ===================== */}
       <Section tone="alt">
-        <SectionHeading eyebrow="Being honest about fit" title="When you should not apply yet" />
+        <SectionHeading eyebrow="Being honest about fit" title="When should you wait before applying?" id="when-you-should-not-apply-yet" />
         <div className="mt-8">
           <Callout title="If the money is not genuinely yours or your sponsor’s, wait">
             <p>
@@ -418,7 +439,7 @@ export default function ProofOfFundsPage() {
 
       {/* ===================== NUMBERS AND SOURCES ===================== */}
       <Section tone="paper">
-        <SectionHeading eyebrow="Where the current figure lives" title="Amounts, and why they are not on this page" />
+        <SectionHeading eyebrow="Where the current figure lives" title="How much money do you need to show?" id="amounts-and-why-they-are-not-on-this-page" />
         <Prose>
           <p>
             IRCC sets the minimum you must show for living costs, separate from tuition and travel, and

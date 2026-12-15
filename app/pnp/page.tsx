@@ -11,7 +11,9 @@ import {
   CTASection,
   Prose,
   Icon,
+  ShortAnswer,
 } from '@/components/ui';
+import { CompareTable } from '@/components/CompareTable';
 import { ReviewedBy } from '@/components/ReviewedBy';
 
 /**
@@ -220,13 +222,20 @@ export default function PnpPage() {
           <span aria-hidden="true">→</span>
         </Link>
       </PageHero>
+      <ShortAnswer question="What is a Provincial Nominee Program (PNP)?">
+        A Provincial Nominee Program lets a Canadian province or territory choose people it wants to
+        settle there. The province nominates you, then IRCC decides separately on permanent
+        residence. Enhanced streams run through Express Entry and base streams run outside it. A
+        nomination carries real weight, but it does not guarantee permanent residence.
+      </ShortAnswer>
       <OnThisPage path="/pnp" />
 
       {/* ===================== THE TWO-GOVERNMENT STRUCTURE ===================== */}
       <Section tone="paper">
         <SectionHeading
           eyebrow="The structure"
-          title="Two governments, two separate decisions"
+          title="Who decides, the province or IRCC?"
+          id="two-governments-two-separate-decisions"
           subtitle="Almost every PNP misunderstanding comes from collapsing these into one. They are not one."
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -264,7 +273,8 @@ export default function PnpPage() {
       <Section tone="alt">
         <SectionHeading
           eyebrow="The distinction that matters most"
-          title="Enhanced versus base"
+          title="What is the difference between enhanced and base streams?"
+          id="enhanced-versus-base"
           subtitle="Same nomination. Radically different timelines. If you learn one thing on this page, learn this."
         />
 
@@ -367,6 +377,16 @@ export default function PnpPage() {
           .
         </p>
 
+        <CompareTable
+          caption="Enhanced and base streams compared"
+          columns={['', 'Enhanced stream', 'Base stream']}
+          rows={[
+            { label: 'Express Entry profile', cells: ['Required. You must already be eligible and in the pool', 'Not required'] },
+            { label: 'Effect of a nomination', cells: ['Adds more to your ranking score than any other single factor', 'No Express Entry ranking score is involved'] },
+            { label: 'Federal stage', cells: ['Runs on Express Entry’s track, generally the faster of the two', 'Runs through IRCC’s non-Express Entry process, generally slower'] },
+            { label: 'Result if approved', cells: ['Permanent residence', 'The same permanent residence'] },
+          ]}
+        />
         <div className="mt-10">
           <Callout title="Why this decides your strategy">
             <p>
@@ -384,7 +404,8 @@ export default function PnpPage() {
       <Section tone="paper">
         <SectionHeading
           eyebrow="How it runs"
-          title="From choosing a province to a decision"
+          title="How does the PNP process work, step by step?"
+          id="from-choosing-a-province-to-a-decision"
           subtitle="Six stages. The first two determine almost everything that follows."
         />
         <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -406,7 +427,8 @@ export default function PnpPage() {
           <div>
             <SectionHeading
               eyebrow="The obligation people underestimate"
-              title="You have to actually mean it"
+              title="Do you have to live in the province that nominates you?"
+              id="you-have-to-actually-mean-it"
             />
             <div className="mt-6 space-y-4 text-ink-600 text-pretty leading-relaxed">
               <p>
@@ -446,7 +468,8 @@ export default function PnpPage() {
           <div>
             <SectionHeading
               eyebrow="What provinces actually look at"
-              title="What makes intention credible"
+              title="What makes your intention to settle credible?"
+              id="what-makes-intention-credible"
             />
             <ul className="mt-6 space-y-4">
               {[
@@ -474,7 +497,8 @@ export default function PnpPage() {
       <Section tone="paper">
         <SectionHeading
           eyebrow="Being straight with you"
-          title="Who a PNP does not suit"
+          title="Who does a PNP not suit?"
+          id="who-a-pnp-does-not-suit"
         />
         <div className="mt-8">
           <Callout title="If any of these is you, say so on the call">

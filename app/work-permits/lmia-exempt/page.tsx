@@ -10,7 +10,9 @@ import {
   CTASection,
   Prose,
   Icon,
+  ShortAnswer,
 } from '@/components/ui';
+import { CompareTable } from '@/components/CompareTable';
 import { ReviewedBy } from '@/components/ReviewedBy';
 
 /**
@@ -178,12 +180,19 @@ export default function LmiaExemptPage() {
           <span aria-hidden="true">→</span>
         </Link>
       </PageHero>
+      <ShortAnswer question="Which Canadian work permits do not need an LMIA?">
+        Work permits under the International Mobility Program need no LMIA. The main families are
+        transfers within a company, free trade agreements, significant benefit to Canada, reciprocal
+        employment, business owners under C11, and permits tied to your status, such as some spousal
+        permits. You still have to prove the exemption applies to you.
+      </ShortAnswer>
 
       {/* ===================== WHAT IT IS ===================== */}
       <Section tone="paper">
         <SectionHeading
           eyebrow="The idea, plainly"
-          title="What the International Mobility Program is"
+          title="What is the International Mobility Program?"
+          id="what-the-international-mobility-program-is"
         />
         <Prose>
           <p>
@@ -224,7 +233,8 @@ export default function LmiaExemptPage() {
       <Section tone="alt">
         <SectionHeading
           eyebrow="The main families"
-          title="Where the exemptions come from"
+          title="What are the main LMIA exemptions?"
+          id="where-the-exemptions-come-from"
           subtitle="Codes get retired and renumbered. The underlying families are stable — start by working out which one, if any, describes you."
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -241,13 +251,24 @@ export default function LmiaExemptPage() {
             </FeatureCard>
           ))}
         </div>
+        <CompareTable
+          caption="LMIA-exempt permits: who needs an employer and what is examined"
+          columns={['Family', 'Do you need an employer?', 'What the officer looks at']}
+          rows={[
+            { label: 'Intra-company transfer', cells: ['Yes', 'How the two companies are related, your role, and your service abroad'] },
+            { label: 'Free trade agreement', cells: ['Yes', 'Your citizenship and your profession'] },
+            { label: 'Business owner (C11)', cells: ['No third-party employer. You are the business', 'Ownership, genuine senior control and funding'] },
+            { label: 'Status-based open permit', cells: ['No', 'Your status, not a job'] },
+          ]}
+        />
       </Section>
 
       {/* ===================== SCRUTINY ===================== */}
       <Section tone="paper">
         <SectionHeading
           eyebrow="The point people miss"
-          title="No LMIA is not less scrutiny"
+          title="Is an LMIA-exempt work permit easier to get?"
+          id="no-lmia-is-not-less-scrutiny"
         />
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <Prose>
@@ -302,7 +323,8 @@ export default function LmiaExemptPage() {
       <Section tone="alt">
         <SectionHeading
           eyebrow="How a file is built"
-          title="From exemption to decision"
+          title="How do you apply for an LMIA-exempt work permit?"
+          id="from-exemption-to-decision"
           subtitle="The order matters. In our experience the damage is usually done at step one or step two — the wrong exemption, or the right one filed under the wrong code."
         />
         <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">

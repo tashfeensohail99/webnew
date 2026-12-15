@@ -11,7 +11,9 @@ import {
   CTASection,
   Prose,
   Icon,
+  ShortAnswer,
 } from '@/components/ui';
+import { CompareTable } from '@/components/CompareTable';
 import { ReviewedBy } from '@/components/ReviewedBy';
 
 /**
@@ -118,13 +120,20 @@ export default function CategoryBasedDrawsPage() {
           <span aria-hidden="true">→</span>
         </Link>
       </PageHero>
+      <ShortAnswer question="What are category-based Express Entry draws?">
+        In a category-based draw, IRCC invites Express Entry candidates whose profiles fit a named
+        category, such as a field of work or French ability. Candidates are still ranked by CRS
+        score within that group. You cannot apply for a category or choose one: IRCC reads the
+        profile you already have in the pool.
+      </ShortAnswer>
       <OnThisPage path="/express-entry/category-based-draws" />
 
       {/* ===================== WHAT IT IS ===================== */}
       <Section tone="paper">
         <SectionHeading
           eyebrow="The mechanism, plainly"
-          title="What category-based selection actually is"
+          title="What is category-based selection in Express Entry?"
+          id="what-category-based-selection-actually-is"
         />
         <Prose>
           <p>
@@ -166,13 +175,24 @@ export default function CategoryBasedDrawsPage() {
             , or on another route entirely.
           </p>
         </Prose>
+        <CompareTable
+          caption="General and category-based rounds compared"
+          columns={['', 'General round', 'Category-based round']}
+          rows={[
+            { label: 'Who is considered', cells: ['The whole pool', 'Only profiles that meet the category’s definition'] },
+            { label: 'How candidates are ranked', cells: ['By CRS score', 'By CRS score, within that smaller group'] },
+            { label: 'Can you opt in?', cells: ['No. Being in the pool is enough', 'No. IRCC reads your existing profile'] },
+            { label: 'After an invitation', cells: ['You apply for permanent residence under your programme', 'The same application, under the same programme'] },
+          ]}
+        />
       </Section>
 
       {/* ===================== HOW A ROUND RUNS ===================== */}
       <Section tone="alt">
         <SectionHeading
           eyebrow="How a category round runs"
-          title="A filter on the pool, not a separate programme"
+          title="How does a category-based draw work?"
+          id="a-filter-on-the-pool-not-a-separate-programme"
           subtitle="Nothing here is an application you file. Every step happens to a profile you have already submitted."
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -230,7 +250,8 @@ export default function CategoryBasedDrawsPage() {
           <div>
             <SectionHeading
               eyebrow="Why it matters"
-              title="What it changes for a candidate whose score is short"
+              title="Can a category help if your CRS score is low?"
+              id="what-it-changes-for-a-candidate-whose-score-is-short"
             />
             <Prose>
               <p>
@@ -265,7 +286,7 @@ export default function CategoryBasedDrawsPage() {
           </div>
 
           <div>
-            <SectionHeading eyebrow="Before you plan around it" title="What to check honestly" />
+            <SectionHeading eyebrow="Before you plan around it" title="How do you know if you fit a category?" id="what-to-check-honestly" />
             <ul className="mt-6 space-y-4">
               {[
                 [
@@ -308,7 +329,8 @@ export default function CategoryBasedDrawsPage() {
       <Section tone="alt">
         <SectionHeading
           eyebrow="Where categories come from"
-          title="Set by the Minister, after consultation, and revisable"
+          title="Who decides the categories, and can they change?"
+          id="set-by-the-minister-after-consultation-and-revisable"
         />
         <Prose>
           <p>
@@ -410,7 +432,7 @@ export default function CategoryBasedDrawsPage() {
 
       {/* ===================== WHO IT DOES NOT SUIT ===================== */}
       <Section tone="alt">
-        <SectionHeading eyebrow="Being honest about fit" title="Who category-based draws do not help" />
+        <SectionHeading eyebrow="Being honest about fit" title="Who do category-based draws not help?" id="who-category-based-draws-do-not-help" />
         <div className="mt-8">
           <Callout title="If you are not already eligible for Express Entry, none of this applies">
             <p>

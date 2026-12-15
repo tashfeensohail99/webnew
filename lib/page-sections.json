@@ -344,23 +344,23 @@
  "/express-entry/category-based-draws": [
   {
    "id": "what-category-based-selection-actually-is",
-   "label": "What category-based selection actually is"
+   "label": "What is category-based selection in Express Entry?"
   },
   {
    "id": "a-filter-on-the-pool-not-a-separate-programme",
-   "label": "A filter on the pool, not a separate programme"
+   "label": "How does a category-based draw work?"
   },
   {
    "id": "what-it-changes-for-a-candidate-whose-score-is-short",
-   "label": "What it changes for a candidate whose score is short"
+   "label": "Can a category help if your CRS score is low?"
   },
   {
    "id": "what-to-check-honestly",
-   "label": "What to check honestly"
+   "label": "How do you know if you fit a category?"
   },
   {
    "id": "set-by-the-minister-after-consultation-and-revisable",
-   "label": "Set by the Minister, after consultation, and revisable"
+   "label": "Who decides the categories, and can they change?"
   },
   {
    "id": "where-category-based-applications-fail",
@@ -368,7 +368,7 @@
   },
   {
    "id": "who-category-based-draws-do-not-help",
-   "label": "Who category-based draws do not help"
+   "label": "Who do category-based draws not help?"
   },
   {
    "id": "questions-about-category-based-draws",
@@ -792,19 +792,19 @@
  "/pnp/manitoba": [
   {
    "id": "what-manitoba-is-looking-for",
-   "label": "What Manitoba is looking for"
+   "label": "What does Manitoba look for?"
   },
   {
    "id": "how-a-provincial-nomination-actually-works",
-   "label": "How a provincial nomination actually works"
+   "label": "How does a Manitoba nomination work?"
   },
   {
    "id": "the-kinds-of-stream-manitoba-runs",
-   "label": "The kinds of stream Manitoba runs"
+   "label": "What kinds of stream does the Manitoba PNP have?"
   },
   {
    "id": "how-the-manitoba-pnp-process-runs",
-   "label": "How the Manitoba PNP process runs"
+   "label": "How do you apply to the Manitoba PNP?"
   },
   {
    "id": "where-manitoba-pnp-applications-go-wrong",
@@ -812,7 +812,7 @@
   },
   {
    "id": "who-the-manitoba-pnp-does-not-suit",
-   "label": "Who the Manitoba PNP does not suit"
+   "label": "Who does the Manitoba PNP not suit?"
   },
   {
    "id": "streams-scores-fees-and-timelines",
@@ -986,27 +986,27 @@
  "/pnp": [
   {
    "id": "two-governments-two-separate-decisions",
-   "label": "Two governments, two separate decisions"
+   "label": "Who decides, the province or IRCC?"
   },
   {
    "id": "enhanced-versus-base",
-   "label": "Enhanced versus base"
+   "label": "What is the difference between enhanced and base streams?"
   },
   {
    "id": "from-choosing-a-province-to-a-decision",
-   "label": "From choosing a province to a decision"
+   "label": "How does the PNP process work, step by step?"
   },
   {
    "id": "you-have-to-actually-mean-it",
-   "label": "You have to actually mean it"
+   "label": "Do you have to live in the province that nominates you?"
   },
   {
    "id": "what-makes-intention-credible",
-   "label": "What makes intention credible"
+   "label": "What makes your intention to settle credible?"
   },
   {
    "id": "who-a-pnp-does-not-suit",
-   "label": "Who a PNP does not suit"
+   "label": "Who does a PNP not suit?"
   },
   {
    "id": "our-guide-to-each-provinces-program",
@@ -1020,23 +1020,23 @@
  "/pnp/prince-edward-island": [
   {
    "id": "a-nomination-is-a-provinces-endorsement-not-permanent-residence",
-   "label": "A nomination is a province’s endorsement, not permanent residence"
+   "label": "Is a PEI nomination the same as permanent residence?"
   },
   {
    "id": "what-prince-edward-island-is-generally-looking-for",
-   "label": "What Prince Edward Island is generally looking for"
+   "label": "What does Prince Edward Island look for?"
   },
   {
    "id": "the-kinds-of-stream-prince-edward-island-runs",
-   "label": "The kinds of stream Prince Edward Island runs"
+   "label": "What kinds of stream does the PEI PNP have?"
   },
   {
    "id": "how-the-pei-pnp-process-runs",
-   "label": "How the PEI PNP process runs"
+   "label": "How do you apply to the PEI PNP?"
   },
   {
    "id": "enhanced-and-base-nomination",
-   "label": "Enhanced and base nomination"
+   "label": "What is the difference between an enhanced and a base nomination?"
   },
   {
    "id": "where-pei-pnp-applications-go-wrong",
@@ -1044,7 +1044,7 @@
   },
   {
    "id": "who-the-pei-pnp-does-not-suit",
-   "label": "Who the PEI PNP does not suit"
+   "label": "Who does the PEI PNP not suit?"
   },
   {
    "id": "questions-about-the-pei-pnp",
@@ -1168,23 +1168,23 @@
  "/refusals/judicial-review": [
   {
    "id": "what-judicial-review-actually-is",
-   "label": "What judicial review actually is"
+   "label": "What is judicial review?"
   },
   {
    "id": "what-the-federal-court-will-and-will-not-do",
-   "label": "What the Federal Court will and will not do"
+   "label": "What can the Federal Court do about a visa refusal?"
   },
   {
    "id": "leave-permission-to-be-heard-at-all",
-   "label": "Leave: permission to be heard at all"
+   "label": "What is leave, and why do you need it?"
   },
   {
    "id": "time-and-why-it-is-already-running",
-   "label": "Time, and why it is already running"
+   "label": "How long do you have to apply for judicial review?"
   },
   {
    "id": "how-a-judicial-review-runs",
-   "label": "How a judicial review runs"
+   "label": "How does judicial review work, step by step?"
   },
   {
    "id": "where-judicial-review-applications-fail",
@@ -1192,11 +1192,11 @@
   },
   {
    "id": "who-judicial-review-does-not-suit",
-   "label": "Who judicial review does not suit"
+   "label": "Who does judicial review not suit?"
   },
   {
    "id": "this-is-a-lawyers-work-and-we-are-not-pretending-otherwise",
-   "label": "This is a lawyer’s work, and we are not pretending otherwise"
+   "label": "Who can represent you in the Federal Court?"
   },
   {
    "id": "read-the-deadlines-at-the-source",
@@ -1460,23 +1460,23 @@
  "/study-in-canada/proof-of-funds": [
   {
    "id": "what-a-visa-officer-is-testing",
-   "label": "What a visa officer is testing"
+   "label": "What does a visa officer check in your proof of funds?"
   },
   {
    "id": "what-actually-counts-as-proof",
-   "label": "What actually counts as proof"
+   "label": "What counts as proof of funds?"
   },
   {
    "id": "sponsors-and-what-they-have-to-document",
-   "label": "Sponsors, and what they have to document"
+   "label": "What does a sponsor have to document?"
   },
   {
    "id": "five-things-it-has-to-make-clear",
-   "label": "Five things it has to make clear"
+   "label": "What should the sponsor’s file make clear?"
   },
   {
    "id": "why-a-sudden-large-deposit-reads-badly",
-   "label": "Why a sudden large deposit reads badly"
+   "label": "Why is a sudden large deposit a problem?"
   },
   {
    "id": "where-proof-of-funds-goes-wrong",
@@ -1484,11 +1484,11 @@
   },
   {
    "id": "when-you-should-not-apply-yet",
-   "label": "When you should not apply yet"
+   "label": "When should you wait before applying?"
   },
   {
    "id": "amounts-and-why-they-are-not-on-this-page",
-   "label": "Amounts, and why they are not on this page"
+   "label": "How much money do you need to show?"
   },
   {
    "id": "questions-about-proof-of-funds",
@@ -1874,15 +1874,15 @@
  "/visitor-visa/invitation-letter": [
   {
    "id": "what-an-invitation-letter-actually-is",
-   "label": "What an invitation letter actually is"
+   "label": "What is an invitation letter for a Canada visa?"
   },
   {
    "id": "what-an-invitation-letter-is-not",
-   "label": "What an invitation letter is not"
+   "label": "What can an invitation letter not do?"
   },
   {
    "id": "what-a-useful-letter-contains",
-   "label": "What a useful letter contains"
+   "label": "What should an invitation letter include?"
   },
   {
    "id": "the-hosts-documents-usually-matter-more-than-the-hosts-letter",
@@ -1890,7 +1890,7 @@
   },
   {
    "id": "what-the-host-should-be-able-to-show",
-   "label": "What the host should be able to show"
+   "label": "What should the host be able to show?"
   },
   {
    "id": "where-invitation-letters-fail",
@@ -1898,11 +1898,11 @@
   },
   {
    "id": "when-an-invitation-letter-is-the-wrong-focus",
-   "label": "When an invitation letter is the wrong focus"
+   "label": "When is an invitation letter the wrong focus?"
   },
   {
    "id": "how-the-letter-can-be-set-out",
-   "label": "How the letter can be set out"
+   "label": "How do you write an invitation letter for a Canada visa?"
   },
   {
    "id": "guidance-forms-and-office-instructions",
@@ -2000,23 +2000,23 @@
  "/work-permits/bridging-open-work-permit": [
   {
    "id": "what-a-bridging-open-work-permit-is-for",
-   "label": "What a bridging open work permit is for"
+   "label": "What is a bridging open work permit for?"
   },
   {
    "id": "what-has-to-be-true-at-the-moment-you-apply",
-   "label": "What has to be true at the moment you apply"
+   "label": "Who is eligible for a bridging open work permit?"
   },
   {
    "id": "how-the-bridge-is-reached-in-order",
-   "label": "How the bridge is reached, in order"
+   "label": "How do you get a bridging open work permit?"
   },
   {
    "id": "the-classes-the-bridge-is-built-around",
-   "label": "The classes the bridge is built around"
+   "label": "Which PR applicants can get a bridging permit, and when?"
   },
   {
    "id": "open-is-not-always-open",
-   "label": "Open is not always open"
+   "label": "Is a bridging permit always open?"
   },
   {
    "id": "the-failure-patterns-worth-planning-against",
@@ -2024,7 +2024,7 @@
   },
   {
    "id": "who-the-bridging-open-work-permit-does-not-help",
-   "label": "Who the bridging open work permit does not help"
+   "label": "Who does a bridging open work permit not help?"
   },
   {
    "id": "fees-and-covered-classes",
