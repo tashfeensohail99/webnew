@@ -14,13 +14,16 @@ import { getWhatsAppChannel } from '@/lib/wa-channel';
 
 /* Premium type pairing: Fraunces (a modern, high-contrast serif) for display,
    Inter for body. Loaded via next/font — self-hosted at build time, no layout
-   shift, and it makes the single biggest difference to how the site "feels". */
+   shift, and it makes the single biggest difference to how the site "feels".
+   Not preloaded: on a slow phone the two files (83 KB) delayed the first text by
+   about a second. The size-matched fallback shows first, then the font swaps in. */
 const fraunces = Fraunces({
   subsets: ['latin'],
   variable: '--font-fraunces',
   display: 'swap',
+  preload: false,
 });
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap', preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

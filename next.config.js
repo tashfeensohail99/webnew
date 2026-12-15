@@ -95,6 +95,10 @@ const SECURITY_HEADERS = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Styles go inside the page instead of in a separate file. Phones showed a blank
+  // screen until that file arrived (measured 15 Dec 2026). Experimental in Next 15:
+  // re-check the first paint after a Next upgrade.
+  experimental: { inlineCss: true },
   // NOTE: `output: 'standalone'` was removed. Railway builds this with Railpack
   // (there is no Dockerfile) and starts it with `next start`, which warns and
   // misbehaves under standalone output — the runtime served a stale build. If a
@@ -107,13 +111,23 @@ const nextConfig = {
   // made deploys appear not to land. Revalidate hourly, serve stale briefly.
   async headers() {
     return [
+      { source: '/:path*', headers: SECURITY_HEADERS },
       {
-        source: '/:path*',
+        // Everything except the build's own files. From 22 Oct to Dec 2026 this rule
+        // covered those too, so phones re-checked every font, script and style file
+        // on each page view. Their names change with every build, so Next's own
+        // one-year immutable rule is right for them.
+        source: '/((?!_next/static/).*)',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400' },
-          ...SECURITY_HEADERS,
         ],
       },
+      // Photos and the logo keep their names when replaced, so a week, not a year.
+      // Give a replacement photo a new file name and it shows at once.
+      ...['/home/:file*', '/team/:file*', '/logo.:ext(webp|png)'].map((source) => ({
+        source,
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }],
+      })),
     ];
   },
 

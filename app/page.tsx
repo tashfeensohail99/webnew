@@ -236,7 +236,16 @@ export default function HomePage() {
           <picture>
             {/* Phones show a short band of this photo, so they get a crop of
                 that band instead of the full-height file. This image is the
-                page's largest paint, so its bytes are what phones wait for. */}
+                page's largest paint, so its bytes are what phones wait for:
+                the AVIF is about half the WebP, which stays as the fallback. */}
+            <source
+              type="image/avif"
+              media="(max-width: 639px)"
+              srcSet="/home/hero-phone-640.avif 640w, /home/hero-phone-847.avif 847w"
+              sizes="100vw"
+              width={847}
+              height={565}
+            />
             <source
               media="(max-width: 639px)"
               srcSet="/home/hero-phone-640.webp 640w, /home/hero-phone-847.webp 847w"
@@ -272,8 +281,10 @@ export default function HomePage() {
             </p>
             {/* The place line is part of the same H1, set smaller on a gold
                 band, so the heading carries the full phrase without becoming
-                a wall of display type. */}
-            <h1 className="display-1 mt-5 lg:!text-[3rem] lg:!leading-[1.05] xl:!text-[3.3rem]">
+                a wall of display type. The min-heights hold the height the
+                heading has in Fraunces at phone widths: the fallback font can
+                wrap to one line fewer, and the text below jumped on the swap. */}
+            <h1 className="display-1 mt-5 max-[400px]:min-h-[15.4rem] min-[401px]:max-[424px]:min-h-[13.1rem] lg:!text-[3rem] lg:!leading-[1.05] xl:!text-[3.3rem]">
               Canadian Immigration Lawyers in Pakistan
               <span className="sr-only"> – </span>
               <span className="mt-4 block">
