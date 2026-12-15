@@ -49,9 +49,11 @@ import UsVisa221gIslamabad from '@/content/blog/us-visa-221g-islamabad';
 import RaiseCrsScore2026 from '@/content/blog/raise-crs-score-2026';
 import NadraMarriageCertificateCanadaSpouse from '@/content/blog/nadra-marriage-certificate-canada-spouse';
 import PakistaniTeachersCanada from '@/content/blog/pakistani-teachers-canada';
+import PakistaniPharmacistsCanada from '@/content/blog/pakistani-pharmacists-canada';
 
 /** One line per post. A slug in lib/blog.ts without a body here is a build error, not a blank page. */
 const BODIES: Record<string, ComponentType> = {
+  'pakistani-pharmacists-canada': PakistaniPharmacistsCanada,
   'pakistani-teachers-canada': PakistaniTeachersCanada,
   'nadra-marriage-certificate-canada-spouse': NadraMarriageCertificateCanadaSpouse,
   'raise-crs-score-2026': RaiseCrsScore2026,

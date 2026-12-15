@@ -36,6 +36,38 @@ const IRCC_ROUNDS =
 
 export const POSTS: Post[] = [
   {
+    slug: 'pakistani-pharmacists-canada',
+    title: 'Pakistani Pharmacists in Canada: 2027 Rules',
+    short: 'Pakistani pharmacists to Canada',
+    description:
+      'From January 2027 PEBC drops the Evaluating Examination. What a Pakistani pharmacist can do from home, the 2027 exam dates, papers to send, and PR steps.',
+    published: '2026-12-15',
+    topic: 'Canada',
+    guide: { href: '/express-entry/credential-assessment', label: 'Credential assessment guide' },
+    sources: [
+      { label: 'PEBC — New Certification Pathway for International Pharmacy Graduates', href: 'https://pebc.ca/pharmacists/new_pathway' },
+      { label: 'PEBC — International Graduates: certification pathway', href: 'https://pebc.ca/pharmacists/certification-pathway/international-graduates/' },
+      { label: 'PEBC — Document Evaluation: general information and ECA reports', href: 'https://pebc.ca/pharmacists/document-evaluation/general-information/' },
+      { label: 'PEBC — Applying for Document Evaluation', href: 'https://pebc.ca/pharmacists/document-evaluation/applying-for-document-evaluation/' },
+      { label: 'PEBC — Application for Part I (MCQ) and Part II (OSCE)', href: 'https://pebc.ca/pharmacists/qualifying-examination/application-for-part-i-and-ii/' },
+      { label: 'PEBC — Examination dates and fees, 2026/2027', href: 'https://pebc.ca/general-informations/examination-dates-and-fees/' },
+      { label: 'Pharmacists’ Gateway Canada (NAPRA) — Enrol as a candidate', href: 'https://www.pharmacistsgatewaycanada.ca/before-you-start/enrol-as-a-candidate/' },
+      { label: 'Pharmacists’ Gateway Canada (NAPRA) — PEBC Certificate of Qualification', href: 'https://www.pharmacistsgatewaycanada.ca/before-you-start/pebc-certificate-of-qualification/' },
+      { label: 'Pharmacists’ Gateway Canada (NAPRA) — Bridging programs', href: 'https://www.pharmacistsgatewaycanada.ca/before-you-start/bridging-programs/' },
+      { label: 'Ontario College of Pharmacists — International pharmacy graduate', href: 'https://ocpinfo.com/applicants/register-as-a-pharmacist/international-pharmacy-graduate/' },
+      { label: 'Ontario College of Pharmacists — Education requirements', href: 'https://ocpinfo.com/applicants/registration-requirements/education/' },
+      { label: 'Ontario College of Pharmacists — Canadian citizenship or legal status in Canada', href: 'https://ocpinfo.com/applicants/registration-requirements/canadian-citizenship-or-legal-status-in-canada/' },
+      { label: 'IRCC — Educational credential assessment for Express Entry', href: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/education-assessment.html' },
+      { label: 'IRCC — Express Entry: Category-based selection (page details 2026-11-18)', href: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html' },
+      { label: 'IRCC — Ministerial Instructions, round #441 (Healthcare and Social Services Occupations, 4 September 2026)', href: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/express-entry-rounds/invitations.html?q=441' },
+      { label: 'IRCC — Entry requirements by country or territory', href: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/entry-requirements-country.html' },
+      { label: 'WelcomeBC — The BC Provincial Nominee Program (last updated 17 June 2026)', href: 'https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program/the-bc-provincial-nominee-program' },
+      { label: 'Government of Alberta — AAIP Dedicated Health Care Pathway', href: 'https://www.alberta.ca/dedicated-health-care-pathway' },
+      { label: 'Pharmacy Council of Pakistan — Frequently asked questions', href: 'https://pcpisb.gov.pk/faqs' },
+      { label: 'Punjab Pharmacy Council — Good Standing Letter/Certificate', href: 'https://punjabpharmacycouncil.com/index_files/Page1527.htm' },
+    ],
+  },
+  {
     slug: 'c16-francophone-mobility-pakistan',
     title: 'C16 Francophone Mobility Work Permit: Pakistan',
     short: 'C16 Francophone Mobility',

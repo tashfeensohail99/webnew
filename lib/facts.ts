@@ -10294,6 +10294,192 @@ export const FACTS: Record<string, Fact> = {
     checked: '2026-11-23',
     note: 'Both are in the 1.5-to-2-times table (level 2 in lib/crs-high-wage.ts). 42202, 42203 and 43100 are not listed. No wages printed.',
   },
+
+  // ── BLOG POST OF 15 DECEMBER 2026 ──────────────────────────────────────
+  pharmEvalExamEnds: {
+    id: 'pharmacists.pebc.evalExamEnds',
+    claim:
+      'From January 2027 international pharmacy graduates no longer need to pass PEBC’s Pharmacist Evaluating Examination. The October 2026 sitting was the last.',
+    provenance: 'primary',
+    source: 'PEBC, New Certification Pathway for International Pharmacy Graduates',
+    sourceUrl: 'https://pebc.ca/pharmacists/new_pathway',
+    checked: '2026-12-15',
+    note: 'pebc.ca blocks scripts; read in a browser.',
+  },
+  pharmPartOrder: {
+    id: 'pharmacists.pebc.partOrder',
+    claim:
+      'A graduate who never passed the Evaluating Examination needs a valid Document Evaluation, then Part I (MCQ), and must pass Part I before applying for Part II (OSCE). Candidates who failed it four times can continue. Up to four attempts are allowed at each part.',
+    provenance: 'primary',
+    source: 'PEBC, New Certification Pathway for International Pharmacy Graduates',
+    sourceUrl: 'https://pebc.ca/pharmacists/new_pathway',
+    checked: '2026-12-15',
+  },
+  pharmThreeYears: {
+    id: 'pharmacists.pebc.threeYears',
+    claim:
+      'Both parts of the Qualifying Examination must be passed within three years of each other. Document Evaluation is valid for five years and stops expiring once Part I is passed.',
+    provenance: 'primary',
+    source: 'PEBC, International Graduates: certification pathway',
+    sourceUrl: 'https://pebc.ca/pharmacists/certification-pathway/international-graduates/',
+    checked: '2026-12-15',
+  },
+  pharmNoGuarantee: {
+    id: 'pharmacists.pebc.noGuarantee',
+    claim:
+      'PEBC certification does not guarantee eligibility with a provincial regulator. The minimum for Document Evaluation is a professional undergraduate pharmacy degree that leads to licensure in the country of education.',
+    provenance: 'primary',
+    source: 'PEBC, Document Evaluation: general information and ECA reports',
+    sourceUrl: 'https://pebc.ca/pharmacists/document-evaluation/general-information/',
+    checked: '2026-12-15',
+  },
+  pharmDocuments: {
+    id: 'pharmacists.pebc.documents',
+    claim:
+      'Transcripts and licensing statements must reach PEBC directly from the university and the licensing authority, issued within one month, and are refused if they carry another organisation’s stamps or signatures. A registration certificate is not a licensing statement.',
+    provenance: 'primary',
+    source: 'PEBC, Applying for Document Evaluation',
+    sourceUrl: 'https://pebc.ca/pharmacists/document-evaluation/applying-for-document-evaluation/',
+    checked: '2026-12-15',
+  },
+  pharmNoShortage: {
+    id: 'pharmacists.pebc.noShortage',
+    claim:
+      'PEBC says there is not a shortage of pharmacists in urban centres across Canada and points applicants to Job Bank.',
+    provenance: 'primary',
+    source: 'PEBC, Applying for Document Evaluation',
+    sourceUrl: 'https://pebc.ca/pharmacists/document-evaluation/applying-for-document-evaluation/',
+    checked: '2026-12-15',
+  },
+  pharmRemotePartI: {
+    id: 'pharmacists.pebc.remotePartI',
+    claim:
+      'Candidates can choose to take Part I (MCQ) at a Prometric test centre or at home by remote proctoring.',
+    provenance: 'primary',
+    source: 'PEBC, Application for Part I (MCQ) and Part II (OSCE)',
+    sourceUrl: 'https://pebc.ca/pharmacists/qualifying-examination/application-for-part-i-and-ii/',
+    checked: '2026-12-15',
+    note: 'The page does not name Pakistan either way; the post says to ask PEBC.',
+  },
+  pharmSittings2027: {
+    id: 'pharmacists.pebc.sittings2027',
+    claim:
+      '2027 Qualifying Examination: February (application closed 19 November 2026); May (apply by 18 February 2027); July, Part I only (13 May 2027); November (5 August 2027).',
+    provenance: 'primary',
+    source: 'PEBC, Examination dates and fees, 2026/2027',
+    sourceUrl: 'https://pebc.ca/general-informations/examination-dates-and-fees/',
+    checked: '2026-12-15',
+    note: 'Re-check before each deadline; PEBC can change dates.',
+  },
+  pharmGatewayFirst: {
+    id: 'pharmacists.napra.gatewayFirst',
+    claim:
+      'Enrolment in Pharmacists’ Gateway Canada is the mandatory first step except in Quebec, and gives the ID number PEBC requires.',
+    provenance: 'primary',
+    source: 'Pharmacists’ Gateway Canada (NAPRA), Enrol as a candidate',
+    sourceUrl: 'https://www.pharmacistsgatewaycanada.ca/before-you-start/enrol-as-a-candidate/',
+    checked: '2026-12-15',
+  },
+  pharmOsceInPerson: {
+    id: 'pharmacists.napra.osceInPerson',
+    claim:
+      'Part II (OSCE) must be completed in person.',
+    provenance: 'primary',
+    source: 'Pharmacists’ Gateway Canada (NAPRA), PEBC Certificate of Qualification',
+    sourceUrl: 'https://www.pharmacistsgatewaycanada.ca/before-you-start/pebc-certificate-of-qualification/',
+    checked: '2026-12-15',
+  },
+  pharmBridging: {
+    id: 'pharmacists.napra.bridging',
+    claim:
+      'A bridging program is mandatory for licensure in Alberta, British Columbia, Ontario and Quebec.',
+    provenance: 'primary',
+    source: 'Pharmacists’ Gateway Canada (NAPRA), Bridging programs',
+    sourceUrl: 'https://www.pharmacistsgatewaycanada.ca/before-you-start/bridging-programs/',
+    checked: '2026-12-15',
+  },
+  pharmOntarioFirstAttempt: {
+    id: 'pharmacists.ocp.firstAttempt',
+    claim:
+      'Ontario does not require the bridging program of graduates who pass Parts I and II of the PEBC Qualifying Examination on their first attempt.',
+    provenance: 'primary',
+    source: 'Ontario College of Pharmacists, Education requirements',
+    sourceUrl: 'https://ocpinfo.com/applicants/registration-requirements/education/',
+    checked: '2026-12-15',
+  },
+  pharmOntarioStatus: {
+    id: 'pharmacists.ocp.status',
+    claim:
+      'Ontario applicants must be legally entitled to live in Canada and work in a pharmacy. Graduates of the University of Toronto’s IPG Program are not eligible for a post-graduation work permit.',
+    provenance: 'primary',
+    source: 'Ontario College of Pharmacists, Canadian citizenship or legal status in Canada',
+    sourceUrl: 'https://ocpinfo.com/applicants/registration-requirements/canadian-citizenship-or-legal-status-in-canada/',
+    checked: '2026-12-15',
+  },
+  pharmEcaPebc: {
+    id: 'pharmacists.ircc.eca',
+    claim:
+      'An Express Entry applicant whose primary occupation is pharmacist (NOC 31120) and who needs a licence must get the ECA from PEBC. Jobs that need no licence can use another designated organisation.',
+    provenance: 'primary',
+    source: 'IRCC, Educational credential assessment for Express Entry',
+    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/education-assessment.html',
+    checked: '2026-12-15',
+  },
+  pharmCategoryList: {
+    id: 'pharmacists.ircc.category',
+    claim:
+      'Pharmacists (31120), pharmacy technicians (32124) and pharmacy technical assistants and pharmacy assistants (33103) are on IRCC’s Healthcare and social services occupations list.',
+    provenance: 'primary',
+    source: 'IRCC, Express Entry: Category-based selection (page details 2026-11-18)',
+    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html',
+    checked: '2026-12-15',
+    note: 'All 37 rows read; the table shows 10 at a time. Re-check monthly.',
+  },
+  pharmRound441: {
+    id: 'pharmacists.ircc.round441',
+    claim:
+      'Round #441 on 4 September 2026 invited 3,500 healthcare candidates with a lowest CRS score of 475. Pharmacists were in its occupation table.',
+    provenance: 'primary',
+    source: 'IRCC, Ministerial Instructions, round #441 (Healthcare and Social Services Occupations, 4 September 2026)',
+    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/express-entry-rounds/invitations.html?q=441',
+    checked: '2026-12-15',
+  },
+  pharmBcHealthAuthority: {
+    id: 'pharmacists.bc.healthAuthority',
+    claim:
+      'Pharmacists (31120) are eligible for the BC PNP Health Authority stream.',
+    provenance: 'primary',
+    source: 'WelcomeBC, The BC Provincial Nominee Program (last updated 17 June 2026)',
+    sourceUrl: 'https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program/the-bc-provincial-nominee-program',
+    checked: '2026-12-15',
+  },
+  pharmAlbertaNotListed: {
+    id: 'pharmacists.ab.notListed',
+    claim:
+      'Alberta’s Dedicated Health Care Pathway does not name pharmacists among its eligible professions.',
+    provenance: 'primary',
+    source: 'Government of Alberta, AAIP Dedicated Health Care Pathway',
+    sourceUrl: 'https://www.alberta.ca/dedicated-health-care-pathway',
+    checked: '2026-12-15',
+  },
+  pharmPakGoodStanding: {
+    id: 'pharmacists.pk.goodStanding',
+    claim:
+      'In Pakistan the provincial pharmacy councils, not the central council, issue pharmacist licences and Good Standing Certificates.',
+    provenance: 'primary',
+    source: 'Pharmacy Council of Pakistan, Frequently asked questions',
+    sourceUrl: 'https://pcpisb.gov.pk/faqs',
+    checked: '2026-12-15',
+  },
+  pharmPunjabAbroad: {
+    id: 'pharmacists.pk.punjabAbroad',
+    claim:
+      'Punjab Pharmacy Council lists documents for a good standing certificate and accepts scanned requests by email from applicants living abroad.',
+    provenance: 'primary',
+    source: 'Punjab Pharmacy Council, Good Standing Letter/Certificate',
+    sourceUrl: 'https://punjabpharmacycouncil.com/index_files/Page1527.htm',
+    checked: '2026-12-15',
+  },
 };
 
 /** Facts still awaiting a lawyer's sign-off. Nothing here may be stated on a page. */

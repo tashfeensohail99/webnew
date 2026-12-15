@@ -272,6 +272,10 @@ export default function NocCodesPage() {
             doctors
           </Link>
           ,{' '}
+          <Link href="/blog/pakistani-pharmacists-canada" className="font-semibold text-accent-500 link-underline">
+            pharmacists
+          </Link>
+          ,{' '}
           <Link href="/blog/pakistani-teachers-canada" className="font-semibold text-accent-500 link-underline">
             teachers
           </Link>

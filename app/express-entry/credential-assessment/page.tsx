@@ -306,7 +306,11 @@ export default function CredentialAssessmentPage() {
               occupation, your ECA must come from it. IRCC has designated the Medical Council of Canada
               for physicians. It has designated the pharmacy and architecture boards for pharmacists and
               architects who need a licence to practise. Its <Out href={SRC.ircc}>ECA page</Out> has the
-              details.
+              details. Pharmacists can read{' '}
+              <Link href="/blog/pakistani-pharmacists-canada" className="font-semibold text-accent-500 link-underline">
+                what changes in January 2027
+              </Link>
+              .
             </p>
           </Callout>
         </div>
