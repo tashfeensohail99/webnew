@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { WhatsAppCta } from '@/components/WhatsAppCta';
 import { WhatsAppFloat } from '@/components/WhatsAppFloat';
 import { DestinationGrid } from '@/components/DestinationGrid';
+import { HeroSkyline } from '@/components/HeroSkyline';
 import { FounderFeature } from '@/components/FounderFeature';
 import { SocialProof } from '@/components/SocialProof';
 import { SplitSection, FAQ, Icon, type IconName } from '@/components/ui';
@@ -234,25 +235,9 @@ export default function HomePage() {
             fades melt it into the hero field in either theme. */}
         <div className="relative h-60 sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[46%]">
           <picture>
-            {/* Phones show a short band of this photo, so they get a crop of
-                that band instead of the full-height file. This image is the
-                page's largest paint, so its bytes are what phones wait for:
-                the AVIF is about half the WebP, which stays as the fallback. */}
-            <source
-              type="image/avif"
-              media="(max-width: 639px)"
-              srcSet="/home/hero-phone-640.avif 640w, /home/hero-phone-847.avif 847w"
-              sizes="100vw"
-              width={847}
-              height={565}
-            />
-            <source
-              media="(max-width: 639px)"
-              srcSet="/home/hero-phone-640.webp 640w, /home/hero-phone-847.webp 847w"
-              sizes="100vw"
-              width={847}
-              height={565}
-            />
+            {/* Phones get the drawing below instead: this empty source keeps
+                them from downloading a photo they never see. */}
+            <source media="(max-width: 639px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
             <img
               src="/home/hero-consultation-720.webp"
               srcSet="/home/hero-consultation-480.webp 480w, /home/hero-consultation-720.webp 720w, /home/hero-consultation-847.webp 847w"
@@ -269,7 +254,8 @@ export default function HomePage() {
               className="!h-full w-full object-cover object-[60%_62%] lg:object-center"
             />
           </picture>
-          <div aria-hidden="true" className="hero-photo-fade-y absolute inset-0 lg:hidden" />
+          <HeroSkyline className="absolute inset-x-0 top-0 !h-[calc(100%-8px)] w-full sm:hidden" />
+          <div aria-hidden="true" className="hero-photo-fade-y absolute -inset-x-px inset-y-0 lg:hidden" />
           <div aria-hidden="true" className="hero-photo-fade-x absolute inset-0 hidden lg:block" />
         </div>
 
