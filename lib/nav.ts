@@ -90,6 +90,7 @@ export const NAV: NavGroup[] = [
         heading: 'Other permanent routes',
         items: [
           { href: '/canada-immigration-from-pakistan', label: 'Immigrating from Pakistan: start here', status: 'live' },
+          { href: '/canada-immigration-from-pakistan/visa-fees', label: 'Canada visa fees and times', status: 'live' },
           { href: '/canada-immigration-from-pakistan/police-certificate', label: 'Police certificate from Pakistan', status: 'live' },
           { href: '/canada-immigration-from-pakistan/medical-exam', label: 'Medical exam in Pakistan', status: 'live' },
           { href: '/canada-immigration-from-pakistan/biometrics', label: 'Biometrics in Pakistan', status: 'live' },

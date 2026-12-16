@@ -36,6 +36,22 @@ const IRCC_ROUNDS =
 
 export const POSTS: Post[] = [
   {
+    slug: 'c10-visa-canada',
+    title: 'C10 Visa Canada: Requirements, and C10 vs C11',
+    short: 'C10 visa Canada',
+    description:
+      'What the C10 visa in Canada is, who qualifies, what it costs, and how it differs from the C11 work permit for business owners. Checked 16 December 2026.',
+    published: '2026-12-16',
+    topic: 'Canada',
+    guide: { href: '/work-permit-canada', label: 'C11 work permit guide' },
+    sources: [
+      { label: 'IRCC — Significant benefit to Canada [R205(a) – C10] (page details 2026-10-20)', href: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/temporary-residents/foreign-workers/exemption-codes/canadian-interests-significant-benefit-general-guidelines-r205-c10.html' },
+      { label: 'IRCC — Business owners seeking only temporary residence [R205(a) – C11] (page details 2025-05-27)', href: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/temporary-residents/foreign-workers/exemption-codes/entrepreneurs-self-employed-seeking-only-temp-residence-r205-c11.html' },
+      { label: 'IRCC — Fee list (page dated 2026-12-01)', href: 'https://ircc.canada.ca/english/information/fees/fees.asp' },
+      { label: 'IRCC — Check our current processing times (updated 2026-12-09)', href: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html' },
+    ],
+  },
+  {
     slug: 'pakistani-pharmacists-canada',
     title: 'Pakistani Pharmacists in Canada: 2027 Rules',
     short: 'Pakistani pharmacists to Canada',

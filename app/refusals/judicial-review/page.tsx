@@ -26,7 +26,8 @@ import { SERVICE } from '@/lib/site';
  * can run. It is neither. The Court reviews the decision, not the application,
  * and litigation before the Federal Court is a lawyer's work.
  *
- * Deliberately no fee figures, no cost estimates and no leave-grant rates. The two
+ * Deliberately no fee figures on this page, no cost estimates and no leave-grant rates; the
+ * cost FAQ points to /fees, which prints the range of past cases. The two
  * statutory filing periods are printed with their source, IRPA s.72(2)(b). Which
  * one applies to a given decision stays with Canadian counsel.
  */
@@ -116,7 +117,7 @@ const FAQS = [
   },
   {
     q: 'What does it cost?',
-    a: 'We do not publish figures for this. Court fees are set out in the tariff to the Federal Courts Rules and published by the Federal Court itself — read them there, on the day. Legal fees depend on the file, on counsel and on how far the matter goes — a case that ends at the leave stage and one that runs to a hearing are not comparable. Any Canadian counsel you instruct should give you a written scope and fee arrangement before you commit. Be wary of a single flat figure quoted before anyone has read your file.',
+    a: 'There is no single price. Our Fees page shows the range our own past cases came to, as a guide and not a quote. Court fees are set out in the tariff to the Federal Courts Rules and published by the Federal Court itself — read them there, on the day. Legal fees depend on the file, on counsel and on how far the matter goes — a case that ends at the leave stage and one that runs to a hearing are not comparable. Any Canadian counsel you instruct should give you a written scope and fee arrangement before you commit. Be wary of a single flat figure quoted before anyone has read your file.',
   },
   {
     q: 'Is reapplying a better option?',

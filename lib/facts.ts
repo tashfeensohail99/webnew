@@ -10480,6 +10480,95 @@ export const FACTS: Record<string, Fact> = {
     sourceUrl: 'https://punjabpharmacycouncil.com/index_files/Page1527.htm',
     checked: '2026-12-15',
   },
+
+  // ── BLOG POSTS AND GUIDES OF 22 NOVEMBER 2026 ──────────────────────────────────────
+  caFeesTemporary: {
+    id: 'ca.fees.temporary-2026-12',
+    claim:
+      'IRCC charges C$100 per person for a visitor visa, single or multiple entry and including the super visa (C$500 at most for a family of five or more applying together), C$150 for a study permit, C$155 for a work permit and C$230 for the employer compliance fee.',
+    provenance: 'primary',
+    source: 'IRCC, Fee list (page dated 2026-12-01)',
+    sourceUrl: 'https://ircc.canada.ca/english/information/fees/fees.asp',
+    checked: '2026-12-16',
+    note: 'Re-check monthly; printed through lib/official-fees.ts.',
+  },
+  caFeesBiometrics: {
+    id: 'ca.fees.biometrics-2026-12',
+    claim:
+      'Biometrics cost C$85 per person, or C$170 at most for two or more eligible family members applying at the same time and place.',
+    provenance: 'primary',
+    source: 'IRCC, Fee list (page dated 2026-12-01)',
+    sourceUrl: 'https://ircc.canada.ca/english/information/fees/fees.asp',
+    checked: '2026-12-16',
+    note: 'Re-check monthly; printed through lib/official-fees.ts.',
+  },
+  caFeesPermanent: {
+    id: 'ca.fees.permanent-2026-12',
+    claim:
+      'Economic permanent residence costs C$1,590 for the main applicant, C$1,590 for a spouse and C$270 per dependent child; sponsoring a spouse costs C$1,260 and each dependent child C$180. The main applicant amounts include the C$600 right of permanent residence fee, the only fee IRCC can refund once processing has started.',
+    provenance: 'primary',
+    source: 'IRCC, Fee list (page dated 2026-12-01)',
+    sourceUrl: 'https://ircc.canada.ca/english/information/fees/fees.asp',
+    checked: '2026-12-16',
+    note: 'Re-check monthly; printed through lib/official-fees.ts.',
+  },
+  caTimesPakistan: {
+    id: 'ca.times.pakistan-2026-12-09',
+    claim:
+      'With Pakistan selected, IRCC’s tool showed 45 days for a visitor visa, 127 days for a super visa, 4 weeks for a study permit and 10 weeks for a work permit, updated 9 December 2026. IRCC says its times are not a maximum or a guarantee.',
+    provenance: 'primary',
+    source: 'IRCC, Check our current processing times (data updated 2026-12-09)',
+    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html',
+    checked: '2026-12-16',
+    note: 'Re-check monthly; printed through lib/official-fees.ts. Read in the tool and in its data file.',
+  },
+  caTimesPermanent: {
+    id: 'ca.times.permanent-2026-12-07',
+    claim:
+      'IRCC’s tool showed about 9 months for the Federal Skilled Worker Program, 6 for the Canadian Experience Class, 7 for provincial nominees through Express Entry and 13 outside it, and 18 for a spouse abroad (34 if going to Quebec), updated 7 December 2026.',
+    provenance: 'primary',
+    source: 'IRCC, Check our current processing times (data updated 2026-12-07)',
+    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html',
+    checked: '2026-12-16',
+    note: 'Re-check monthly; printed through lib/official-fees.ts.',
+  },
+  caVacChargesPakistan: {
+    id: 'ca.vac.pakistan-charges-2026-11',
+    claim:
+      'From 1 November 2026 the Canada visa application centres in Pakistan charge PKR 8,497 for a one-way courier, PKR 11,939 for a two-way courier, PKR 1,203 for a photo and PKR 615 for text updates. The biometrics fee covers one package transmission. Centre charges are payable in cash, in rupees, and are non-refundable.',
+    provenance: 'primary',
+    source: 'VFS Global, Canada visa application centres in Pakistan, Service charges (effective 2026-11-01)',
+    sourceUrl: 'https://visa.vfsglobal.com/pak/en/can/service-charges',
+    checked: '2026-12-16',
+    note: 'Re-check monthly; printed through lib/official-fees.ts.',
+  },
+  c10Requirements: {
+    id: 'ca.work.c10-requirements',
+    claim:
+      'A C10 applicant needs an offer of employment number from the Employer Portal (or the IMM 5802 form if IRCC authorised it) and detailed evidence that the work brings a significant economic, social or cultural benefit. Copying IRCC’s wording is not sufficient evidence.',
+    provenance: 'primary',
+    source: 'IRCC, Significant benefit to Canada [R205(a) – C10] (page details 2026-10-20)',
+    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/temporary-residents/foreign-workers/exemption-codes/canadian-interests-significant-benefit-general-guidelines-r205-c10.html',
+    checked: '2026-12-16',
+  },
+  c10Benefit: {
+    id: 'ca.work.c10-benefit',
+    claim:
+      'The benefit must reach beyond the applicant, their dependants and the employer. Officers judge its scale against the town, industry or sector, so it need not be Canada-wide.',
+    provenance: 'primary',
+    source: 'IRCC, Significant benefit to Canada [R205(a) – C10] (page details 2026-10-20)',
+    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/temporary-residents/foreign-workers/exemption-codes/canadian-interests-significant-benefit-general-guidelines-r205-c10.html',
+    checked: '2026-12-16',
+  },
+  c11OwnershipDuration: {
+    id: 'ca.work.c11-ownership-duration',
+    claim:
+      'C11 is for owners who control at least 51% of the business. A smaller owner coming to work in it must apply as an employee. The work would normally not exceed 18 months, and business funds must be separate from support funds.',
+    provenance: 'primary',
+    source: 'IRCC, Business owners seeking only temporary residence [R205(a) – C11] (page details 2025-05-27)',
+    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/temporary-residents/foreign-workers/exemption-codes/entrepreneurs-self-employed-seeking-only-temp-residence-r205-c11.html',
+    checked: '2026-12-16',
+  },
 };
 
 /** Facts still awaiting a lawyer's sign-off. Nothing here may be stated on a page. */

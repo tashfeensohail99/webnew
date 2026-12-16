@@ -240,7 +240,7 @@ const FAQS = [
   },
   {
     q: 'What does it cost?',
-    a: 'Two separate things: our professional fee, and the government fees paid to IRCC (not to us). We itemise both, in writing, before you sign anything — no figure on this page substitutes for the quote we give you for your own file.',
+    a: 'Two separate things: our professional fee, and the government fees paid to IRCC (not to us). On 16 December 2026 the government fees were C$470 for one person: C$155 for the work permit, C$230 for the employer compliance fee and C$85 for biometrics. We quote our own fee in writing, for your file, before you sign anything.',
   },
   {
     q: 'How long does it take?',
@@ -667,6 +667,13 @@ export default function WorkPermitPage() {
               the biometrics fee, all on <Source href={IRCC.fees}>IRCC’s fee list</Source>. A medical
               exam, if you need one, is paid to the doctor at your appointment.
             </p>
+            <p className="mt-4 text-ink-600 text-pretty">
+              On 16 December 2026 those three came to C$470 for one person. The rupee amounts are in our{' '}
+              <Link href="/canada-immigration-from-pakistan/visa-fees" className="font-semibold text-accent-500 link-underline">
+                guide to Canada visa fees and times
+              </Link>
+              .
+            </p>
           </div>
           <div className="card p-8 sm:p-10">
             <p className="eyebrow">How long it takes</p>
@@ -678,7 +685,8 @@ export default function WorkPermitPage() {
             </p>
             <p className="mt-4 text-ink-600 text-pretty">
               IRCC publishes its current averages in its{' '}
-              <Source href={IRCC.times}>processing times tool</Source>.
+              <Source href={IRCC.times}>processing times tool</Source>. For all work permits from Pakistan it
+              showed 10 weeks, updated 9 December 2026.
             </p>
           </div>
         </div>

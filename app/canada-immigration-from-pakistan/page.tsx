@@ -23,8 +23,9 @@ import { SERVICE } from '@/lib/site';
  *
  * It is a MAP, not another programme page. Every route gets two lines — who it
  * suits and where to read more — and the depth lives on the pages it links to.
- * Same evergreen rule as the rest of the site (see lib/nav.ts): no fees, no
- * processing times, no draw cut-offs, no fund amounts. Every one of those links
+ * Fees and processing times live on ./visa-fees (owner decision, 16 December 2026),
+ * so they are updated in one place. Nothing else that dates is printed here: no
+ * draw cut-offs, no fund amounts. Every one of those links
  * out to IRCC, because a stale number on a consultancy's site is worse than none.
  *
  * Absorbed /immigration-programs on 9 November 2026, on the owner's decision: the
@@ -539,11 +540,19 @@ export default function CanadaFromPakistanPage() {
         <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
           <SectionHeading
             eyebrow="Cost and time"
-            title="The numbers we won’t print — and where to find them"
-            subtitle="Government fees and processing times change, sometimes several times a year. A figure copied onto a consultancy’s website goes stale quietly, and people plan their lives around it."
+            id="the-numbers-we-wont-print-and-where-to-find-them"
+            title="What will it cost, and how long will it take?"
+            subtitle="Government fees and processing times change, sometimes several times a year. So we keep them in one guide, show the date each was checked, and link IRCC’s own page beside it."
           />
-          <Callout title="Where the real figures live">
+          <Callout title="Where to find the figures">
             <p>
+              Start with our guide to{' '}
+              <Link href="/canada-immigration-from-pakistan/visa-fees" className="font-semibold text-accent-500 link-underline">
+                Canada visa fees and times from Pakistan
+              </Link>
+              , in dollars and rupees.
+            </p>
+            <p className="mt-3">
               IRCC publishes its <Official href={IRCC.fees}>current fees</Official> and{' '}
               <Official href={IRCC.processingTimes}>processing times</Official>. On top of the
               government fee, most routes involve a language test, an education assessment, a medical

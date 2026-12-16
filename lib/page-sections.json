@@ -106,7 +106,7 @@
   },
   {
    "id": "the-numbers-we-wont-print-and-where-to-find-them",
-   "label": "The numbers we won’t print — and where to find them"
+   "label": "What will it cost, and how long will it take?"
   },
   {
    "id": "what-people-in-pakistan-ask-us-first",
@@ -145,6 +145,36 @@
   {
    "id": "what-else-do-prs-living-in-pakistan-ask",
    "label": "What else do PRs living in Pakistan ask?"
+  }
+ ],
+ "/canada-immigration-from-pakistan/visa-fees": [
+  {
+   "id": "how-much-are-canada-visa-fees-from-pakistan",
+   "label": "How much are Canada visa fees from Pakistan?"
+  },
+  {
+   "id": "how-long-does-a-canada-visa-take-from-pakistan",
+   "label": "How long does a Canada visa take from Pakistan?"
+  },
+  {
+   "id": "what-do-canada-pr-and-family-sponsorship-cost",
+   "label": "What do Canada PR and family sponsorship cost?"
+  },
+  {
+   "id": "what-else-will-you-pay-for-in-pakistan",
+   "label": "What else will you pay for in Pakistan?"
+  },
+  {
+   "id": "why-is-the-price-you-were-quoted-higher-than-this",
+   "label": "Why is the price you were quoted higher than this?"
+  },
+  {
+   "id": "what-do-the-official-sources-say",
+   "label": "What do the official sources say?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-canada-visa-fees",
+   "label": "What else do people ask about Canada visa fees?"
   }
  ],
  "/canada-visit-visa": [

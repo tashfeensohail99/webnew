@@ -117,7 +117,7 @@ const FAQS = [
   },
   {
     q: 'How long does it take and what does it cost?',
-    a: 'Processing times and government fees change, and both differ by where the application is processed. IRCC publishes the current figures on its own site and that is the only place to read them. We do not print numbers here that you might rely on a year later.',
+    a: 'IRCC’s fee to sponsor a spouse was C$1,260 on 16 December 2026, with biometrics extra. Its tool showed about 18 months for a spouse living abroad, or about 34 months if going to Quebec, updated 7 December 2026. Both change, so check IRCC’s own pages before you rely on them.',
   },
   {
     q: 'Can you guarantee approval if the relationship is genuine?',

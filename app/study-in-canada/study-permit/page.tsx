@@ -417,10 +417,14 @@ export default function StudyPermitPage() {
         <SectionHeading eyebrow="Where the current details live" title="Fees, funds and timelines" />
         <Prose>
           <p>
-            Application fees, biometrics fees, the required proof-of-funds amount, processing times,
-            attestation-letter exemptions and work-hour limits all change, and several of them have
-            been revised more than once in recent years. We deliberately do not publish those figures
-            here, because a number that is right today is a liability on a page you read next year.
+            The required proof-of-funds amount, attestation-letter exemptions and work-hour limits all
+            change, and several have been revised more than once in recent years. We deliberately do not
+            publish those figures here, because a number that is right today is a liability on a page you
+            read next year. Fees and processing times, with the date we checked them, are in our{' '}
+            <Link href="/canada-immigration-from-pakistan/visa-fees" className="font-semibold text-accent-500 link-underline">
+              guide to Canada visa fees and times
+            </Link>
+            .
           </p>
           <p>
             IRCC publishes the current requirements on{' '}

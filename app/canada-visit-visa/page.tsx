@@ -191,7 +191,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'What does it cost and how long does it take?',
-    a: 'Two separate things: the government fee paid to IRCC, and our professional fee. Both the fee schedule and the current processing times are published by IRCC and both change, so we point you at the source rather than print a number here that may be wrong by the time you read it — see the IRCC fee list at ircc.canada.ca/english/information/fees/fees.asp and the processing-times tool at canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html. Our own fee is quoted in writing for your file before you commit.',
+    a: 'Government fees come to C$185 for one person: C$100 for the visa and C$85 for biometrics. IRCC’s tool showed 45 days for applications from Pakistan, updated 9 December 2026, which is not a guarantee. Both can change, and our fees and times guide links to IRCC’s own pages. Our professional fee is separate and is quoted in writing for your file before you commit.',
   },
   {
     q: 'Can I work or study on a visitor visa?',
@@ -398,6 +398,13 @@ export default function VisitVisaPage() {
         <p className="mt-8 max-w-3xl text-ink-600 text-pretty">
           We can do this remotely, or you can visit our <Link href="/immigration-consultant-lahore" className="font-semibold text-accent-500 link-underline">Canada visa consultants in Lahore</Link> or{' '}
           <Link href="/immigration-consultant-islamabad" className="font-semibold text-accent-500 link-underline">Canada visa consultants in Islamabad</Link>.
+        </p>
+        <p className="mt-4 max-w-3xl text-ink-600 text-pretty">
+          For the government’s own charges and current waiting times, see{' '}
+          <Link href="/canada-immigration-from-pakistan/visa-fees" className="font-semibold text-accent-500 link-underline">
+            Canada visit visa fees and processing times from Pakistan
+          </Link>
+          .
         </p>
       </Section>
 

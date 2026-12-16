@@ -74,6 +74,7 @@ const BY_HREF: Record<string, NavIconName> = {
   '/canada-immigration-from-pakistan': 'leaf',
   '/express-entry': 'zap',
   '/express-entry/draws': 'growth',
+  '/canada-immigration-from-pakistan/visa-fees': 'receipt',
   '/canada-immigration-from-pakistan/police-certificate': 'shield',
   '/canada-immigration-from-pakistan/medical-exam': 'heart',
   '/canada-immigration-from-pakistan/biometrics': 'fingerprint',

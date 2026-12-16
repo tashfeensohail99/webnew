@@ -66,6 +66,13 @@ function openingHours(hours: string): Record<string, unknown> {
   };
 }
 
+const officeAddress = (o: (typeof site.offices)[number]) => ({
+  '@type': 'PostalAddress',
+  streetAddress: o.address,
+  addressLocality: o.city,
+  addressCountry: o.country === 'Pakistan' ? 'PK' : 'CA',
+});
+
 export function StructuredData() {
   const offices = site.offices.filter((o) => o.address);
   const phone = offices.find((o) => o.phone)?.phone;
@@ -130,6 +137,9 @@ export function StructuredData() {
         'UK Skilled Worker visas',
         'Schengen visitor visas',
       ],
+      // Both offices' addresses, as on the office entries below. Google's local
+      // business check asks for an address on this entity too.
+      ...(offices.length ? { address: offices.map(officeAddress) } : {}),
       ...(offices.length ? { location: offices.map((o) => ({ '@id': `${site.url}/#office-${o.city.toLowerCase()}` })) } : {}),
       // sameAs is "another profile of this same entity" — the full social set
       // from lib/site.ts, which the firm treats as its own presence.
@@ -163,12 +173,7 @@ export function StructuredData() {
       // than sending every city search to the homepage.
       ...(o.page ? { url: `${site.url}${o.page}` } : {}),
       parentOrganization: { '@id': `${site.url}/#organization` },
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: o.address,
-        addressLocality: o.city,
-        addressCountry: o.country === 'Pakistan' ? 'PK' : 'CA',
-      },
+      address: officeAddress(o),
       ...(o.phone ? { telephone: o.phone } : {}),
       ...(o.mapUrl ? { hasMap: o.mapUrl } : {}),
       // Tie this office to its Google Business Profile: the listing's own name
