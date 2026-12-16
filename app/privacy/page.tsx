@@ -92,7 +92,8 @@ export default function PrivacyPage() {
         <p>
           We also keep our own simple count of visits. It records which page was opened, the kind of
           site you came from (Google or Facebook, for example), your device’s time zone, and whether
-          someone tapped the WhatsApp or phone link or sent the form. It sets no cookie, saves nothing
+          someone tapped the WhatsApp or phone link or sent the form. If you followed a link in one of
+          our own posts on another site, it also records which post. It sets no cookie, saves nothing
           on your device, keeps no IP address, and cannot tell who you are or recognise you if you
           come back.
         </p>
