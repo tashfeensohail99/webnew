@@ -226,7 +226,7 @@ export default function EuropePage() {
         <p className="mt-8 max-w-3xl text-ink-600 text-pretty">
           For a European work route that is still running, read about{' '}
           <Link href="/blog/austria-red-white-red-card" className="font-semibold text-accent-500 link-underline">Austria’s Red-White-Red Card from Pakistan</Link>, or how{' '}
-          <Link href="/blog/italy-click-days-2027-pakistan" className="font-semibold text-accent-500 link-underline">Italy’s 2027 click days</Link> work, where only the employer can apply. If you are a founder
+          <Link href="/blog/italy-click-days-2027-pakistan" className="font-semibold text-accent-500 link-underline">Italy’s 2027 work visa dates</Link> work, where only the employer can apply. If you are a founder
           with an innovative, scalable business, read{' '}
           <Link href="/europe/denmark-startup-visa" className="font-semibold text-accent-500 link-underline">Start-up Denmark from Pakistan</Link>, Denmark’s residence permit for
           people who will build a company there. Visiting Denmark? Read{' '}

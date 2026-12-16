@@ -18,6 +18,14 @@ import Link from 'next/link';
  * 4 September and 7 September 2026. No fee or processing time is printed. The
  * Interior Ministry's own news page returned 403 and was not used.
  *
+ * Updated 16 December 2026, after Search Console showed people searching for "open
+ * date" rather than "click day" and the pre-filling section had gone out of date.
+ * Re-read that day: the Ministry of Labour's notice and the Interior Ministry's
+ * notice on the ALI portal. The notice says employers log in with SPID or CIE, that
+ * the 9 to 13 December reopening was only for forms already started, and that new
+ * forms can be filled in and sent from the day after each click day until 31
+ * December 2027. The dates and places have not changed.
+ *
  * Our own reading, not a source's words: "do not let it lapse" on the six-month
  * validity, and the closing reading that anyone selling a "quota" is selling what
  * only an employer in Italy can apply for. Re-check when the 2028 circular
@@ -61,15 +69,15 @@ export default function ItalyClickDays2027Pakistan() {
     <>
       <p>
         <strong>
-          Italy’s 2027 click days are 12 January and 9, 16 and 18 February, and for a job only the
-          employer in Italy can apply.
+          Italy’s work visa opens for 2027 on 12 January for farm work, 9 February for tourism, 16
+          February for most other listed jobs and 18 February for home care.
         </strong>{' '}
-        The employer asks for a work authorisation, the nulla osta, for a named worker, who then applies
-        for an Italian visa. As of 23 November 2026, Italy’s quota decree allows 165,850
-        work entries in 2027, and Pakistan is among the countries with reserved places.
+        These are called “click days”. Only an employer in Italy can apply, not the worker. The last date is
+        31 December 2027, or earlier if the places run out. Pakistan is among the countries with reserved
+        places. We checked the dates again on 16 December 2026.
       </p>
 
-      <h2>What are the 2027 click days?</h2>
+      <h2>When does the Italy work visa open in 2027?</h2>
       <p>
         The dates are set in law by the{' '}
         <a href={DPCM} rel="noopener noreferrer" target="_blank" className={a}>
@@ -104,15 +112,21 @@ export default function ItalyClickDays2027Pakistan() {
         </table>
       </div>
       <p>
-        Each window stays open until 31 December 2027, but only while places remain. Requests still
+        Each window stays open until 31 December 2027, but only while places remain. That is the last date
+        for every type of work in the table. Requests still
         without a place six months after that date lapse, and so does a nulla osta not followed by a
         visa. Of the 650 self-employment places, 500 are for named groups such as investors, company
         officers and founders of innovative start-ups.
       </p>
 
-      <h2>Who applies on a click day: you or the employer?</h2>
+      <h2>Can you apply online for an Italy work visa from Pakistan?</h2>
       <p>
-        The employer. Under{' '}
+        No. The online request is the employer’s, for farm and seasonal work too. Italy’s portal asks the
+        employer to log in with SPID or CIE, Italy’s own digital identity. Anyone in Pakistan who offers to
+        “fill in the form” for you is not filling in this one.
+      </p>
+      <p>
+        Under{' '}
         <a href={ART22} rel="noopener noreferrer" target="_blank" className={a}>
           article 22 of Italy’s immigration law
         </a>{' '}
@@ -150,22 +164,33 @@ export default function ItalyClickDays2027Pakistan() {
         joint circular adds Kenya to the countries of origin from 2027.
       </p>
 
-      <h2>What is open now, before the click days?</h2>
+      <h2>Is anything open now, and what if the employer missed it?</h2>
       <p>
-        Pre-filling. The circular opened it on the Interior Ministry’s{' '}
+        Nothing is open until 12 January 2027. Employers could prepare their forms on the Interior
+        Ministry’s{' '}
         <a href={ALI} rel="noopener noreferrer" target="_blank" className={a}>
           ALI portal
         </a>{' '}
-        from 9:00 on 23 October 2026 to 20:00 on 7 December 2026, Italian time. From 9 to 13 December 2026
-        the portal reopens only to finish and save forms already started; no new forms can be added.
+        from 23 October to 7 December 2026. From 9 to 13 December they could only finish forms already
+        started. Both periods are over.
       </p>
       <p>
-        Pre-filling is also the employer’s job. A completed form is only marked ready to send; it goes in
-        from the click day, while places last. The{' '}
+        A finished form is waiting, marked ready to send. The employer still has to send it on the click day,
+        from 9:00 Italian time.
+      </p>
+      <p>
+        An employer who missed this has a second chance. The portal’s notice says new forms can be filled in
+        and sent from the day after each click day. For farm work, that means from 13 January 2027. Places
+        may already be taken by then. The{' '}
         <a href={MINLAVORO} rel="noopener noreferrer" target="_blank" className={a}>
           Ministry of Labour’s notice of 1 October 2026
         </a>{' '}
-        sets out the same dates.
+        sets out the same click days.
+      </p>
+      <p>
+        If someone in Pakistan says your Italian application is already in, ask for the employer’s name and
+        proof that the form was saved as “da inviare”, which means ready to send. Nobody can have a nulla osta
+        from the 2027 places yet.
       </p>
 
       <h2>What do you do at the Italian Embassy in Islamabad?</h2>

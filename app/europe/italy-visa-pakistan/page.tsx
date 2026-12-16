@@ -267,11 +267,12 @@ export default function ItalyVisaPakistanPage() {
             go in on set “click days”, and places are limited.
           </p>
           <p>
-            The next click days are in January and February 2027. Our{' '}
+            The next ones are 12 January 2027 for farm work, 9 February for tourism, 16 February for most other
+            listed jobs and 18 February for home care. Our{' '}
             <Link href="/blog/italy-click-days-2027-pakistan" className={a}>
-              guide to the 2027 click days
+              guide to the 2027 work visa dates
             </Link>{' '}
-            has the dates, the number of places and what the employer must do.
+            has the number of places, the last date and what the employer must do.
           </p>
           <p>
             Once the nulla osta is issued, you apply in Pakistan with it, the contract from the same desk, the
