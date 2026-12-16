@@ -4,6 +4,13 @@ import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 
 /**
+ * The code of the post whose link was followed. Links in our own posts on other sites end
+ * in ?p=<code>; the code names the post, not the reader. It is held in memory until the
+ * page is closed or reloaded, so a WhatsApp tap or a sent form can be credited to the post.
+ */
+let post = '';
+
+/**
  * Counts page views, visits and taps on WhatsApp or the phone number, with no cookie
  * and nothing saved on the device (growth plan, approved by the owner 16 Dec 2026).
  *
@@ -29,7 +36,9 @@ export function VisitCounter() {
       } catch {
         // An unreadable referrer counts as a direct visit.
       }
-      tag = new URLSearchParams(window.location.search).get('utm_source') ?? '';
+      const query = new URLSearchParams(window.location.search);
+      tag = query.get('utm_source') ?? '';
+      post = query.get('p') ?? '';
       entry = host !== window.location.hostname;
     }
     send({ event: entry ? 'visit' : 'view', path, host: entry ? host : '', tag: entry ? tag : '' });
@@ -57,7 +66,7 @@ function send(data: Record<string, string>) {
     // Old browsers: the region is simply unknown.
   }
   try {
-    navigator.sendBeacon('/api/visit', JSON.stringify({ ...data, zone }));
+    navigator.sendBeacon('/api/visit', JSON.stringify({ ...data, zone, post }));
   } catch {
     // Counting must never get in a visitor's way.
   }

@@ -48,6 +48,9 @@ export async function POST(req: Request) {
   if (!event || !path) return done;
 
   const line: Record<string, string> = { geo: 'site-visit', event, path, zone: text(d.zone, /^[A-Za-z_]+(\/[A-Za-z_+\-0-9]+){0,2}$/, 40) };
+  // The code of the post whose link was followed (?p=fb1). It names our post, not the reader.
+  const post = text(d.post, /^[a-z0-9-]+$/, 20);
+  if (post && event !== 'view') line.post = post;
   if (event === 'visit') {
     const host = text(d.host, /^[a-z0-9.\-]+$/i, 100).toLowerCase();
     const tag = text(d.tag, /^[a-z0-9._\-]+$/i, 40).toLowerCase();
