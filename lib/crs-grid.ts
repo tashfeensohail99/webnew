@@ -291,6 +291,45 @@ function transferCell(tier: 0 | 1 | 2, high: boolean): number {
   return high ? 50 : 25;
 }
 
+/* ------------------------------ printed tables ----------------------------- */
+
+/** For components/tools/CrsTables. Built from the constants above, never a second copy. Points are [no spouse, with spouse]. */
+export const CRS_TABLES = {
+  age: [
+    ...[18, 19].map((n) => ({ label: String(n), points: AGE[n] })),
+    { label: '20 to 29', points: AGE[20] },
+    ...Array.from({ length: 15 }, (_, i) => 30 + i).map((n) => ({ label: String(n), points: AGE[n] })),
+    { label: '45 or over', points: AGE[45] },
+  ],
+  education: [
+    { label: 'Secondary school', points: EDUCATION.secondary },
+    { label: 'One-year programme after school', points: EDUCATION.oneYear },
+    { label: 'Two-year programme', points: EDUCATION.twoYear },
+    { label: 'Bachelor’s degree, or three or more years', points: EDUCATION.bachelor },
+    { label: 'Two or more credentials, one of three years or more', points: EDUCATION.twoOrMore },
+    { label: 'Master’s, or a listed professional degree', points: EDUCATION.masters },
+    { label: 'Doctorate (PhD)', points: EDUCATION.doctoral },
+  ],
+  language: [
+    { label: 'CLB 4 or 5', level: 5 },
+    { label: 'CLB 6', level: 6 },
+    { label: 'CLB 7', level: 7 },
+    { label: 'CLB 8', level: 8 },
+    { label: 'CLB 9', level: 9 },
+    { label: 'CLB 10 or more', level: 10 },
+  ].map(({ label, level }) => ({ label, points: [lang1PerAbility(level, false), lang1PerAbility(level, true)] as [number, number] })),
+  canadianWork: ['1 year', '2 years', '3 years', '4 years', '5 years or more'].map((label, i) => ({ label, points: CANADIAN_WORK[i + 1] })),
+  // The same amounts section D of scoreCrs adds.
+  additional: [
+    { label: 'Provincial or territorial nomination', points: '600' },
+    { label: 'French at NCLC 7 in all four skills, with English at CLB 5 or more', points: '50' },
+    { label: 'The same French, with lower English or no English test', points: '25' },
+    { label: 'Post-secondary study in Canada, three years or longer', points: '30' },
+    { label: 'Post-secondary study in Canada, one or two years', points: '15' },
+    { label: 'A brother or sister in Canada who is a citizen or permanent resident', points: '15' },
+  ],
+} as const;
+
 /* --------------------------------- scoring -------------------------------- */
 
 export function scoreCrs(input: CrsInput): CrsBreakdown {

@@ -251,7 +251,8 @@ const DOCUMENTS: { title: string; body: ReactNode; guide?: string }[] = [
       <>
         Anything in Urdu — a nikah nama, a family registration certificate, a degree transcript — needs a
         certified translation into English or French. If a receiving body asks for attested documents,
-        read how <Link href="/blog/mofa-online-attestation" className="font-semibold text-accent-500 link-underline">MOFA online attestation</Link> works.
+        read how <Link href="/blog/mofa-online-attestation" className="font-semibold text-accent-500 link-underline">MOFA online attestation</Link> works, or find the{' '}
+        <Link href="/canada-immigration-from-pakistan/mofa-lahore" className="font-semibold text-accent-500 link-underline">MOFA office in Lahore</Link>.
       </>
     ),
   },

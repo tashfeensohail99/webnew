@@ -1,4 +1,7 @@
 import Link from 'next/link';
+import { NumberTable } from '@/components/NumberTable';
+import { minimumFor } from '@/lib/clb';
+import { FEE, TIME, TIMES_UPDATED, cad, pkr } from '@/lib/official-fees';
 
 /**
  * Published 23 November 2026. Every fact was read on 23 November 2026 from:
@@ -18,12 +21,16 @@ import Link from 'next/link';
  *    200(3)(f.1), 205(c)(ii), 209.2(1)(a)(ix)-(x) and 303.1(1), (2) and (6).
  * canada.ca was read through a page-fetch tool, not saved.
  *
+ * Re-checked 16 December 2026 (batch 38): the eligibility, how-to-apply and
+ * after-you-apply pages and the program delivery instructions; the conditions are
+ * unchanged. Added that day, under decision D3: the fees and the processing time,
+ * from lib/official-fees.ts, and the NCLC 5 scores, from lib/clb.ts.
+ *
  * Figures printed: the C$230 employer compliance fee (IRPR s. 303.1(1)); the
  * one-year, three-year and TEER 0-3 rules for the Canadian Experience Class
  * (IRPR s. 87.1(2)); NCLC 7 for the French category and extra points (MI s. 32;
  * category page). NCLC 5 is printed because the topic brief asked for the level
- * on IRCC's own page. Not printed: processing times, the work permit fee, the
- * open work permit holder fee, and the minimum time a spouse's application needs
+ * on IRCC's own page. Not printed: the open work permit holder fee, and the minimum time a spouse's application needs
  * left on the worker's permit (on IRCC's page only). The 2023 release's
  * "period of two years" is described as "a fixed period".
  *
@@ -72,7 +79,7 @@ const IRPR_303_1 = 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2002-227
 const TEF_FINDER = 'https://francais.cci-paris-idf.fr/candidat';
 const TCF_FEI = 'https://www.france-education-international.fr/en/test/tcf-canada';
 
-/** Requirement, the rule as of 23 November 2026, and where it is set. */
+/** Requirement, the rule as of 16 December 2026, and where it is set. */
 const RULES: [string, string, string, string][] = [
   ['Where you work', 'Any province or territory except Quebec. Remote work for an employer based in Quebec does not count.', 'IRCC instructions', PDI],
   ['Type of job', 'Any TEER category, except primary agriculture jobs in TEER 4 and 5. You must meet the job’s NOC requirements.', 'IRCC instructions', PDI],
@@ -92,7 +99,7 @@ export default function C16FrancophoneMobilityPakistan() {
           Yes, if an employer outside Quebec submits a C16 job offer for you, you show French at NCLC 5
           or higher in speaking and listening, and you meet the other conditions below.
         </strong>{' '}
-        As of 23 November 2026, C16 covers jobs in any TEER category except primary agriculture in TEER
+        As of 16 December 2026, C16 covers jobs in any TEER category except primary agriculture in TEER
         4 and 5. Nothing in IRCC’s instructions limits C16 by citizenship, so Pakistani citizens can use
         it if they meet the conditions.
       </p>
@@ -124,7 +131,7 @@ export default function C16FrancophoneMobilityPakistan() {
         <a href={RELEASE_2023} rel="noopener noreferrer" target="_blank" className={a}>
           announced the wider rules
         </a>{' '}
-        on 15 June 2023 for a fixed period. Its eligibility page and instructions, read on 23 November
+        on 15 June 2023 for a fixed period. Its eligibility page and instructions, read on 16 December
         2026, still apply them and give no end date. Our{' '}
         <Link href="/work-permits/lmia-exempt" className={a}>
           LMIA-exempt work permits guide
@@ -132,7 +139,7 @@ export default function C16FrancophoneMobilityPakistan() {
         explains what working without an LMIA involves.
       </p>
 
-      <h2>Who qualifies as of 23 November 2026?</h2>
+      <h2>Who qualifies for Francophone Mobility now?</h2>
       <p>
         IRCC’s{' '}
         <a href={ELIGIBILITY} rel="noopener noreferrer" target="_blank" className={a}>
@@ -143,13 +150,13 @@ export default function C16FrancophoneMobilityPakistan() {
       </p>
       <div
         role="region"
-        aria-label="Francophone Mobility (C16) work permit requirements and where each is set, as of 23 November 2026"
+        aria-label="Francophone Mobility (C16) work permit requirements and where each is set, as of 16 December 2026"
         tabIndex={0}
         className="not-prose overflow-x-auto rounded-2xl border border-rule bg-paper"
       >
         <table className="w-full text-left text-sm">
           <caption className="sr-only">
-            Francophone Mobility (C16) work permit requirements and where each is set, as of 23 November
+            Francophone Mobility (C16) work permit requirements and where each is set, as of 16 December
             2026
           </caption>
           <thead className="border-b border-rule text-xs uppercase tracking-[0.12em] text-ink-500">
@@ -188,6 +195,23 @@ export default function C16FrancophoneMobilityPakistan() {
         asks for proof of speaking and listening only. It accepts TEF or TCF results, written
         confirmation from a college or university of a French-language programme, or other proof of
         education in French.
+      </p>
+      <h3>What TEF or TCF score is NCLC 5?</h3>
+      <p>These are the lowest scores that reach NCLC 5, from IRCC’s conversion tables.</p>
+      <NumberTable
+        caption="Lowest TEF Canada and TCF Canada scores for NCLC 5 in listening and speaking"
+        columns={['Test', 'Listening', 'Speaking']}
+        rows={[
+          { label: 'TEF Canada', cells: [minimumFor('tef', 'listening', 5), minimumFor('tef', 'speaking', 5)] },
+          { label: 'TCF Canada', cells: [minimumFor('tcf', 'listening', 5), minimumFor('tcf', 'speaking', 5)] },
+        ]}
+      />
+      <p>
+        For TEF Canada, read the figure marked “Équivalence ancien score”, not the score out of 699. Our{' '}
+        <Link href="/tools/clb-converter" className={a}>
+          language converter
+        </Link>{' '}
+        has every level.
       </p>
       <p>
         The officer decides whether your evidence is enough. If not, the officer may ask for more, such
@@ -273,12 +297,24 @@ export default function C16FrancophoneMobilityPakistan() {
         unprocessed. If you are approved, you receive a port of entry letter of introduction, which is
         not your work permit. The permit is issued at the port of entry when you arrive in Canada.
       </p>
+
+      <h2>What does it cost, and how long does it take?</h2>
       <p>
-        This post does not quote processing times. Check{' '}
+        You pay {cad(FEE.workPermit)} for the work permit and {cad(FEE.biometrics)} for biometrics, {cad(FEE.workPermit + FEE.biometrics)} in
+        all, {pkr(FEE.workPermit + FEE.biometrics)}. The employer pays the {cad(FEE.employerCompliance)} compliance
+        fee. A language test, translations and a medical exam are extra.
+      </p>
+      <p>
+        IRCC’s tool showed {TIME.work} for work permits from Pakistan, updated {TIMES_UPDATED}. It covers all work
+        permits together, not C16 alone, and it is not a promise. Check{' '}
         <a href={TIMES} rel="noopener noreferrer" target="_blank" className={a}>
           IRCC’s processing-times tool
-        </a>
-        , choosing “Work permit (from outside Canada)” and Pakistan as the country you apply from.
+        </a>{' '}
+        again, or{' '}
+        <Link href="/tools/processing-times" className={a}>
+          see other countries
+        </Link>
+        .
       </p>
 
       <h2>Can your spouse and children come with you?</h2>

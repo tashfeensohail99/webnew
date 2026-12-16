@@ -95,6 +95,7 @@ export const NAV: NavGroup[] = [
           { href: '/canada-immigration-from-pakistan/medical-exam', label: 'Medical exam in Pakistan', status: 'live' },
           { href: '/canada-immigration-from-pakistan/biometrics', label: 'Biometrics in Pakistan', status: 'live' },
           { href: '/canada-immigration-from-pakistan/pr-card-residency', label: 'Keeping your PR from Pakistan', status: 'live' },
+          { href: '/canada-immigration-from-pakistan/mofa-lahore', label: 'MOFA attestation in Lahore', status: 'live' },
           { href: '/canada-immigration-from-pakistan/karachi', label: 'Applying from Karachi', status: 'live' },
           { href: '/canada-immigration-statistics-pakistan', label: 'Pakistan to Canada: official figures', status: 'live', blurb: 'Yearly counts from IRCC’s own tables' },
           { href: '/atlantic-immigration-program', label: 'Atlantic Immigration Program', status: 'live' },
@@ -150,6 +151,7 @@ export const NAV: NavGroup[] = [
           { href: '/study-in-canada/designated-learning-institutions', label: 'Designated learning institutions', status: 'live' },
           { href: '/study-in-canada/proof-of-funds', label: 'Proving your funds', status: 'live' },
           { href: '/study-in-canada/refusals', label: 'Study permit refusals', status: 'live' },
+          { href: '/study-visa-ratio-pakistan', label: 'Study visa ratio by country', status: 'live' },
         ],
       },
       {

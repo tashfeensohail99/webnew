@@ -171,7 +171,12 @@ export default function ItalyClickDays2027Pakistan() {
       <h2>What do you do at the Italian Embassy in Islamabad?</h2>
       <p>
         Once the nulla osta is issued, you apply for a long-stay (type D) work visa. A nulla osta is valid
-        for no more than six months from issue, so do not let it lapse. This is a national visa, separate
+        for no more than six months from issue, so do not let it lapse. Fees and the other visa types are in
+        our{' '}
+        <Link href="/europe/italy-visa-pakistan" className={a}>
+          Italy visa guide
+        </Link>
+        . This is a national visa, separate
         from the short-stay Schengen visa covered in{' '}
         <Link href="/blog/schengen-visa-refusals-pakistan-2025" className={a}>
           Schengen visa refusals in Pakistan

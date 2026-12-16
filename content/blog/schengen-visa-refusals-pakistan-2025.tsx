@@ -192,6 +192,10 @@ export default function SchengenVisaRefusalsPakistan2025() {
         <Link href="/europe/denmark-visit-visa" className={a}>
           Denmark visit visa guide
         </Link>
+        . The fee, the documents and which embassy handles each country are in our{' '}
+        <Link href="/europe/schengen-visa-pakistan" className={a}>
+          Schengen visa guide
+        </Link>
         .
       </p>
       <p>

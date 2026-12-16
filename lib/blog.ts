@@ -85,11 +85,12 @@ export const POSTS: Post[] = [
   },
   {
     slug: 'c16-francophone-mobility-pakistan',
-    title: 'C16 Francophone Mobility Work Permit: Pakistan',
+    title: 'Francophone Mobility Work Permit (C16): Who Qualifies',
     short: 'C16 Francophone Mobility',
     description:
-      'As of 23 November 2026, C16 needs a job offer outside Quebec and NCLC 5 French in speaking and listening. Who qualifies from Pakistan, and how to apply.',
+      'Francophone Mobility (C16) needs a job offer outside Quebec and NCLC 5 French in speaking and listening. TEF and TCF scores, fees, time and how to apply.',
     published: '2026-11-23',
+    updated: '2026-12-16',
     topic: 'Canada',
     guide: { href: '/work-permits/lmia-exempt', label: 'LMIA-exempt work permits guide' },
     sources: [

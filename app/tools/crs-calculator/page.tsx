@@ -3,8 +3,10 @@ import Link from 'next/link';
 import { PageHero, Section, SectionHeading, ShortAnswer, Callout, FAQ, CTASection } from '@/components/ui';
 import { CompareTable } from '@/components/CompareTable';
 import { CrsCalculator } from '@/components/tools/CrsCalculator';
+import { CrsTables, LatestRounds } from '@/components/tools/CrsTables';
 import { getWhatsAppChannel } from '@/lib/wa-channel';
 import { CRS_GRID_VERIFIED_ON, OFFICIAL_CALCULATOR_URL } from '@/lib/crs-grid';
+import { latestDraws } from '@/lib/ee-draws';
 
 /**
  * The CRS calculator page.
@@ -27,9 +29,9 @@ import { CRS_GRID_VERIFIED_ON, OFFICIAL_CALCULATOR_URL } from '@/lib/crs-grid';
  * scoring behaviour of each named tool.
  */
 export const metadata: Metadata = {
-  title: 'CRS Calculator — Express Entry Points',
+  title: 'CRS Calculator 2026: Express Entry Points Table',
   description:
-    'Free Express Entry CRS calculator on the grid in force since 3 November 2026, with high-wage work and job offers. Check it against IRCC’s own tables.',
+    'Free CRS score calculator on IRCC’s grid of 3 November 2026, with the points tables for age, education and language, and the latest Express Entry cut-offs.',
   alternates: { canonical: '/tools/crs-calculator' },
 };
 
@@ -66,7 +68,7 @@ const FAQS = [
 ];
 
 export default async function CrsCalculatorPage() {
-  const { digits } = await getWhatsAppChannel();
+  const [{ digits }, rounds] = await Promise.all([getWhatsAppChannel(), latestDraws()]);
 
   return (
     <>
@@ -190,6 +192,9 @@ export default async function CrsCalculatorPage() {
           </div>
         </div>
       </Section>
+
+      <CrsTables />
+      <LatestRounds draws={rounds?.draws.slice(0, 8) ?? []} />
 
       <Section tone="paper">
         <div className="mx-auto max-w-3xl">

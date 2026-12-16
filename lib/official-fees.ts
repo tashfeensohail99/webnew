@@ -7,12 +7,14 @@
  * - times for people applying from Pakistan and in-Canada extensions: the data
  *   behind IRCC's processing times tool, updated 9 December 2026;
  * - permanent residence times: the same tool, updated 7 December 2026 (monthly);
- * - centre charges: VFS Global's Canada page for Pakistan, effective 1 November 2026.
+ * - centre charges: VFS Global's Canada page for Pakistan, effective 1 November 2026;
+ * - extending a study permit, and restoring status: IRCC's extend-study-permit page.
  *
  * RE-CHECK MONTHLY. When a number changes, update it here, then the sentences
  * that repeat it as text: the visa-fees guide (short answer, FAQs, metadata),
  * the cost FAQs on /canada-visit-visa,
- * /work-permit-canada (also its cost cards) and /family-sponsorship/spouse-partner. Then move the dates below.
+ * /work-permit-canada (also its cost cards), /family-sponsorship/spouse-partner and
+ * /study-in-canada/study-permit-extension (short answer, FAQ and metadata). Then move the dates below.
  */
 export const FEES_CHECKED = '16 December 2026';
 export const FEES_PAGE_DATE = '1 December 2026';
@@ -40,6 +42,8 @@ export const FEE = {
   familySponsor: 1260,
   familyChild: 180,
   prRight: 600,
+  /** Restoring status as a student, C$250.50 from 1 December 2026, with the C$150 new permit. */
+  restoreStudent: 400.5,
 } as const;
 
 /**
@@ -57,6 +61,7 @@ export const TIME = {
   superVisa: '127 days',
   study: '4 weeks',
   work: '10 weeks',
+  studyExtension: '6 weeks',
   spouseAbroad: 'About 18 months',
   spouseAbroadQuebec: 'About 34 months',
   cec: 'About 6 months',

@@ -213,6 +213,10 @@ export default function VisaRatioPage() {
             <Link href="/study-in-canada/refusals" className={a}>
               study permit refusals guide
             </Link>
+            . For the UK, Australia and Europe, see the{' '}
+            <Link href="/study-visa-ratio-pakistan" className={a}>
+              study visa ratio by country
+            </Link>
             .
           </p>
         </Prose>

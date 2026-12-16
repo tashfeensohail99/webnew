@@ -276,6 +276,10 @@ export default function UkPage() {
               <Link href="/blog/uk-visit-visa-refused-pakistan" className="font-semibold text-accent-500 link-underline">
                 UK visit visa refused from Pakistan
               </Link>
+              . What each visa costs in pounds and rupees is on{' '}
+              <Link href="/uk/visa-fees-pakistan" className="font-semibold text-accent-500 link-underline">
+                UK visa fees from Pakistan
+              </Link>
               . Approved with no sticker in your passport? Read{' '}
               <Link href="/blog/uk-evisa-pakistan" className="font-semibold text-accent-500 link-underline">
                 the UK eVisa from Pakistan

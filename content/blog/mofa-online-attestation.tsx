@@ -7,7 +7,8 @@ import Link from 'next/link';
  * only); the attestation portal's checklists and destination directory (Canada:
  * "Accepts Apostille"). The portal's help pages still describe the earlier
  * appointment-and-collect flow; the post says so rather than pick a side
- * silently. No fees: MOFA sets them per document category on the portal.
+ * silently. No fees here: they are on /canada-immigration-from-pakistan/mofa-lahore,
+ * with the Lahore office and what each document needs first.
  */
 const a = 'font-semibold';
 
@@ -130,6 +131,16 @@ export default function MofaOnlineAttestation() {
           police certificate
         </Link>
         , which is a separate process again.
+      </p>
+
+      <h2>Where can you find fees and the Lahore office?</h2>
+      <p>
+        MOFA’s fee for each type of document, the Lahore address and phone number, and who must sign a
+        document before MOFA will attest it are on our page about the{' '}
+        <Link href="/canada-immigration-from-pakistan/mofa-lahore" className={a}>
+          MOFA office in Lahore
+        </Link>
+        .
       </p>
 
       <h2>Using the MOFA attestation portal: two practical notes</h2>

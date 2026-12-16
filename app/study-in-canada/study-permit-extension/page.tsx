@@ -14,7 +14,9 @@ import {
   ShortAnswer,
 } from '@/components/ui';
 import { CompareTable } from '@/components/CompareTable';
+import { Out } from '@/components/Out';
 import { ReviewedBy } from '@/components/ReviewedBy';
+import { FEE, FEES_CHECKED, TIME, cad } from '@/lib/official-fees';
 import { SERVICE } from '@/lib/site';
 
 /**
@@ -23,15 +25,23 @@ import { SERVICE } from '@/lib/site';
  * The one thing this page has to land: a study permit is a deadline, not a
  * document. Almost every serious problem in this area comes from applying late
  * — or not at all — and everything else on the page is downstream of that.
+ *
+ * Since 16 December 2026 (batch 38, decision D3) it prints IRCC's dated time and
+ * fees, from lib/official-fees.ts. Source: IRCC's extend-study-permit pages (main
+ * page dated 2026-09-17 with the 1 December 2026 restoration fee; the three
+ * sub-pages dated 2024-08-09) and guide 5552, all read on 16 December 2026. Re-check monthly.
  */
 export const metadata: Metadata = {
-  title: 'Extending a Study Permit in Canada',
+  title: 'Study Permit Extension Canada: Time, Fee, Steps',
   description:
-    'When and how to extend a study permit, what maintained status protects while a decision is pending, and how restoration works if a permit expires first.',
+    'Study permit extension in Canada: IRCC’s current processing time, the C$150 fee, when to apply, documents, maintained status and restoration if it expired.',
   alternates: { canonical: '/study-in-canada/study-permit-extension' },
 };
 
 const PAGE = 'study-permit-extension';
+const GUIDE_5552 =
+  'https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5552-applying-change-conditions-extend-your-stay-canada-student.html';
+const IRCC_EXTEND = 'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/extend-study-permit';
 
 const WHEN_TO_EXTEND = [
   {
@@ -90,7 +100,7 @@ const STEPS = [
 const FAQS = [
   {
     q: 'How early should I apply to extend?',
-    a: 'Well before expiry — early enough that a missing document, a slow enrolment letter or a payment problem does not push you past the date. There is no advantage in waiting, and the entire protection of maintained status depends on IRCC receiving the application while your permit is still valid.',
+    a: 'IRCC says at least 30 days before your permit expires. Earlier is safer, so that a missing document, a slow enrolment letter or a payment problem does not push you past the date. Maintained status depends on IRCC receiving the application while your permit is still valid.',
   },
   {
     q: 'What exactly is maintained status?',
@@ -113,8 +123,16 @@ const FAQS = [
     a: 'It can. Eligibility for a post-graduation work permit depends heavily on holding valid status at the right moments and on studying at an eligible institution under a valid permit throughout. A gap in status during your studies is one of the things that most reliably causes problems later, long after the gap itself is closed.',
   },
   {
-    q: 'Will you tell me how long an extension takes?',
-    a: 'No, and you should be wary of anyone who does. IRCC publishes current processing times on its own site and they move. Any number we printed here would be wrong within months and you might plan a travel booking or a job start around it.',
+    q: 'How long does a study permit extension take?',
+    a: 'IRCC’s page showed 6 weeks when we checked on 16 December 2026. It changes often and is not a promise, so look at IRCC’s page again before you plan anything. If you applied before your permit expired and stay in Canada, you can keep studying under the same conditions while you wait.',
+  },
+  {
+    q: 'How much does it cost to extend a study permit?',
+    a: 'C$150 for each person, on IRCC’s page on 16 December 2026. If your permit has already expired, restoring your status and getting a new permit costs C$400.50 together.',
+  },
+  {
+    q: 'Do I need a new attestation letter to extend?',
+    a: 'If you are changing school or level of study, yes, unless you meet one of IRCC’s exceptions. That has been the rule since 22 January 2025. If you are staying at the same school and level, IRCC asks for your school’s letter of enrolment instead.',
   },
   {
     q: 'Can you guarantee my extension will be approved?',
@@ -147,12 +165,37 @@ export default function StudyPermitExtensionPage() {
         </Link>
       </PageHero>
       <ShortAnswer question="How do I extend my study permit in Canada?">
-        Apply online to IRCC from inside Canada, and make sure your application is received before
-        your current permit expires. You must still be enrolled at a designated learning institution,
-        actively studying and able to support yourself. If it arrives in time and you stay in Canada,
-        you may generally continue under your old permit’s conditions until IRCC decides.
+        Apply online to IRCC from inside Canada at least 30 days before your permit expires. The fee is
+        C$150, and IRCC’s processing time was 6 weeks on 16 December 2026. If you apply in time and stay
+        in Canada, you can keep studying under the same conditions until IRCC decides.
       </ShortAnswer>
       <OnThisPage path="/study-in-canada/study-permit-extension" />
+
+      {/* ===================== TIME AND FEE ===================== */}
+      <Section tone="alt">
+        <SectionHeading
+          eyebrow="Time and cost"
+          title="How long does a study permit extension take, and what does it cost?"
+          subtitle={`From IRCC’s own page, read on ${FEES_CHECKED}.`}
+        />
+        <CompareTable
+          caption="IRCC’s processing time, fees and deadlines for extending a study permit"
+          columns={['What you want to know', 'IRCC’s answer']}
+          rows={[
+            { label: 'Processing time', cells: [<strong key="t" className="text-ink-900">{TIME.studyExtension}</strong>] },
+            { label: 'Extension fee', cells: [<strong key="f" className="text-ink-900">{cad(FEE.studyPermit)}</strong>] },
+            { label: 'When to apply', cells: ['At least 30 days before the permit expires'] },
+            { label: 'If the permit has already expired', cells: [`C$${FEE.restoreStudent.toFixed(2)}, which restores your status and pays for a new permit`] },
+            { label: 'Changing to a new college or university', cells: ['IRCC aims for 60 days if you say so in the form'] },
+          ]}
+        />
+        <Prose>
+          <p>
+            Times move, so look at <Out href={`${IRCC_EXTEND}.html`}>IRCC’s page</Out> again on the day you apply.
+            Check your passport first: a permit cannot be extended past the date your passport expires.
+          </p>
+        </Prose>
+      </Section>
 
       {/* ===================== WHY IT MATTERS ===================== */}
       <Section tone="paper">
@@ -249,6 +292,39 @@ export default function StudyPermitExtensionPage() {
             </li>
           ))}
         </ol>
+      </Section>
+
+      {/* ===================== DOCUMENTS ===================== */}
+      <Section tone="alt">
+        <SectionHeading
+          eyebrow="Document checklist"
+          title="What documents do you need to extend a study permit?"
+          subtitle="IRCC builds a checklist from your answers online. These are the papers to have ready."
+        />
+        <CompareTable
+          caption="Documents to prepare for a study permit extension"
+          columns={['Document', 'What to check']}
+          rows={[
+            { label: 'Letter from your school', cells: ['A letter of enrolment if you are staying, or a letter of acceptance from a new school. The school must confirm it to IRCC'] },
+            { label: 'Attestation letter (PAL or TAL)', cells: ['Needed if you change school or level of study, unless an exception applies'] },
+            { label: 'Passport', cells: ['Copies of the main page and of your last Canadian entry stamp. It must be valid for longer than the permit you want'] },
+            { label: 'Transcripts', cells: ['Proof of how your studies are going, from your last periods of study'] },
+            { label: 'Proof of funds', cells: ['Enough for tuition, living costs and travel, without counting on work in Canada'] },
+            { label: 'Quebec acceptance certificate (CAQ)', cells: ['If you study in Quebec. Some people do not need one'] },
+          ]}
+        />
+        <Prose>
+          <p>
+            If your school does not confirm the letter by IRCC’s deadline, IRCC returns the application and the fee.
+            Ask the school to watch for the request. IRCC’s{' '}
+            <Out href={`${IRCC_EXTEND}/how-to-apply.html`}>how-to-apply page</Out> and{' '}
+            <Out href={GUIDE_5552}>guide 5552</Out> have the rest, and our guide to the{' '}
+            <Link href="/study-in-canada/provincial-attestation-letter" className="font-semibold text-accent-500 link-underline">
+              attestation letter
+            </Link>{' '}
+            lists the exceptions.
+          </p>
+        </Prose>
       </Section>
 
       {/* ===================== MAINTAINED STATUS ===================== */}
@@ -480,12 +556,11 @@ export default function StudyPermitExtensionPage() {
 
       {/* ===================== SOURCES ===================== */}
       <Section tone="alt">
-        <SectionHeading eyebrow="Where the current details live" title="Fees, timelines and requirements" />
+        <SectionHeading eyebrow="Where the current details live" title="Where does IRCC publish the current rules?" id="fees-timelines-and-requirements" />
         <Prose>
           <p>
-            Application fees, processing times and the current rules on maintained status all change. We deliberately do not publish those figures here — a number
-            that is correct today becomes a liability on a page you might read next year, and a student
-            planning around a stale timeline is exactly how status gets lost.
+            Fees, processing times and the rules on maintained status all change. The figures on this page were
+            read on {FEES_CHECKED}. If IRCC’s page says something different today, follow IRCC.
           </p>
           <p>
             IRCC publishes the current requirements for extending a study permit on{' '}
@@ -534,7 +609,7 @@ export default function StudyPermitExtensionPage() {
           <FAQ items={FAQS} />
         </div>
         <div className="mx-auto mt-10 max-w-3xl">
-          <ReviewedBy updated="July 2026" />
+          <ReviewedBy updated="16 December 2026" />
         </div>
       </Section>
 

@@ -64,6 +64,8 @@ const HELP: { icon: 'plane' | 'permit' | 'refresh' | 'building'; title: string; 
     icon: 'plane',
     title: 'Schengen visitor visas',
     body: 'The most common thing people actually need, and heavily refused for Pakistani applicants. One thing worth knowing before you start: you are supposed to apply to your main destination, not to whichever country is rumoured to be easiest. Picking the “easy” consulate is itself a refusal risk.',
+    href: '/europe/schengen-visa-pakistan',
+    cta: 'Price, embassies and approval figures',
   },
   {
     icon: 'permit',
@@ -74,6 +76,13 @@ const HELP: { icon: 'plane' | 'permit' | 'refresh' | 'building'; title: string; 
     icon: 'refresh',
     title: 'If you were refused',
     body: 'A Schengen refusal has its own appeal route and its own deadlines, and they differ by country. Send us the letter.',
+  },
+  {
+    icon: 'permit',
+    title: 'Italy: visit, study, work and family',
+    body: 'One of the most searched countries in Pakistan, and one of the most mis-sold. A work visa starts with an employer in Italy, and a study visa starts with a university. Neither can be bought from an agent.',
+    href: '/europe/italy-visa-pakistan',
+    cta: 'Italy visa guide',
   },
   {
     icon: 'building',

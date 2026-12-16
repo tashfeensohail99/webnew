@@ -12,6 +12,10 @@
   "question": "Who needs a Canadian immigration medical exam from Pakistan?"
  },
  {
+  "path": "/canada-immigration-from-pakistan/mofa-lahore",
+  "question": "Where is the MOFA office in Lahore, and do I still need to go?"
+ },
+ {
   "path": "/canada-immigration-from-pakistan/police-certificate",
   "question": "How do I get a Pakistani police certificate for Canada?"
  },
@@ -50,6 +54,14 @@
  {
   "path": "/europe/denmark-visit-visa",
   "question": "How do I apply for a Denmark visit visa from Pakistan, and why are so many refused?"
+ },
+ {
+  "path": "/europe/italy-visa-pakistan",
+  "question": "How do I get an Italy visa from Pakistan, and what does it cost?"
+ },
+ {
+  "path": "/europe/schengen-visa-pakistan",
+  "question": "How do I get a Schengen visa from Pakistan?"
  },
  {
   "path": "/express-entry/category-based-draws",
@@ -128,6 +140,10 @@
   "question": "Can international students work in Canada, and for how many hours?"
  },
  {
+  "path": "/study-visa-ratio-pakistan",
+  "question": "Which countries approve the most study visas from Pakistan?"
+ },
+ {
   "path": "/tools/clb-converter",
   "question": "How do I convert IELTS, CELPIP or PTE scores to CLB?"
  },
@@ -142,6 +158,10 @@
  {
   "path": "/tools/visa-approval-rates",
   "question": "What is Canada's visa approval rate by country?"
+ },
+ {
+  "path": "/uk/visa-fees-pakistan",
+  "question": "How much is a UK visa from Pakistan?"
  },
  {
   "path": "/visitor-visa/bank-statement",

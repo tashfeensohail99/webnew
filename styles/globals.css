@@ -712,6 +712,9 @@ footer.bg-navy .text-ink-400 {
 .prose-lux ul { margin-top: 1.25rem; padding-left: 0; list-style: none; }
 .prose-lux ul li { position: relative; padding-left: 1.6rem; margin-top: 0.6rem; }
 .prose-lux ul li::before { content: ''; position: absolute; left: 0; top: 0.65rem; width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: var(--color-gold-500); }
+.prose-lux ol { margin-top: 1.25rem; padding-left: 1.6rem; list-style: decimal; }
+.prose-lux ol li { padding-left: 0.35rem; margin-top: 0.6rem; }
+.prose-lux ol li::marker { color: var(--color-gold-600); font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

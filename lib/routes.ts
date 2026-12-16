@@ -42,6 +42,11 @@ export const ROUTES: Route[] = [
   { path: '/europe/denmark-startup-visa', reviewed: '2026-11-17', priority: 0.7, changeFrequency: 'monthly', dataPage: true },
   // Batch 27, 22 Nov 2026: new guide, no human review to claim yet.
   { path: '/europe/denmark-visit-visa', reviewed: '2026-11-22', priority: 0.7, changeFrequency: 'monthly', dataPage: true },
+  // Batch 38, 16 Dec 2026: official fees and figures, from lib/abroad-fees.ts. Re-check monthly.
+  { path: '/europe/schengen-visa-pakistan', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/europe/italy-visa-pakistan', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/uk/visa-fees-pakistan', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/study-visa-ratio-pakistan', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
 
   // Trust. The team page is the highest-value page on the site once it has names.
   { path: '/about', reviewed: '2026-10-28', priority: 0.7, changeFrequency: 'monthly' },
@@ -96,6 +101,8 @@ export const ROUTES: Route[] = [
   { path: '/canada-immigration-from-pakistan/pr-card-residency', reviewed: '2026-11-22', priority: 0.7, changeFrequency: 'monthly', dataPage: true },
   // Official fees and times, from lib/official-fees.ts. Re-check monthly.
   { path: '/canada-immigration-from-pakistan/visa-fees', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  // From MOFA's own pages, which contradict each other in places. Re-check monthly.
+  { path: '/canada-immigration-from-pakistan/mofa-lahore', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
   // IRCC's counts for Pakistani citizens, from lib/ircc-pakistan.json. Refreshed by hand with scripts/ircc-figures.py.
   { path: '/canada-immigration-statistics-pakistan', reviewed: '2026-11-09', priority: 0.7, changeFrequency: 'monthly', dataPage: true },
   { path: '/express-entry', reviewed: '2026-07-20', priority: 0.9, changeFrequency: 'monthly' },

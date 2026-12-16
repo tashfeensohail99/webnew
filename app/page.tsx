@@ -87,6 +87,7 @@ const TICKER: [string, string][] = [
   ['/europe', 'Europe & Schengen'],
   ['/europe/denmark-startup-visa', 'Start-up Denmark'],
   ['/europe/denmark-visit-visa', 'Denmark visit visa'],
+  ['/europe/italy-visa-pakistan', 'Italy visa'],
 ];
 
 const STEPS = [
@@ -158,10 +159,12 @@ const GUIDES: { heading: string; href: string; links: [string, string][] }[] = [
     heading: 'Europe, UK & USA',
     href: '/europe',
     links: [
+      ['/europe/schengen-visa-pakistan', 'Schengen visa from Pakistan'],
+      ['/europe/italy-visa-pakistan', 'Italy visa from Pakistan'],
       ['/europe/denmark-startup-visa', 'Start-up Denmark (founders)'],
       ['/europe/denmark-visit-visa', 'Denmark visit visa'],
-      ['/europe', 'Schengen visas & European routes'],
       ['/uk', 'United Kingdom'],
+      ['/uk/visa-fees-pakistan', 'UK visa fees'],
       ['/usa', 'United States'],
     ],
   },

@@ -10634,6 +10634,174 @@ export const FACTS: Record<string, Fact> = {
     sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/temporary-residents/foreign-workers/exemption-codes/entrepreneurs-self-employed-seeking-only-temp-residence-r205-c11.html',
     checked: '2026-12-16',
   },
+  mofaLahoreOffice: {
+    id: 'pk.mofa.lahore-office-2026-12',
+    claim:
+      'MOFA’s Foreign Affairs Liaison Office in Lahore is at 43-N, Gulberg III, phone 042-99268247-8, email campofficelahore@mofa.gov.pk. MOFA gives hours for the Islamabad hall only (Monday to Friday, 8:00 am to 4:00 pm).',
+    provenance: 'primary',
+    source: 'MOFA, SOPs for Attestation of Documents, May 2026, section 1.5 (scanned PDF)',
+    sourceUrl: 'https://mofa.gov.pk/storage/files/1/6a8535a9aff29.pdf',
+    checked: '2026-12-16',
+    note: 'The contact page says Gulberg II and 042-37824023. A notice of January 2024 says the office moved to 43-N Block, Gulberg III, on 1 February 2024.',
+  },
+  mofaFees: {
+    id: 'pk.mofa.attestation-fees-2026-12',
+    claim:
+      'MOFA’s fees per document: general attestation PKR 10 (personal, educational, experience) or PKR 60 (legal, commercial); apostille PKR 3,000 (personal, educational, experience), PKR 4,500 (legal) or PKR 12,000 (commercial).',
+    provenance: 'primary',
+    source: 'MOFA, Fee Structure & Online Payment',
+    sourceUrl: 'https://attestation.mofa.gov.pk/fees',
+    checked: '2026-12-16',
+    note: 'The SOPs call the general charge a revenue stamp and list Rs 25 for some documents.',
+  },
+  mofaPhysicalPresence: {
+    id: 'pk.mofa.physical-presence',
+    claim:
+      'MOFA requires physical presence for powers of attorney, divorce certificates, commercial documents and affidavits; couriers cannot submit them.',
+    provenance: 'primary',
+    source: 'MOFA, SOPs for Attestation of Documents, May 2026, section 1.6',
+    sourceUrl: 'https://mofa.gov.pk/storage/files/1/6a8535a9aff29.pdf',
+    checked: '2026-12-16',
+  },
+  ukVisaFees2026: {
+    id: 'uk.fees.outside-uk-2026-10-08',
+    claim:
+      'UK fees for applications outside the UK from 8 October 2026: visit £135 (6 months), £506 (2 years), £903 (5 years), £1,128 (10 years); student £558; Skilled Worker £819 (3 years or less) or £1,618; Health and Care £324 (3 years or less); route to settlement £2,064; Global Talent £766.',
+    provenance: 'primary',
+    source: 'Home Office immigration and nationality fees, 8 October 2026',
+    sourceUrl: 'https://www.gov.uk/government/publications/visa-regulations-revised-table/home-office-immigration-and-nationality-fees-8-october-2026',
+    checked: '2026-12-16',
+  },
+  ukHealthSurcharge: {
+    id: 'uk.ihs.rates-2026-12',
+    claim:
+      'The UK immigration health surcharge is £776 a year for students, their dependants and under-18s, and £1,035 a year for most others; none for visitors or stays of six months or less applied for outside the UK. It is refunded if the visa is refused.',
+    provenance: 'primary',
+    source: 'GOV.UK, Pay for UK healthcare as part of your immigration application',
+    sourceUrl: 'https://www.gov.uk/healthcare-immigration-application/how-much-pay',
+    checked: '2026-12-16',
+  },
+  ukTbTestPakistan: {
+    id: 'uk.tb.pakistan-fees-2026-02',
+    claim:
+      'UK TB test fees in Pakistan: PKR 15,000 (AMC) or PKR 14,000 (IOM) from age 11; PKR 11,000 or PKR 10,000 below 11. Clinics in Islamabad, Lahore, Karachi and Mirpur.',
+    provenance: 'primary',
+    source: 'GOV.UK, Tuberculosis testing in Pakistan (updated 20 February 2026)',
+    sourceUrl: 'https://www.gov.uk/government/publications/tuberculosis-test-for-a-uk-visa-clinics-in-pakistan/tuberculosis-testing-in-pakistan',
+    checked: '2026-12-16',
+  },
+  ukProcessingTimes: {
+    id: 'uk.times.outside-uk-2026-09-09',
+    claim:
+      'GOV.UK’s decision times for applications outside the UK: 3 weeks for Standard Visitor, Student and Skilled Worker; 12 weeks for a partner or spouse.',
+    provenance: 'primary',
+    source: 'GOV.UK, Visa processing times: applications outside the UK (updated 9 September 2026)',
+    sourceUrl: 'https://www.gov.uk/guidance/visa-processing-times-applications-outside-the-uk',
+    checked: '2026-12-16',
+  },
+  schengenFee: {
+    id: 'eu.schengen.fee-2026-12',
+    claim:
+      'A Schengen visa costs €90 for adults and €45 for children aged 6 to 11. Apply at least 15 days and at most 6 months before travel; the normal decision time is 15 days, extendable to 45.',
+    provenance: 'primary',
+    source: 'European Commission, Applying for a Schengen visa',
+    sourceUrl: 'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en',
+    checked: '2026-12-16',
+  },
+  schengenRepresentation: {
+    id: 'eu.schengen.representation-pakistan-2026-12',
+    claim:
+      'In Pakistan, the Netherlands represents Finland for Schengen visas (Finland’s Islamabad embassy closed on 16 June 2026), Germany represents Latvia, Belgium handles Luxembourg, the Czech Republic Slovakia, and Denmark Iceland.',
+    provenance: 'primary',
+    source: 'Finland abroad: Pakistan (26 May 2026); Latvian MFA list (25 June 2026); Belgian, Czech and Danish embassy visa pages',
+    sourceUrl: 'https://finlandabroad.fi/web/pak/current-affairs/-/asset_publisher/h5w4iTUJhNne/content/suomen-islamabadin-suurlahetysto-sulkeutuu-16.6.2026/384951',
+    checked: '2026-12-16',
+    note: 'Not confirmed: Lithuania, Estonia, Norway, Malta, Slovenia, Croatia, Liechtenstein.',
+  },
+  italyVisaFees: {
+    id: 'it.fees.pakistan-2026-q4',
+    claim:
+      'Italy’s consular fees in Pakistan, October to December 2026: short stay €90 (PKR 29,240), child €45 (PKR 14,620), long stay €116 (PKR 37,690), national study visa €50 (PKR 16,250).',
+    provenance: 'primary',
+    source: 'Consulate General of Italy in Karachi, Cost for a visa and how to pay',
+    sourceUrl: 'https://conskarachi.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/',
+    checked: '2026-12-16',
+    note: 'Rupee amounts change every three months. The Islamabad page stopped at September 2026 with the same amounts.',
+  },
+  italyCentres: {
+    id: 'it.visa.centres-pakistan-2026-09',
+    claim:
+      'Italy’s visa centres in Multan and Faisalabad closed on 6 September 2026. The embassy’s applicants use Islamabad or Lahore; there is a waiting list for work and family visas.',
+    provenance: 'primary',
+    source: 'Embassy of Italy in Islamabad, public notice of 4 September 2026 and notice of 25 July 2026',
+    sourceUrl: 'https://ambislamabad.esteri.it/en/news/dall_ambasciata/2026/09/public-notice-5/',
+    checked: '2026-12-16',
+  },
+  studyPermitExtension: {
+    id: 'ca.study.extension-2026-12',
+    claim:
+      'IRCC’s page showed 6 weeks and C$150 for a study permit extension, C$400.50 for restoration with a new permit (from 1 December 2026), and says to apply at least 30 days before expiry.',
+    provenance: 'primary',
+    source: 'IRCC, Extend your study permit or restore your status (page details 2026-09-17)',
+    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/extend-study-permit.html',
+    checked: '2026-12-16',
+  },
+  ukStudyOutcomesPakistan: {
+    id: 'uk.study.outcomes-pakistan-2026-09',
+    claim:
+      'UK Student visas, Pakistani main applicants outside the UK: 2024 issued 35,165, refused 2,935, withdrawn 1,851; 2025 issued 30,464, refused 3,611, withdrawn 829; January to September 2026 issued 7,457, refused 2,949, withdrawn 3,377 (provisional). All nationalities in 2026 so far: 94.9% issued.',
+    provenance: 'primary',
+    source: 'Home Office, Entry clearance visa outcomes detailed datasets, year ending September 2026 (26 November 2026), sheet Data_Vis_D02',
+    sourceUrl: 'https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables',
+    checked: '2026-12-16',
+    note: 'Shares on the site are issued / (issued + refused). Short-term study is separate: 2025 issued 5, refused 4,597.',
+  },
+  auStudyGrantPakistan: {
+    id: 'au.study.grants-pakistan-2026-10',
+    claim:
+      'Australian student visas, Pakistani primary applicants outside Australia: 2024 granted 2,923, refused 7,003; 2025 granted 1,556, refused 1,540; January to October 2026 granted 1,875, refused 1,411. Counting family members and people in Australia, 2025 was 6,206 and 4,840 (56.2%).',
+    provenance: 'primary',
+    source: 'Australian Department of Home Affairs, BP0015 student visa grant rates to 31 October 2026',
+    sourceUrl: 'https://data.gov.au/data/dataset/student-visas',
+    checked: '2026-12-16',
+  },
+  fiStudyPakistan: {
+    id: 'fi.study.decisions-pakistan-2026-11',
+    claim:
+      'Finnish first residence permits for studies, Pakistani citizens: 2025 positive 989, negative 48, expired 14; January to November 2026 positive 429, negative 99, expired 214. Pakistanis must prove identity in Doha, and Finland said on 2 July 2026 that they could not travel there.',
+    provenance: 'primary',
+    source: 'Finnish Immigration Service statistics; Finland abroad: Qatar (2 July 2026)',
+    sourceUrl: 'https://statistics.migri.fi/#decisions/21205/59/3?start=660&end=671',
+    checked: '2026-12-16',
+  },
+  nzStudyPakistan: {
+    id: 'nz.study.decisions-pakistan-2025',
+    claim:
+      'New Zealand student visas, Pakistani applicants outside New Zealand: 2024 approved 153, declined 487 of 644; 2025 approved 185, declined 216 of 410.',
+    provenance: 'primary',
+    source: 'Immigration New Zealand, Overseas student visa application decisions for 2025 and 2024',
+    sourceUrl: 'https://www.immigration.govt.nz/study/for-education-providers/data-and-processing-times-for-international-student-visas/offshore-student-visa-application-decision-data/overseas-student-visa-application-decisions-for-2025/',
+    checked: '2026-12-16',
+  },
+  euStudyGrantsPakistan: {
+    id: 'eu.study.grants-pakistan-2025',
+    claim:
+      'Eurostat counts study authorisations newly granted to Pakistanis in 2025, approvals only: Germany 7,027, Cyprus 2,122, France 1,069, Lithuania 938, Hungary 926, Sweden 673, Romania 93.',
+    provenance: 'primary',
+    source: 'Eurostat, migr_ressrath (updated 22 October 2026)',
+    sourceUrl: 'https://ec.europa.eu/eurostat/databrowser/view/migr_ressrath/default/table?lang=en',
+    checked: '2026-12-16',
+    note: 'Never present these as an approval ratio.',
+  },
+  deRefusalsRestricted: {
+    id: 'de.visa.refusals-by-country-restricted',
+    claim:
+      'The German government answered questions on visa refusal rates by country only in annexes classified for official use, and published worldwide totals.',
+    provenance: 'primary',
+    source: 'Deutscher Bundestag, Drucksache 21/415, answers 1 and 2',
+    sourceUrl: 'https://dserver.bundestag.de/btd/21/004/2100415.pdf',
+    checked: '2026-12-16',
+  },
 };
 
 /** Facts still awaiting a lawyer's sign-off. Nothing here may be stated on a page. */

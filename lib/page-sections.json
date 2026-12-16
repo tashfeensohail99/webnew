@@ -101,6 +101,40 @@
    "label": "What else do people in Karachi ask?"
   }
  ],
+ "/canada-immigration-from-pakistan/mofa-lahore": [
+  {
+   "id": "where-is-the-mofa-lahore-office-and-when-is-it-open",
+   "label": "Where is the MOFA Lahore office, and when is it open?"
+  },
+  {
+   "id": "do-you-still-need-to-visit-mofa-in-lahore",
+   "label": "Do you still need to visit MOFA in Lahore?"
+  },
+  {
+   "id": "how-much-does-mofa-attestation-cost",
+   "label": "How much does MOFA attestation cost?"
+  },
+  {
+   "id": "how-do-you-apply-for-mofa-attestation-online",
+   "label": "How do you apply for MOFA attestation online?"
+  },
+  {
+   "id": "who-must-sign-your-document-before-mofa-will-attest-it",
+   "label": "Who must sign your document before MOFA will attest it?"
+  },
+  {
+   "id": "do-you-need-an-apostille-or-general-attestation",
+   "label": "Do you need an apostille or general attestation?"
+  },
+  {
+   "id": "does-canada-ask-for-mofa-attestation",
+   "label": "Does Canada ask for MOFA attestation?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-mofa-attestation",
+   "label": "What else do people ask about MOFA attestation?"
+  }
+ ],
  "/canada-immigration-from-pakistan": [
   {
    "id": "two-kinds-of-route-and-why-the-difference-matters",
@@ -483,6 +517,70 @@
   {
    "id": "what-else-do-applicants-from-pakistan-ask",
    "label": "What else do applicants from Pakistan ask?"
+  }
+ ],
+ "/europe/italy-visa-pakistan": [
+  {
+   "id": "which-italy-visa-do-you-need-and-what-is-the-price-in-pakistan",
+   "label": "Which Italy visa do you need, and what is the price in Pakistan?"
+  },
+  {
+   "id": "where-do-you-apply-for-an-italy-visa-in-pakistan",
+   "label": "Where do you apply for an Italy visa in Pakistan?"
+  },
+  {
+   "id": "what-documents-do-you-need-for-an-italy-visit-visa",
+   "label": "What documents do you need for an Italy visit visa?"
+  },
+  {
+   "id": "how-does-an-italy-study-visa-work-from-pakistan",
+   "label": "How does an Italy study visa work from Pakistan?"
+  },
+  {
+   "id": "how-do-you-get-an-italy-work-visa-from-pakistan",
+   "label": "How do you get an Italy work visa from Pakistan?"
+  },
+  {
+   "id": "how-can-you-join-your-husband-wife-or-parent-in-italy",
+   "label": "How can you join your husband, wife or parent in Italy?"
+  },
+  {
+   "id": "what-is-the-italy-visa-ratio-from-pakistan",
+   "label": "What is the Italy visa ratio from Pakistan?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-italy-visas",
+   "label": "What else do people ask about Italy visas?"
+  }
+ ],
+ "/europe/schengen-visa-pakistan": [
+  {
+   "id": "what-is-the-schengen-visa-price-in-pakistan",
+   "label": "What is the Schengen visa price in Pakistan?"
+  },
+  {
+   "id": "which-embassy-do-you-apply-to-in-pakistan",
+   "label": "Which embassy do you apply to in Pakistan?"
+  },
+  {
+   "id": "what-documents-do-you-need-for-a-schengen-visa-from-pakistan",
+   "label": "What documents do you need for a Schengen visa from Pakistan?"
+  },
+  {
+   "id": "how-long-does-a-schengen-visa-take-from-pakistan",
+   "label": "How long does a Schengen visa take from Pakistan?"
+  },
+  {
+   "id": "what-is-the-schengen-visa-ratio-from-pakistan",
+   "label": "What is the Schengen visa ratio from Pakistan?"
+  },
+  {
+   "id": "which-guide-covers-the-country-you-want",
+   "label": "Which guide covers the country you want?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-schengen-visas",
+   "label": "What else do people ask about Schengen visas?"
   }
  ],
  "/express-entry/category-based-draws": [
@@ -1755,6 +1853,10 @@
  ],
  "/study-in-canada/study-permit-extension": [
   {
+   "id": "how-long-does-a-study-permit-extension-take-and-what-does-it-cost",
+   "label": "How long does a study permit extension take, and what does it cost?"
+  },
+  {
    "id": "a-study-permit-is-a-deadline-not-a-document",
    "label": "A study permit is a deadline, not a document"
   },
@@ -1765,6 +1867,10 @@
   {
    "id": "how-an-extension-runs-in-order",
    "label": "How do you extend a study permit?"
+  },
+  {
+   "id": "what-documents-do-you-need-to-extend-a-study-permit",
+   "label": "What documents do you need to extend a study permit?"
   },
   {
    "id": "what-maintained-status-is",
@@ -1788,7 +1894,7 @@
   },
   {
    "id": "fees-timelines-and-requirements",
-   "label": "Fees, timelines and requirements"
+   "label": "Where does IRCC publish the current rules?"
   },
   {
    "id": "questions-students-ask-about-extending-a-permit",
@@ -1871,6 +1977,36 @@
    "label": "Questions students ask about working in Canada"
   }
  ],
+ "/study-visa-ratio-pakistan": [
+  {
+   "id": "what-is-the-study-visa-ratio-for-pakistani-students-in-2026",
+   "label": "What is the study visa ratio for Pakistani students in 2026?"
+  },
+  {
+   "id": "what-is-the-uk-study-visa-ratio-for-pakistan",
+   "label": "What is the UK study visa ratio for Pakistan?"
+  },
+  {
+   "id": "what-is-the-australia-study-visa-ratio-for-pakistan",
+   "label": "What is the Australia study visa ratio for Pakistan?"
+  },
+  {
+   "id": "what-are-the-finland-and-new-zealand-study-visa-ratios",
+   "label": "What are the Finland and New Zealand study visa ratios?"
+  },
+  {
+   "id": "what-about-italy-germany-sweden-lithuania-and-romania",
+   "label": "What about Italy, Germany, Sweden, Lithuania and Romania?"
+  },
+  {
+   "id": "how-should-you-use-a-visa-ratio",
+   "label": "How should you use a visa ratio?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-study-visa-ratios",
+   "label": "What else do people ask about study visa ratios?"
+  }
+ ],
  "/tools/clb-converter": [
   {
    "id": "ielts-to-clb-which-band-gives-which-level",
@@ -1951,6 +2087,36 @@
   {
    "id": "what-else-do-people-ask-about-approval-rates",
    "label": "What else do people ask about approval rates?"
+  }
+ ],
+ "/uk/visa-fees-pakistan": [
+  {
+   "id": "how-much-does-each-uk-visa-cost-from-pakistan",
+   "label": "How much does each UK visa cost from Pakistan?"
+  },
+  {
+   "id": "what-is-the-uk-health-surcharge-and-who-pays-it",
+   "label": "What is the UK health surcharge, and who pays it?"
+  },
+  {
+   "id": "what-else-will-you-pay-for-in-pakistan",
+   "label": "What else will you pay for in Pakistan?"
+  },
+  {
+   "id": "how-long-does-a-uk-visa-take-from-pakistan",
+   "label": "How long does a UK visa take from Pakistan?"
+  },
+  {
+   "id": "why-is-the-uk-visa-price-you-were-quoted-higher",
+   "label": "Why is the UK visa price you were quoted higher?"
+  },
+  {
+   "id": "what-do-you-need-besides-the-uk-visa-fee",
+   "label": "What do you need besides the UK visa fee?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-uk-visa-fees",
+   "label": "What else do people ask about UK visa fees?"
   }
  ],
  "/visitor-visa/bank-statement": [
