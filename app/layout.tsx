@@ -10,6 +10,7 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { SocialIcon } from '@/components/SocialIcon';
 import { RelatedGuides } from '@/components/RelatedGuides';
 import { MetaPixel } from '@/components/MetaPixel';
+import { VisitCounter } from '@/components/VisitCounter';
 import { getWhatsAppChannel } from '@/lib/wa-channel';
 
 /* Premium type pairing: Fraunces (a modern, high-contrast serif) for display,
@@ -205,6 +206,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           </div>
         </footer>
         <MetaPixel />
+        <VisitCounter />
       </body>
     </html>
   );

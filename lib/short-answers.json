@@ -112,6 +112,10 @@
   "question": "How do I work out my Express Entry CRS score?"
  },
  {
+  "path": "/tools/processing-times",
+  "question": "How long does a Canada visa take to process?"
+ },
+ {
   "path": "/visitor-visa/bank-statement",
   "question": "How much bank balance do I need for a Canada visit visa from Pakistan?"
  },

@@ -404,6 +404,10 @@ export default function VisitVisaPage() {
           <Link href="/canada-immigration-from-pakistan/visa-fees" className="font-semibold text-accent-500 link-underline">
             Canada visit visa fees and processing times from Pakistan
           </Link>
+          , or check{' '}
+          <Link href="/tools/processing-times" className="font-semibold text-accent-500 link-underline">
+            processing times for any other country
+          </Link>
           .
         </p>
       </Section>

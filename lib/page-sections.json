@@ -1757,6 +1757,36 @@
    "label": "Questions students ask about working in Canada"
   }
  ],
+ "/tools/processing-times": [
+  {
+   "id": "choose-your-country",
+   "label": "How long will your Canada visa take?"
+  },
+  {
+   "id": "where-is-the-visitor-visa-quickest-right-now",
+   "label": "Where is the visitor visa quickest right now?"
+  },
+  {
+   "id": "how-much-have-the-times-changed",
+   "label": "How much have the times changed?"
+  },
+  {
+   "id": "what-are-the-times-for-every-country",
+   "label": "What are the times for every country?"
+  },
+  {
+   "id": "how-does-ircc-work-out-these-times",
+   "label": "How does IRCC work out these times?"
+  },
+  {
+   "id": "what-are-the-sources",
+   "label": "What are the sources?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-processing-times",
+   "label": "What else do people ask about processing times?"
+  }
+ ],
  "/visitor-visa/bank-statement": [
   {
    "id": "is-there-a-minimum-bank-balance-for-a-canada-visit-visa",

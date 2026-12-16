@@ -244,6 +244,7 @@ export const NAV: NavGroup[] = [
       {
         heading: 'Calculators',
         items: [
+          { href: '/tools/processing-times', label: 'Processing times by country', status: 'live' },
           { href: '/tools/crs-calculator', label: 'Express Entry CRS calculator', status: 'live' },
           { href: '/tools/fsw-67-calculator', label: 'FSW 67-point calculator', status: 'live' },
           { href: '/tools/citizenship-calculator', label: 'Citizenship residency calculator', status: 'planned' },

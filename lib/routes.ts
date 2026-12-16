@@ -67,6 +67,8 @@ export const ROUTES: Route[] = [
   { path: '/tools', reviewed: '2026-07-18', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/tools/work-permit-eligibility', reviewed: '2026-07-18', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/tools/visit-visa-refusal-risk', reviewed: '2026-07-18', priority: 0.9, changeFrequency: 'monthly' },
+  // IRCC's times for every country, read every six hours (ISR); history in public/data/ircc-times.json.
+  { path: '/tools/processing-times', reviewed: '2026-12-16', priority: 0.9, changeFrequency: 'weekly', dataPage: true },
   // Highest search volume of the three. changeFrequency is honest: IRCC can move the
   // grid by ministerial instruction, so this page genuinely does need re-checking.
   { path: '/tools/crs-calculator', reviewed: '2026-07-20', priority: 0.9, changeFrequency: 'weekly' },

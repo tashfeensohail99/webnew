@@ -138,6 +138,7 @@ const BY_HREF: Record<string, NavIconName> = {
   '/refusals/re-applying': 'redo',
   '/refusals/misrepresentation': 'shieldAlert',
   // Tools
+  '/tools/processing-times': 'growth',
   '/tools/crs-calculator': 'calculator',
   '/tools/fsw-67-calculator': 'checklist',
   '/tools/clb-converter': 'language',

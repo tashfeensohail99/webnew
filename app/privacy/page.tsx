@@ -90,6 +90,13 @@ export default function PrivacyPage() {
           .
         </p>
         <p>
+          We also keep our own simple count of visits. It records which page was opened, the kind of
+          site you came from (Google or Facebook, for example), your device’s time zone, and whether
+          someone tapped the WhatsApp or phone link or sent the form. It sets no cookie, saves nothing
+          on your device, keeps no IP address, and cannot tell who you are or recognise you if you
+          come back.
+        </p>
+        <p>
           We use no other analytics or advertising tools. If you choose the light or dark theme, that
           choice is saved in your own browser and is not sent to us.
         </p>

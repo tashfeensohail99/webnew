@@ -374,6 +374,8 @@ export function Icon({ name, className = 'h-6 w-6' }: { name: IconName; classNam
     viewBox: '0 0 24 24',
   };
   switch (name) {
+    case 'clock':
+      return (<svg {...p}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>);
     case 'permit':
       return (<svg {...p}><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18" /></svg>);
     case 'plane':
@@ -413,4 +415,4 @@ export function Icon({ name, className = 'h-6 w-6' }: { name: IconName; classNam
 
 export type IconName =
   | 'permit' | 'plane' | 'refresh' | 'scale' | 'shield' | 'doc'
-  | 'globe' | 'building' | 'check' | 'chat' | 'star' | 'user' | 'users' | 'pin' | 'calculator';
+  | 'globe' | 'building' | 'check' | 'chat' | 'star' | 'user' | 'users' | 'pin' | 'calculator' | 'clock';

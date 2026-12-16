@@ -21,6 +21,14 @@ export const metadata: Metadata = {
 
 const TOOLS = [
   {
+    href: '/tools/processing-times',
+    icon: 'clock' as const,
+    kicker: 'Canada · Every country',
+    title: 'Processing times by country',
+    body: 'IRCC’s current times for visitor visas, super visas, study and work permits from wherever you live, and how they have changed since 2018.',
+    cta: 'Check my country',
+  },
+  {
     href: '/tools/work-permit-eligibility',
     icon: 'permit' as const,
     kicker: 'Canada · Work permit',

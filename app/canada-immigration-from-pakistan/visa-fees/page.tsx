@@ -186,6 +186,13 @@ export default function VisaFeesPage() {
             Allow time before you apply as well. A biometrics appointment, a medical exam or a missing
             document can add weeks that no processing figure shows.
           </p>
+          <p>
+            Applying from the Gulf or elsewhere? Our{' '}
+            <Link href="/tools/processing-times" className={a}>
+              processing times tool
+            </Link>{' '}
+            has every country, and shows how the times have changed since 2018.
+          </p>
         </Prose>
       </Section>
 
