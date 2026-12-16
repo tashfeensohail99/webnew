@@ -20,9 +20,10 @@
  "/immigration-consultant-lahore": "2026-11-09",
  "/immigration-consultant-islamabad": "2026-11-09",
  "/canadian-immigration-lawyer-pakistan": "2026-11-17",
- "/tools": "2026-11-09",
+ "/tools": "2026-12-16",
  "/tools/work-permit-eligibility": "2026-11-09",
  "/tools/visit-visa-refusal-risk": "2026-11-09",
+ "/tools/processing-times": "2026-12-16",
  "/tools/crs-calculator": "2026-11-23",
  "/canada-immigration-from-pakistan": "2026-12-16",
  "/canada-immigration-from-pakistan/police-certificate": "2026-11-17",
@@ -91,6 +92,6 @@
  "/work-permits/spousal-open-work-permit": "2026-11-09",
  "/tools/clb-converter": "2026-11-09",
  "/tools/fsw-67-calculator": "2026-11-23",
- "/privacy": "2026-12-14",
+ "/privacy": "2026-12-16",
  "/terms": "2026-11-09"
 }
