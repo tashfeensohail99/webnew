@@ -559,6 +559,71 @@ export const FACTS: Record<string, Fact> = {
     note:
       'Heavily advertised in Pakistan despite never having been available. Saying so plainly is a pure trust play with real search volume and no competition, because nobody wants to say it.',
   },
+  caTrApprovedShare: {
+    id: 'ca.tr.approved-by-nationality-2026-10',
+    claim:
+      'From January to October 2026 IRCC finalized 118,295 temporary residence applications from Pakistanis and approved 44,040 (37%, our division). In 2025 it was 42,825 of 130,490 (33%), in 2024 50,800 of 212,610 (24%) and in 2023 64,085 of 205,100 (31%). The counts mix visits, study, work and extensions; finalized includes withdrawn applications.',
+    provenance: 'primary',
+    source: 'IRCC open data, Operational Processing – Monthly IRCC Updates, TR Processed and TR Approved (MBR as of 2026-11-03)',
+    sourceUrl: 'https://open.canada.ca/data/en/dataset/9b34e712-513f-44e9-babf-9df4f7256550',
+    checked: '2026-12-16',
+    note: 'Refresh monthly with scripts/ircc-approvals.py. Replaces the warning in canadaTrvGlobalApproval that no Pakistan figure exists.',
+  },
+  caStudyApprovalPakistan: {
+    id: 'ca.study.approval-pakistan-2019-2021',
+    claim:
+      'IRCC approved 29% of new study permit applications from residents of Pakistan in 2019 (1,004 of 3,416), 33% in 2020 (707 of 2,166) and 37% in 2021 (2,123 of 5,742). In 2021 the rate was 62% for UAE residents and 54% for residents of Saudi Arabia.',
+    provenance: 'primary',
+    source: 'IRCC, CIMM – Student Approval Rates by Country of Residence (24 March 2022)',
+    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/committees/cimm-mar-24-2022/student-approval-rates.html',
+    checked: '2026-12-16',
+  },
+  caStudyRefusal2025: {
+    id: 'ca.study.refusal-all-2025',
+    claim:
+      'IRCC refused 59% of new study permit applications from all countries between January and December 2025, compared with 52% in 2024.',
+    provenance: 'primary',
+    source: 'IRCC, CIMM – International Students (22 April 2026)',
+    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/committees/cimm-apr-22-2026/international-students.html',
+    checked: '2026-12-16',
+  },
+  gulfChecklist: {
+    id: 'ca.trv.abu-dhabi-checklist-gulf',
+    claim:
+      'The Abu Dhabi visa office checklist asks for a copy of the most recent Gulf residence visa if it is not in the passport, three months of bank statements, and for business owners a translated trade licence showing its expiry date and number of shareholders.',
+    provenance: 'primary',
+    source: 'IRCC, IMM 5853 (04-2026)',
+    sourceUrl: 'https://ircc.canada.ca/english/pdf/kits/forms/IMM5853E.pdf',
+    checked: '2026-12-16',
+  },
+  gulfCentres: {
+    id: 'ca.vac.gulf-centres-2026-12',
+    claim:
+      'Canada visa application centres in the Gulf: Dubai and Abu Dhabi; Riyadh, Jeddah and Al Khobar; Doha; Kuwait City; Muscat; Manama.',
+    provenance: 'primary',
+    source: 'VFS Global, Canada pages for the UAE, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain',
+    sourceUrl: 'https://visa.vfsglobal.com/are/en/can/attend-centre',
+    checked: '2026-12-16',
+    note: 'Hours are printed on the guides and can change.',
+  },
+  saudiPoliceCertificate: {
+    id: 'ca.police.saudi-arabia',
+    claim:
+      'IRCC does not want a Saudi police certificate with the first PR application; it sends a request letter later, and its Riyadh office issues a facilitation letter for the police. Someone without current legal residence in Saudi Arabia does not have to provide one.',
+    provenance: 'primary',
+    source: 'IRCC, How to get a police certificate – Saudi Arabia',
+    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/application/medical-police/police-certificates/how/saudi-arabia.html',
+    checked: '2026-12-16',
+  },
+  karachiVac: {
+    id: 'ca.vac.karachi-address-2026-12',
+    claim:
+      'The Canada Visa Application Centre in Karachi is at Bahria Complex IV, 4th Floor, Main Chaudhary Khaliq uz Zaman Road, Gizri, Clifton, open Monday to Friday, 09:00 to 17:00.',
+    provenance: 'primary',
+    source: 'VFS Global, Canada in Pakistan, Karachi',
+    sourceUrl: 'https://visa.vfsglobal.com/pak/en/can/attend-centre/karachi',
+    checked: '2026-12-16',
+  },
   canadaTrvGlobalApproval: {
     id: 'ca.trv.global',
     claim:

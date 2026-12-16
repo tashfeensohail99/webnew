@@ -29,7 +29,7 @@
 // Explicit .ts extension so Node can run the tests directly via type stripping.
 // tsconfig has allowImportingTsExtensions; verified this still resolves in the
 // Next build, which is the thing that would actually break.
-import { clbFromTest as clbFromEnglishTest, type Ability } from './crs-grid.ts';
+import { clbFromTest as clbFromEnglishTest, TEST_MINIMA, type Ability } from './crs-grid.ts';
 
 export type { Ability };
 
@@ -82,6 +82,10 @@ const FRENCH_MINIMA: Record<FrenchTest, Record<Ability, Record<number, number>>>
     reading: { 4: 342, 5: 375, 6: 406, 7: 453, 8: 499, 9: 524, 10: 549 },
   },
 };
+
+/** Minimum score for a level, for the printed tables. Same numbers the converter uses, never a second copy. */
+export const minimumFor = (test: AnyTest, ability: Ability, level: number): number =>
+  test === 'tef' || test === 'tcf' ? FRENCH_MINIMA[test][ability][level] : TEST_MINIMA[test][ability][level];
 
 /**
  * Convert a raw test score to a CLB (English) or NCLC (French) level.

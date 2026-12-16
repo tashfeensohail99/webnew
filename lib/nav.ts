@@ -95,6 +95,7 @@ export const NAV: NavGroup[] = [
           { href: '/canada-immigration-from-pakistan/medical-exam', label: 'Medical exam in Pakistan', status: 'live' },
           { href: '/canada-immigration-from-pakistan/biometrics', label: 'Biometrics in Pakistan', status: 'live' },
           { href: '/canada-immigration-from-pakistan/pr-card-residency', label: 'Keeping your PR from Pakistan', status: 'live' },
+          { href: '/canada-immigration-from-pakistan/karachi', label: 'Applying from Karachi', status: 'live' },
           { href: '/canada-immigration-statistics-pakistan', label: 'Pakistan to Canada: official figures', status: 'live', blurb: 'Yearly counts from IRCC’s own tables' },
           { href: '/atlantic-immigration-program', label: 'Atlantic Immigration Program', status: 'live' },
           { href: '/rural-community-immigration', label: 'Rural & northern immigration', status: 'live' },
@@ -207,6 +208,10 @@ export const NAV: NavGroup[] = [
       {
         items: [
           { href: '/canada-visit-visa', label: 'Canada visitor visa (TRV)', status: 'live' },
+          { href: '/canada-visa-ratio-pakistan', label: 'Canada visa ratio for Pakistan', status: 'live' },
+          { href: '/canada-visa-from-uae', label: 'Applying from the UAE', status: 'live' },
+          { href: '/canada-visa-from-saudi-arabia', label: 'Applying from Saudi Arabia', status: 'live' },
+          { href: '/canada-visa-from-gulf', label: 'From Qatar, Kuwait, Oman, Bahrain', status: 'live' },
           { href: '/visitor-visa/super-visa', label: 'Super Visa for parents & grandparents', status: 'live' },
           { href: '/visitor-visa/eta', label: 'Electronic Travel Authorisation', status: 'live' },
           { href: '/visitor-visa/extension', label: 'Extending a visit', status: 'live' },
@@ -245,6 +250,7 @@ export const NAV: NavGroup[] = [
         heading: 'Calculators',
         items: [
           { href: '/tools/processing-times', label: 'Processing times by country', status: 'live' },
+          { href: '/tools/visa-approval-rates', label: 'Visa approval rate by country', status: 'live' },
           { href: '/tools/crs-calculator', label: 'Express Entry CRS calculator', status: 'live' },
           { href: '/tools/fsw-67-calculator', label: 'FSW 67-point calculator', status: 'live' },
           { href: '/tools/citizenship-calculator', label: 'Citizenship residency calculator', status: 'planned' },

@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { PageHero, Section, SectionHeading, Callout, FAQ, CTASection } from '@/components/ui';
+import { PageHero, Section, SectionHeading, Callout, FAQ, CTASection, Prose, ShortAnswer } from '@/components/ui';
+import { NumberTable } from '@/components/NumberTable';
+import { OnThisPage } from '@/components/OnThisPage';
 import { ClbConverter } from '@/components/tools/ClbConverter';
-import { CLB_TABLES_VERIFIED_ON } from '@/lib/clb';
+import { CLB_TABLES_VERIFIED_ON, minimumFor, type AnyTest } from '@/lib/clb';
 
 /**
  * The CLB converter.
@@ -19,7 +21,35 @@ export const metadata: Metadata = {
   alternates: { canonical: '/tools/clb-converter' },
 };
 
+/** One table per test, built from the numbers the converter itself uses. Each cell is the LOWEST score that reaches the level. */
+const LEVELS = [10, 9, 8, 7, 6, 5, 4];
+function ScoreTable({ test, name, scale }: { test: AnyTest; name: string; scale: 'CLB' | 'NCLC' }) {
+  const s = (x: number) => (test === 'ielts' ? x.toFixed(1) : String(x));
+  return (
+    <NumberTable
+      caption={`Lowest ${name} score for each ${scale} level`}
+      columns={[`${scale} level`, 'Listening', 'Reading', 'Writing', 'Speaking']}
+      rows={LEVELS.map((l) => ({
+        label: `${l}${l === 10 ? '+' : ''}`,
+        cells: (['listening', 'reading', 'writing', 'speaking'] as const).map((k) => s(minimumFor(test, k, l))),
+      }))}
+    />
+  );
+}
+
 const FAQS = [
+  {
+    q: 'What is CELPIP 7 in IELTS?',
+    a: 'There is no official direct conversion, because IRCC converts each test to CLB. CELPIP 7 is CLB 7 in every ability. To reach CLB 7 with IELTS General Training you need at least 6.0 in each of listening, reading, writing and speaking.',
+  },
+  {
+    q: 'What IELTS score is CLB 9?',
+    a: 'At least 8.0 in listening and 7.0 in each of reading, writing and speaking, on IELTS General Training. Missing one ability by half a band puts that ability at CLB 8 or lower.',
+  },
+  {
+    q: 'What PTE Core score is CLB 7?',
+    a: 'At least 60 in listening, 60 in reading, 69 in writing and 68 in speaking. It must be PTE Core. IRCC does not accept PTE Academic for Express Entry.',
+  },
   {
     q: 'Why does everything ask for CLB instead of my test score?',
     a: 'Because Canada has to compare people who sat different tests in different languages. The Canadian Language Benchmarks are the common scale, and its French equivalent is the NCLC. Every immigration requirement is written in those levels, so your test score has to be translated before it means anything.',
@@ -55,10 +85,42 @@ export default function ClbConverterPage() {
         subtitle="Convert IELTS, CELPIP, PTE Core, TEF or TCF results into Canadian Language Benchmark levels — ability by ability, because that is how they are assessed."
       />
 
+      <ShortAnswer question="How do I convert IELTS, CELPIP or PTE scores to CLB?">
+        Convert each ability on its own, then look at the lowest. CELPIP is one to one: CELPIP 7 is CLB 7. For CLB 7, IELTS General Training needs 6.0 in all four
+        abilities, and PTE Core needs 60 in listening and reading, 69 in writing and 68 in speaking. The tool below does it for you.
+      </ShortAnswer>
+      <OnThisPage path="/tools/clb-converter" />
+
       <Section tone="paper">
         <div className="mx-auto max-w-3xl">
           <ClbConverter />
         </div>
+      </Section>
+
+      <Section tone="paper">
+        <SectionHeading eyebrow="Table 1" title="IELTS to CLB: which band gives which level?" subtitle="IELTS General Training. Each number is the lowest band that reaches the level." />
+        <ScoreTable test="ielts" name="IELTS General Training" scale="CLB" />
+      </Section>
+      <Section tone="alt">
+        <SectionHeading eyebrow="Table 2" title="CELPIP to CLB: how do the levels match?" subtitle="CELPIP-General. The levels are the same number, ability by ability." />
+        <ScoreTable test="celpip" name="CELPIP-General" scale="CLB" />
+        <Prose>
+          <p>
+            That is why “CELPIP to IELTS” tables all go through CLB. Find your CELPIP level here, then read the same CLB row in the IELTS table above.
+          </p>
+        </Prose>
+      </Section>
+      <Section tone="paper">
+        <SectionHeading eyebrow="Table 3" title="PTE Core to CLB: what score do you need?" subtitle="PTE Core, out of 90. PTE Academic is a different test, and IRCC does not accept it for Express Entry." />
+        <ScoreTable test="pte" name="PTE Core" scale="CLB" />
+      </Section>
+      <Section tone="alt">
+        <SectionHeading eyebrow="Table 4" title="TEF and TCF to NCLC: how do French scores convert?" subtitle="French results convert to NCLC, which has the same levels as CLB." />
+        <h3 className="mt-10 font-serif text-2xl text-ink-900">TEF Canada</h3>
+        <p className="mt-2 max-w-3xl text-ink-600">Use the “Équivalence ancien score” on your certificate, not the score out of 699.</p>
+        <ScoreTable test="tef" name="TEF Canada" scale="NCLC" />
+        <h3 className="mt-10 font-serif text-2xl text-ink-900">TCF Canada</h3>
+        <ScoreTable test="tcf" name="TCF Canada" scale="NCLC" />
       </Section>
 
       <Section tone="alt">

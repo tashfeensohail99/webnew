@@ -4,6 +4,10 @@
   "question": "Where and how do I give biometrics for Canada from Pakistan?"
  },
  {
+  "path": "/canada-immigration-from-pakistan/karachi",
+  "question": "Can I apply for Canada from Karachi?"
+ },
+ {
   "path": "/canada-immigration-from-pakistan/medical-exam",
   "question": "Who needs a Canadian immigration medical exam from Pakistan?"
  },
@@ -22,6 +26,22 @@
  {
   "path": "/canada-immigration-statistics-pakistan",
   "question": "How many Pakistanis immigrate to Canada each year?"
+ },
+ {
+  "path": "/canada-visa-from-gulf",
+  "question": "How do I apply for a Canada visa from Qatar, Kuwait, Oman or Bahrain?"
+ },
+ {
+  "path": "/canada-visa-from-saudi-arabia",
+  "question": "How do I apply for a Canada visa from Saudi Arabia?"
+ },
+ {
+  "path": "/canada-visa-from-uae",
+  "question": "How do I apply for a Canada visa from Dubai?"
+ },
+ {
+  "path": "/canada-visa-ratio-pakistan",
+  "question": "What is Canada's visa ratio for Pakistan in 2026?"
  },
  {
   "path": "/canadian-immigration-lawyer-pakistan",
@@ -108,12 +128,20 @@
   "question": "Can international students work in Canada, and for how many hours?"
  },
  {
+  "path": "/tools/clb-converter",
+  "question": "How do I convert IELTS, CELPIP or PTE scores to CLB?"
+ },
+ {
   "path": "/tools/crs-calculator",
   "question": "How do I work out my Express Entry CRS score?"
  },
  {
   "path": "/tools/processing-times",
   "question": "How long does a Canada visa take to process?"
+ },
+ {
+  "path": "/tools/visa-approval-rates",
+  "question": "What is Canada's visa approval rate by country?"
  },
  {
   "path": "/visitor-visa/bank-statement",

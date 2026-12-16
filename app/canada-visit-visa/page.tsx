@@ -144,10 +144,12 @@ const FAQ_ITEMS = [
     q: 'What approval rate does Canada have for visit visas?',
     a: (
       <>
-        <strong className="text-ink-900">IRCC does not publish a Pakistan-specific approval rate</strong>{' '}
-        as such — so anyone quoting you a precise “rate for Pakistanis” should be able to show how
-        they worked it out from IRCC’s data. Global rates also move from year to year and say nothing about your file. What
-        actually decides it is the strength of your specific application, not a statistic.
+        <strong className="text-ink-900">IRCC does not publish an approval rate for visit visas from Pakistan.</strong>{' '}
+        It publishes counts for visits, study, work and extensions together, and our{' '}
+        <Link href="/canada-visa-ratio-pakistan" className="font-semibold text-accent-500 link-underline">
+          visa ratio page
+        </Link>{' '}
+        shows what they add up to. The strength of your own application decides it, not a statistic.
       </>
     ),
   },
@@ -253,13 +255,15 @@ export default function VisitVisaPage() {
         <div className="mt-10">
           <Callout title="Be wary of anyone quoting you an “approval rate”">
             <p>
-              Visitor-visa approval rates move from year to year, and{' '}
               <strong className="text-ink-900">
-                IRCC does not publish a Pakistan approval rate as such.
+                IRCC does not publish an approval rate for visit visas from Pakistan.
               </strong>{' '}
-              So anyone who quotes you a precise “approval rate for Pakistanis” should be able to show
-              how they worked it out from IRCC’s data. What decides your case is not a statistic — it is how well your
-              application answers the one doubt in the officer’s mind.
+              It does publish counts for all temporary applications together, and we have worked out the{' '}
+              <Link href="/canada-visa-ratio-pakistan" className="font-semibold text-accent-500 link-underline">
+                Canada visa ratio for Pakistanis
+              </Link>{' '}
+              from them. What decides your case is not a statistic. It is how well your application answers the one doubt in
+              the officer’s mind.
             </p>
           </Callout>
         </div>
@@ -470,7 +474,19 @@ export default function VisitVisaPage() {
               Many of the people we work with apply from Saudi Arabia, the UAE, Oman or Qatar. It
               changes the file: your residency status, your employer letter, your salary transfers and
               your police certificate all come from where you live, not from Pakistan — while parts of
-              your history are still Pakistani.
+              your history are still Pakistani. We have a guide for{' '}
+              <Link href="/canada-visa-from-uae" className="font-semibold text-accent-500 link-underline">
+                the UAE
+              </Link>
+              , one for{' '}
+              <Link href="/canada-visa-from-saudi-arabia" className="font-semibold text-accent-500 link-underline">
+                Saudi Arabia
+              </Link>{' '}
+              and one for{' '}
+              <Link href="/canada-visa-from-gulf" className="font-semibold text-accent-500 link-underline">
+                Qatar, Kuwait, Oman and Bahrain
+              </Link>
+              .
             </p>
             <p className="mt-4 font-serif text-2xl text-gold-600">
               You stay where you are. We handle the Pakistan side.

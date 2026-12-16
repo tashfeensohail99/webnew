@@ -69,6 +69,14 @@ export const ROUTES: Route[] = [
   { path: '/tools/visit-visa-refusal-risk', reviewed: '2026-07-18', priority: 0.9, changeFrequency: 'monthly' },
   // IRCC's times for every country, read every six hours (ISR); history in public/data/ircc-times.json.
   { path: '/tools/processing-times', reviewed: '2026-12-16', priority: 0.9, changeFrequency: 'weekly', dataPage: true },
+  // IRCC's finalized and approved counts by nationality, from lib/ircc-approvals.json. Refresh monthly with scripts/ircc-approvals.py.
+  { path: '/tools/visa-approval-rates', reviewed: '2026-12-16', priority: 0.9, changeFrequency: 'monthly', dataPage: true },
+  { path: '/canada-visa-ratio-pakistan', reviewed: '2026-12-16', priority: 0.9, changeFrequency: 'monthly', dataPage: true },
+  // Applying from the Gulf: live times (ISR), centres and police certificates read 16 Dec 2026.
+  { path: '/canada-visa-from-uae', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'weekly', dataPage: true },
+  { path: '/canada-visa-from-saudi-arabia', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'weekly', dataPage: true },
+  { path: '/canada-visa-from-gulf', reviewed: '2026-12-16', priority: 0.7, changeFrequency: 'weekly', dataPage: true },
+  { path: '/canada-immigration-from-pakistan/karachi', reviewed: '2026-12-16', priority: 0.7, changeFrequency: 'monthly', dataPage: true },
   // Highest search volume of the three. changeFrequency is honest: IRCC can move the
   // grid by ministerial instruction, so this page genuinely does need re-checking.
   { path: '/tools/crs-calculator', reviewed: '2026-07-20', priority: 0.9, changeFrequency: 'weekly' },

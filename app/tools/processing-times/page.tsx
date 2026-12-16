@@ -164,6 +164,12 @@ export default async function ProcessingTimesPage() {
             </p>
           </Callout>
         </div>
+        <p className="mt-8 max-w-3xl text-ink-600 text-pretty">
+          Living in the Gulf? See how to apply from <Link href="/canada-visa-from-uae" className={a}>the UAE</Link>,{' '}
+          <Link href="/canada-visa-from-saudi-arabia" className={a}>Saudi Arabia</Link> or{' '}
+          <Link href="/canada-visa-from-gulf" className={a}>Qatar, Kuwait, Oman and Bahrain</Link>. For how often applications succeed, see{' '}
+          <Link href="/tools/visa-approval-rates" className={a}>approval rates by nationality</Link>.
+        </p>
       </Section>
 
       {/* ===================== HISTORY ===================== */}

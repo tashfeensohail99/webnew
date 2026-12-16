@@ -230,7 +230,7 @@ export default function PakistanStatisticsPage() {
     },
     {
       q: 'Do these figures show the visa refusal rate for Pakistan?',
-      a: 'No. These tables count people admitted and permits that took effect. They do not show applications or refusals, so a refusal rate cannot be calculated from them.',
+      a: 'No. These tables count people admitted and permits that took effect. They do not show applications or refusals, so a refusal rate cannot be calculated from them. A different IRCC table does allow it: see our page on the Canada visa ratio for Pakistanis.',
     },
     {
       q: 'Where do these numbers come from, and how often are they updated?',

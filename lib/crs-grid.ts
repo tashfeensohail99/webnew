@@ -111,7 +111,7 @@ const ABILITIES: Ability[] = ['speaking', 'listening', 'reading', 'writing'];
  * Anything below the CLB 4 row is "below CLB 4" and returns 0 — we never
  * compute or display a CLB below 4 because IRCC publishes no such row.
  */
-const TEST_MINIMA: Record<
+export const TEST_MINIMA: Record<
   Exclude<LanguageTest, 'clb'>,
   Record<Ability, Record<number, number>>
 > = {

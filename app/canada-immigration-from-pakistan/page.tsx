@@ -573,7 +573,11 @@ export default function CanadaFromPakistanPage() {
               , in writing, before you commit to anything.
             </p>
             <p className="mt-3">
-              Prefer to talk it through in person? Visit our <Link href="/immigration-consultant-lahore" className="font-semibold text-accent-500 link-underline">immigration consultants in Lahore</Link> or our{' '}
+              In Karachi? Our{' '}
+              <Link href="/canada-immigration-from-pakistan/karachi" className="font-semibold text-accent-500 link-underline">
+                Karachi guide
+              </Link>{' '}
+              shows where each step happens. Prefer to talk it through in person? Visit our <Link href="/immigration-consultant-lahore" className="font-semibold text-accent-500 link-underline">immigration consultants in Lahore</Link> or our{' '}
               <Link href="/immigration-consultant-islamabad" className="font-semibold text-accent-500 link-underline">immigration consultants in Islamabad</Link>.
             </p>
           </Callout>

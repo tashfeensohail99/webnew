@@ -79,6 +79,28 @@
    "label": "Questions about business immigration"
   }
  ],
+ "/canada-immigration-from-pakistan/karachi": [
+  {
+   "id": "where-is-the-canada-visa-application-centre-in-karachi",
+   "label": "Where is the Canada visa application centre in Karachi?"
+  },
+  {
+   "id": "which-steps-can-you-do-in-karachi",
+   "label": "Which steps can you do in Karachi?"
+  },
+  {
+   "id": "how-do-you-check-an-immigration-lawyer-or-consultant-in-karachi",
+   "label": "How do you check an immigration lawyer or consultant in Karachi?"
+  },
+  {
+   "id": "which-canada-route-are-you-asking-about",
+   "label": "Which Canada route are you asking about?"
+  },
+  {
+   "id": "what-else-do-people-in-karachi-ask",
+   "label": "What else do people in Karachi ask?"
+  }
+ ],
  "/canada-immigration-from-pakistan": [
   {
    "id": "two-kinds-of-route-and-why-the-difference-matters",
@@ -175,6 +197,98 @@
   {
    "id": "what-else-do-people-ask-about-canada-visa-fees",
    "label": "What else do people ask about Canada visa fees?"
+  }
+ ],
+ "/canada-visa-from-gulf": [
+  {
+   "id": "how-long-does-a-canada-visa-take-from-each-country",
+   "label": "How long does a Canada visa take from each country?"
+  },
+  {
+   "id": "where-is-the-canada-visa-centre-in-each-country",
+   "label": "Where is the Canada visa centre in each country?"
+  },
+  {
+   "id": "how-do-you-get-a-police-certificate-in-each-country",
+   "label": "How do you get a police certificate in each country?"
+  },
+  {
+   "id": "what-else-do-people-in-these-countries-ask",
+   "label": "What else do people in these countries ask?"
+  }
+ ],
+ "/canada-visa-from-saudi-arabia": [
+  {
+   "id": "how-long-does-a-canada-visa-take-from-saudi-arabia",
+   "label": "How long does a Canada visa take from Saudi Arabia?"
+  },
+  {
+   "id": "where-are-the-canada-visa-centres-in-saudi-arabia",
+   "label": "Where are the Canada visa centres in Saudi Arabia?"
+  },
+  {
+   "id": "how-does-the-saudi-police-certificate-work",
+   "label": "How does the Saudi police certificate work?"
+  },
+  {
+   "id": "which-canada-route-fits-you-from-saudi-arabia",
+   "label": "Which Canada route fits you from Saudi Arabia?"
+  },
+  {
+   "id": "what-else-do-people-in-saudi-arabia-ask",
+   "label": "What else do people in Saudi Arabia ask?"
+  }
+ ],
+ "/canada-visa-from-uae": [
+  {
+   "id": "how-long-does-a-canada-visa-take-from-the-uae",
+   "label": "How long does a Canada visa take from the UAE?"
+  },
+  {
+   "id": "where-are-the-canada-visa-centres-in-the-uae",
+   "label": "Where are the Canada visa centres in the UAE?"
+  },
+  {
+   "id": "how-do-you-get-a-uae-police-certificate-for-canada",
+   "label": "How do you get a UAE police certificate for Canada?"
+  },
+  {
+   "id": "which-canada-route-fits-you-from-the-uae",
+   "label": "Which Canada route fits you from the UAE?"
+  },
+  {
+   "id": "what-else-do-uae-residents-ask",
+   "label": "What else do UAE residents ask?"
+  }
+ ],
+ "/canada-visa-ratio-pakistan": [
+  {
+   "id": "what-share-of-pakistani-applications-does-canada-approve",
+   "label": "What share of Pakistani applications does Canada approve?"
+  },
+  {
+   "id": "is-the-ratio-going-up-or-down",
+   "label": "Is the ratio going up or down?"
+  },
+  {
+   "id": "how-many-visit-visas-does-canada-approve-for-pakistanis",
+   "label": "How many visit visas does Canada approve for Pakistanis?"
+  },
+  {
+   "id": "what-is-the-canada-study-visa-ratio-for-pakistani-students",
+   "label": "What is the Canada study visa ratio for Pakistani students?"
+  },
+  {
+   "id": "how-do-you-avoid-ending-up-on-the-wrong-side-of-the-ratio",
+   "label": "How do you avoid ending up on the wrong side of the ratio?"
+  },
+  {
+   "id": "where-do-these-figures-come-from",
+   "label": "Where do these figures come from?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-visa-ratio",
+   "label": "What else do people ask about the visa ratio?"
   }
  ],
  "/canada-visit-visa": [
@@ -1757,6 +1871,32 @@
    "label": "Questions students ask about working in Canada"
   }
  ],
+ "/tools/clb-converter": [
+  {
+   "id": "ielts-to-clb-which-band-gives-which-level",
+   "label": "IELTS to CLB: which band gives which level?"
+  },
+  {
+   "id": "celpip-to-clb-how-do-the-levels-match",
+   "label": "CELPIP to CLB: how do the levels match?"
+  },
+  {
+   "id": "pte-core-to-clb-what-score-do-you-need",
+   "label": "PTE Core to CLB: what score do you need?"
+  },
+  {
+   "id": "tef-and-tcf-to-nclc-how-do-french-scores-convert",
+   "label": "TEF and TCF to NCLC: how do French scores convert?"
+  },
+  {
+   "id": "the-lowest-number-is-the-one-that-counts",
+   "label": "The lowest number is the one that counts"
+  },
+  {
+   "id": "before-you-rely-on-a-level",
+   "label": "Before you rely on a level"
+  }
+ ],
  "/tools/processing-times": [
   {
    "id": "choose-your-country",
@@ -1785,6 +1925,32 @@
   {
    "id": "what-else-do-people-ask-about-processing-times",
    "label": "What else do people ask about processing times?"
+  }
+ ],
+ "/tools/visa-approval-rates": [
+  {
+   "id": "check-your-nationality",
+   "label": "What is the approval rate for your nationality?"
+  },
+  {
+   "id": "which-nationalities-are-approved-most-and-least-often",
+   "label": "Which nationalities are approved most and least often?"
+  },
+  {
+   "id": "how-do-all-the-countries-compare",
+   "label": "How do all the countries compare?"
+  },
+  {
+   "id": "what-do-these-approval-rates-leave-out",
+   "label": "What do these approval rates leave out?"
+  },
+  {
+   "id": "what-is-the-source-of-these-figures",
+   "label": "What is the source of these figures?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-approval-rates",
+   "label": "What else do people ask about approval rates?"
   }
  ],
  "/visitor-visa/bank-statement": [

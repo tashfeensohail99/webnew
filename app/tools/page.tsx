@@ -29,6 +29,14 @@ const TOOLS = [
     cta: 'Check my country',
   },
   {
+    href: '/tools/visa-approval-rates',
+    icon: 'scale' as const,
+    kicker: 'Canada · Every nationality',
+    title: 'Visa approval rate by country',
+    body: 'What share of applications Canada approves for your passport, worked out from IRCC’s own monthly counts since 2023.',
+    cta: 'See my nationality',
+  },
+  {
     href: '/tools/work-permit-eligibility',
     icon: 'permit' as const,
     kicker: 'Canada · Work permit',

@@ -5,8 +5,9 @@
  */
 export type Bar = { label: string; value: number | null; text: string; strong?: boolean };
 
-export function TimeBars({ caption, bars }: { caption: string; bars: Bar[] }) {
-  const max = Math.max(1, ...bars.map((b) => b.value ?? 0));
+/** `max` fixes the scale, e.g. 100 for percentages. Without it the longest bar fills the width. */
+export function TimeBars({ caption, bars, max: top }: { caption: string; bars: Bar[]; max?: number }) {
+  const max = top ?? Math.max(1, ...bars.map((b) => b.value ?? 0));
   return (
     <ul aria-label={caption} className="space-y-2">
       {bars.map((b) => (
