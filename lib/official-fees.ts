@@ -3,7 +3,7 @@
  *
  * The owner allowed dated official figures on 16 December 2026 (decision D3).
  * Every number was read that day:
- * - fees: IRCC fee list, page dated 2026-12-01;
+ * - fees: IRCC fee list, page dated 2026-12-01; re-read 17 December 2026, when the page was dated 2026-12-16 and no fee had changed;
  * - times for people applying from Pakistan and in-Canada extensions: the data
  *   behind IRCC's processing times tool, updated 9 December 2026;
  * - permanent residence times: the same tool, updated 7 December 2026 (monthly);
@@ -12,12 +12,12 @@
  *
  * RE-CHECK MONTHLY. When a number changes, update it here, then the sentences
  * that repeat it as text: the visa-fees guide (short answer, FAQs, metadata),
- * the cost FAQs on /canada-visit-visa,
+ * the cost FAQs on the Gulf guides and the C10 article (/canada-visit-visa reads this file),
  * /work-permit-canada (also its cost cards), /family-sponsorship/spouse-partner and
  * /study-in-canada/study-permit-extension (short answer, FAQ and metadata). Then move the dates below.
  */
 export const FEES_CHECKED = '16 December 2026';
-export const FEES_PAGE_DATE = '1 December 2026';
+export const FEES_PAGE_DATE = '16 December 2026';
 export const TIMES_UPDATED = '9 December 2026';
 export const PR_TIMES_UPDATED = '7 December 2026';
 

@@ -14,9 +14,7 @@ import { SERVICE } from '@/lib/site';
  * Written on 22 November 2026 from official pages read that day: IRCC's "How to
  * apply for a visitor visa" (page dated 2026-11-16) and "Eligibility" (2026-08-28)
  * pages; the IMM 5484 document checklist (05-2026 edition, landing page dated
- * 2026-05-13); the Abu Dhabi visa office's additional checklist IMM 5853
- * (04-2026), which carries instructions for residents of Pakistan applying
- * through the Islamabad, Lahore and Karachi centres; Guide 5256 (2026-03-31);
+ * 2026-05-13); Guide 5256 (2026-03-31);
  * the letter-of-invitation page (2025-01-14); the operational instructions on
  * proof of funds (2014-04-25) and on eligibility considerations (2019-04-01);
  * IRCC's fraud-consequences page (2026-09-01), Help Centre answer 448
@@ -24,9 +22,13 @@ import { SERVICE } from '@/lib/site';
  * and IRPR s. 179 (Justice Canada, current to 2026-10-29); and two FBR pages on
  * NTN registration, Iris and the wealth statement (undated).
  *
- * No amounts at all. IRCC sets no minimum for visitors. The statement periods
- * on IRCC's general page and on the Abu Dhabi checklist differ and appear only
- * on those pages, so we link them rather than print them. The only figure is
+ * Corrected 17 December 2026: the checklist for Pakistan is the Islamabad visa
+ * office's, IMM 5869 (04-2026), which IRCC's apply page gives when you choose
+ * Pakistan. This page first used the Abu Dhabi one (IMM 5853), because that
+ * selector could not be read in November. Islamabad asks for 12 months of
+ * statements; IRCC's general page asks for at least 6.
+ *
+ * No amounts at all. IRCC sets no minimum for visitors. One other figure is
  * from law: five years (IRPA s. 40(2)(a)). The Federal Court period in IRPA
  * s. 72 is linked, not printed: its entry in lib/facts.ts
  * (ca.refusal.jr-periods) is still flagged for review.
@@ -47,13 +49,14 @@ export const metadata: Metadata = {
 
 const PAGE = 'visitor-visa-bank-statement';
 const CHECKED = '22 November 2026';
+const CHECKLIST_READ = '17 December 2026';
 const a = 'font-semibold text-accent-500 link-underline';
 
 const SRC = {
   apply: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html',
   eligibility: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eligibility.html',
   imm5484: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5484.html',
-  abuDhabi: 'https://ircc.canada.ca/english/pdf/kits/forms/IMM5853E.pdf',
+  islamabad: 'https://ircc.canada.ca/english/pdf/kits/forms/imm5869e.pdf',
   guide5256:
     'https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5256-applying-visitor-visa-temporary-resident-visa.html',
   invitation: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/letter-invitation.html',
@@ -83,7 +86,7 @@ function Out({ href, children }: { href: string; children: ReactNode }) {
 const LOOKS_FOR: [string, string, string][] = [
   [
     'History over time',
-    'IRCC’s visitor page asks for months of account details, including balances, to understand your financial situation. Its officer guidance refers to statements that show accumulated savings.',
+    'IRCC’s checklist for Pakistan asks for statements covering the 12 months before you apply, showing the balance. Its officer guidance refers to statements that show accumulated savings.',
     'A balance on one day says nothing about how it got there.',
   ],
   [
@@ -124,11 +127,11 @@ const FAQS = [
   },
   {
     q: 'How many months of bank statements should I send?',
-    a: 'Follow the checklist IRCC gives you. IRCC’s general visitor page and its Abu Dhabi visa office checklist each suggest a period, and the two differ. Read both on the day you apply; a history that shows savings building up says more than one recent statement.',
+    a: 'Twelve. IRCC’s Islamabad visa office checklist, which is the one for Pakistan, asks for bank statements covering the 12 months before you apply. IRCC’s general page asks for at least 6. If your personal checklist in the portal asks for more, follow that.',
   },
   {
     q: 'Can I use my father’s or brother’s bank statement?',
-    a: 'Yes, if they are genuinely paying, and you never present their money as yours. IRCC’s officer guidance accepts family support that is sufficient, arranged and can be confirmed. The Abu Dhabi visa office checklist asks the payer for a signed letter explaining your relationship, their photo ID and a bank certificate.',
+    a: 'Yes, if they are genuinely paying, and you never present their money as yours. IRCC’s officer guidance accepts family support that is sufficient, arranged and can be confirmed. The Islamabad checklist asks you to say how the trip is funded and to prove it, for example with your parents’ bank statements.',
   },
   {
     q: 'I deposited a large amount recently. Will that get me refused?',
@@ -136,7 +139,7 @@ const FAQS = [
   },
   {
     q: 'Do I need FBR tax returns for a visitor visa?',
-    a: 'The IRCC visitor pages we read on 22 November 2026 do not ask for FBR returns by name. They can still help: a return and its wealth statement show what you have declared to the Federal Board of Revenue. If you include them, they should agree with your bank statements and property papers.',
+    a: 'If you own a business, the Islamabad checklist asks for a tax certificate with your registration papers. Otherwise the IRCC pages we read do not ask for FBR returns by name. They can still help: a return and its wealth statement show what you have declared to the Federal Board of Revenue. If you include them, they should agree with your bank statements and property papers.',
   },
   {
     q: 'Is a cover letter required for a Canadian visitor visa?',
@@ -144,7 +147,7 @@ const FAQS = [
   },
   {
     q: 'Do my Urdu documents need to be translated?',
-    a: 'Yes: IRCC’s Abu Dhabi visa office checklist says documents not in English or French need a certified translation. Guide 5256 adds that a translator not certified in Canada must provide an affidavit. Neither you nor a family member may do the translation.',
+    a: 'Yes: IRCC’s Islamabad checklist says documents not in English or French need a certified translation. Guide 5256 adds that a translator not certified in Canada must provide an affidavit. Neither you nor a family member may do the translation.',
   },
   {
     q: 'Does an invitation letter replace proof of funds?',
@@ -245,9 +248,9 @@ export default function VisitorVisaBankStatementPage() {
           ))}
         </div>
         <p className="mt-10 max-w-3xl text-ink-600 text-pretty">
-          How many months should you send? IRCC’s <Out href={SRC.apply}>general visitor page</Out> and its{' '}
-          <Out href={SRC.abuDhabi}>Abu Dhabi visa office checklist</Out> each suggest a period, and they
-          differ. Follow the checklist IRCC gives you, and read both pages on the day you apply.
+          <strong className="text-ink-900">How many months should you send? Twelve.</strong> IRCC’s{' '}
+          <Out href={SRC.islamabad}>Islamabad visa office checklist</Out>, the one for Pakistan, asks for the 12 months before you
+          apply. Its <Out href={SRC.apply}>general visitor page</Out> asks for at least 6. We read both on {CHECKLIST_READ}.
         </p>
       </Section>
 
@@ -256,7 +259,7 @@ export default function VisitorVisaBankStatementPage() {
         <SectionHeading
           eyebrow="Evidence from Pakistan"
           title="Which documents from Pakistan show your money and your ties?"
-          subtitle="IRCC asks for proof of funds, but no IRCC page we read names a Pakistani document such as an FBR return. These are kinds of evidence people use, with what each can and cannot show."
+          subtitle="IRCC asks for proof of funds, but no IRCC page we read names an FBR return. These are kinds of evidence people use, with what each can and cannot show."
         />
         <Prose>
           <p>
@@ -265,10 +268,11 @@ export default function VisitorVisaBankStatementPage() {
             employer letter, your travel history and an itinerary.
           </p>
           <p>
-            IRCC’s <Out href={SRC.abuDhabi}>Abu Dhabi visa office checklist (IMM 5853, April 2026)</Out>{' '}
-            has instructions for Pakistan residents applying through the Islamabad, Lahore or Karachi
-            centres. Beyond bank statements, its proof-of-funds list names an employment letter,
-            pay slips, proof of pension, business registration and investments.
+            For Pakistan, IRCC adds the{' '}
+            <Out href={SRC.islamabad}>Islamabad visa office checklist (IMM 5869, April 2026)</Out>. Beyond 12 months of bank
+            statements, its proof-of-funds list names recent pay slips, property titles, proof of pension and
+            investments. A business owner must add commercial registration, a tax certificate and at least
+            six months of business bank statements.
           </p>
           <p>
             Tax records are a check on consistency. The Federal Board of Revenue uses an individual’s CNIC
@@ -334,7 +338,7 @@ export default function VisitorVisaBankStatementPage() {
           <div className="card p-7">
             <h3 className="font-serif text-xl text-ink-900">Documents in Urdu</h3>
             <p className="mt-2 text-ink-600 text-pretty">
-              The Abu Dhabi checklist says documents in a language other than English or French need a
+              The Islamabad checklist says documents in a language other than English or French need a
               certified translation. <Out href={SRC.guide5256}>Guide 5256</Out> adds that a translator not
               certified in Canada must provide an affidavit. You and your family members may not translate
               your own documents.
@@ -343,9 +347,9 @@ export default function VisitorVisaBankStatementPage() {
           <Callout title="When someone else pays">
             <p>
               IRCC’s officer guidance accepts support from family or friends that is sufficient, arranged
-              and can be confirmed. The Abu Dhabi checklist asks the person paying for a signed letter
-              explaining your relationship. It also wants their photo ID and a bank certificate showing
-              their funds, dated within the period it sets.
+              and can be confirmed. The Islamabad checklist asks you to say how the trip is funded and to
+              prove it. Its examples are your parents’ bank statements, a letter from an employer covering the
+              costs, and a host’s job letter, pay slips, tax papers and bank statements.
             </p>
             <p>
               A host’s <Out href={SRC.invitation}>invitation letter</Out> should say where you will stay and
@@ -387,8 +391,8 @@ export default function VisitorVisaBankStatementPage() {
           </p>
           <p>
             The statement itself can be checked: IRCC says the bank’s contact details let it contact your
-            bank with questions. The Abu Dhabi checklist warns that fraudulent documents will result in
-            immediate refusal. How a finding works, including one caused by an agent, is in our{' '}
+            bank with questions. The Islamabad checklist warns that fraudulent documents will result in
+            immediate refusal and a possible ban of five years. How a finding works, including one caused by an agent, is in our{' '}
             <Link href="/refusals/misrepresentation" className={a}>
               misrepresentation guide
             </Link>
@@ -494,8 +498,8 @@ export default function VisitorVisaBankStatementPage() {
               2026 edition)
             </li>
             <li>
-              IRCC, <Out href={SRC.abuDhabi}>Abu Dhabi visa office additional document checklist, IMM 5853</Out>{' '}
-              (April 2026 edition)
+              IRCC, <Out href={SRC.islamabad}>Islamabad visa office additional document checklist, IMM 5869</Out>{' '}
+              (April 2026 edition, read on {CHECKLIST_READ})
             </li>
             <li>
               IRCC, <Out href={SRC.guide5256}>Guide 5256: applying for a visitor visa on paper</Out> (31 March 2026)

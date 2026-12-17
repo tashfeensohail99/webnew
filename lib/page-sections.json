@@ -327,40 +327,64 @@
  ],
  "/canada-visit-visa": [
   {
-   "id": "a-visa-to-visit-not-a-route-to-stay",
-   "label": "A visa to visit — not a route to stay"
+   "id": "which-documents-do-you-need-for-a-canada-visit-visa-from-pakistan",
+   "label": "Which documents do you need for a Canada visit visa from Pakistan?"
   },
   {
-   "id": "four-ways-people-visit-canada",
-   "label": "Four ways people visit Canada"
+   "id": "how-much-bank-balance-do-you-need-for-a-canada-visit-visa",
+   "label": "How much bank balance do you need for a Canada visit visa?"
   },
   {
-   "id": "will-this-person-go-home",
-   "label": "“Will this person go home?”"
+   "id": "what-does-a-canada-visit-visa-cost-in-pakistan",
+   "label": "What does a Canada visit visa cost in Pakistan?"
   },
   {
-   "id": "the-five-ways-a-strong-case-still-gets-refused",
-   "label": "The five ways a strong case still gets refused"
+   "id": "how-long-does-a-canada-visit-visa-take-from-pakistan",
+   "label": "How long does a Canada visit visa take from Pakistan?"
   },
   {
-   "id": "how-we-put-your-file-together",
-   "label": "How we put your file together"
+   "id": "how-do-you-apply-for-a-canada-visit-visa-from-pakistan",
+   "label": "How do you apply for a Canada visit visa from Pakistan?"
   },
   {
-   "id": "status-extensions-and-the-visitor-record",
-   "label": "Status, extensions and the visitor record"
+   "id": "how-many-canada-visas-are-approved-for-pakistanis",
+   "label": "How many Canada visas are approved for Pakistanis?"
   },
   {
-   "id": "apply-from-where-you-live-we-handle-the-pakistan-side",
-   "label": "Apply from where you live — we handle the Pakistan side"
+   "id": "why-are-canada-visit-visas-from-pakistan-refused",
+   "label": "Why are Canada visit visas from Pakistan refused?"
+  },
+  {
+   "id": "what-can-you-do-if-your-visit-visa-was-refused",
+   "label": "What can you do if your visit visa was refused?"
+  },
+  {
+   "id": "is-a-visit-visa-the-right-application-for-you",
+   "label": "Is a visit visa the right application for you?"
+  },
+  {
+   "id": "how-long-can-you-stay-and-can-you-extend",
+   "label": "How long can you stay, and can you extend?"
+  },
+  {
+   "id": "can-you-apply-from-the-gulf-instead",
+   "label": "Can you apply from the Gulf instead?"
   },
   {
    "id": "what-is-different-when-you-apply-from-pakistan",
    "label": "What is different when you apply from Pakistan?"
   },
   {
-   "id": "questions-about-the-canada-visit-visa",
-   "label": "Questions about the Canada visit visa"
+   "id": "how-do-we-help-with-a-visit-visa",
+   "label": "How do we help with a visit visa?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-canada-visit-visa",
+   "label": "What else do people ask about the Canada visit visa?"
+  },
+  {
+   "id": "where-does-this-information-come-from",
+   "label": "Where does this information come from?"
   }
  ],
  "/canadian-immigration-lawyer-pakistan": [

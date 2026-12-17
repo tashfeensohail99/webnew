@@ -2175,7 +2175,7 @@ export const FACTS: Record<string, Fact> = {
     source: 'IRCC, How to apply for a visitor visa (page details 2026-11-16)',
     sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html',
     checked: '2026-11-22',
-    note: 'The page says \'at least 6 months\'. Not printed: a web-page figure. The Abu Dhabi checklist suggests a different period; the guide says only that the two differ.',
+    note: 'Re-read 17 December 2026: the page says at least 6 months. The Islamabad checklist (ca.visit.imm5869) asks for 12, and is the one for Pakistan, so the guides say 12.',
   },
   caVisitEmployerLetter: {
     id: 'ca.visit.employer-letter',
@@ -2195,7 +2195,7 @@ export const FACTS: Record<string, Fact> = {
     source: 'IRCC, Abu Dhabi Visa Office Additional Document Checklist, Temporary Resident Visa, IMM 5853 E (04-2026)',
     sourceUrl: 'https://ircc.canada.ca/english/pdf/kits/forms/IMM5853E.pdf',
     checked: '2026-11-22',
-    note: 'Pages 2 and 3 of the PDF are footed \'IMM 5953 E (04-2026)\', an IRCC typo. Its statement period and the dating window for third-party documents are not printed. IRCC\'s paper-application page picks local instructions with a script-driven country selector, and its Pakistan \'where to submit\' page was empty, so the link to Pakistan rests on the checklist\'s own wording.',
+    note: 'Pages 2 and 3 of the PDF are footed \'IMM 5953 E (04-2026)\', an IRCC typo. Its statement period and the dating window for third-party documents are not printed. IRCC\'s paper-application page picks local instructions with a script-driven country selector, and its Pakistan \'where to submit\' page was empty, so the link to Pakistan rests on the checklist\'s own wording. Superseded for Pakistan on 17 December 2026 by ca.visit.imm5869, which IRCC\'s apply page gives when Pakistan is chosen. Use this one for the Gulf only.',
   },
   caVisitGuide5256: {
     id: 'ca.visit.guide5256',
@@ -10554,7 +10554,7 @@ export const FACTS: Record<string, Fact> = {
     provenance: 'primary',
     source: 'IRCC, Fee list (page dated 2026-12-01)',
     sourceUrl: 'https://ircc.canada.ca/english/information/fees/fees.asp',
-    checked: '2026-12-16',
+    checked: '2026-12-17',
     note: 'Re-check monthly; printed through lib/official-fees.ts.',
   },
   caFeesBiometrics: {
@@ -10564,7 +10564,7 @@ export const FACTS: Record<string, Fact> = {
     provenance: 'primary',
     source: 'IRCC, Fee list (page dated 2026-12-01)',
     sourceUrl: 'https://ircc.canada.ca/english/information/fees/fees.asp',
-    checked: '2026-12-16',
+    checked: '2026-12-17',
     note: 'Re-check monthly; printed through lib/official-fees.ts.',
   },
   caFeesPermanent: {
@@ -10801,6 +10801,52 @@ export const FACTS: Record<string, Fact> = {
     source: 'Deutscher Bundestag, Drucksache 21/415, answers 1 and 2',
     sourceUrl: 'https://dserver.bundestag.de/btd/21/004/2100415.pdf',
     checked: '2026-12-16',
+  },
+  caVisitIslamabadChecklist: {
+    id: 'ca.visit.imm5869',
+    claim:
+      'IRCC’s Islamabad visa office checklist asks visitor visa applicants for the family information form IMM 5645, a copy of the national identity card, a passport valid at least six months from the travel date with all cancelled or expired passports, bank statements covering the 12 months before applying, proof of how the trip is funded if someone else pays, the purpose and itinerary with provisional bookings, an employer’s letter granting leave, business registration with a tax certificate and at least six months of corporate statements for owners, proof of studies, and an invitation letter when visiting a friend or relative. It says fraudulent documents mean immediate refusal and a possible five-year ban.',
+    provenance: 'primary',
+    source: 'IRCC, Islamabad Visa Office Additional Document Checklist, Temporary Resident Visa, IMM 5869 E (04-2026)',
+    sourceUrl: 'https://ircc.canada.ca/english/pdf/kits/forms/imm5869e.pdf',
+    checked: '2026-12-17',
+    note: 'IRCC’s “How to apply” page gives this form when Pakistan is chosen as the country. IRCC’s visa office list names Islamabad for Pakistan (read the same day).',
+  },
+  caVisitHowToApply: {
+    id: 'ca.visit.how-to-apply',
+    claim:
+      'Visitor visa applications are made online, with paper only for people who cannot apply online or who hold a refugee or stateless travel document. Visa office papers go under “Additional documents”, or “Letter of Explanation” in the new portal. Fees are paid at the end by credit or debit card. Biometrics follow an instruction letter. A visa can be issued for up to 10 years, or until the passport or biometrics expire, whichever is first; the officer may set another date. IRCC recommends visas and stamps from the last 10 years as travel history.',
+    provenance: 'primary',
+    source: 'IRCC, How to apply for a visitor visa (page details 2026-11-16)',
+    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html',
+    checked: '2026-12-17',
+  },
+  caVisitAfterApply: {
+    id: 'ca.visit.after-apply',
+    claim:
+      'An incomplete visitor visa application may be refused. IRCC may ask for an interview, more information, a medical exam or a police certificate. If approved, a letter in the account says how to submit the passport, and you cannot travel until the visa is in it. If refused, the decision in the account explains why.',
+    provenance: 'primary',
+    source: 'IRCC, After you apply for a visitor visa',
+    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/after-apply-next-steps.html',
+    checked: '2026-12-17',
+  },
+  caBiometricsAges: {
+    id: 'ca.biometrics.ages',
+    claim:
+      'Children aged 13 or under and people aged 80 or over on the day of applying do not give biometrics, except asylum claimants over 80. Visitor visa applicants otherwise must, unless an earlier set is still valid.',
+    provenance: 'primary',
+    source: 'IRCC, Who needs to give their fingerprints and photo',
+    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/biometrics/who-needs-to-give.html',
+    checked: '2026-12-17',
+  },
+  caVisitorWorkPermitInside: {
+    id: 'ca.visit.work-permit-inside',
+    claim:
+      'On 28 August 2024 IRCC ended the public policy that let visitors apply for a work permit from inside Canada. Its eligibility page says most people cannot apply for a work permit from inside Canada, and lists the exceptions.',
+    provenance: 'primary',
+    source: 'IRCC, Work permit: applying from inside Canada; IRCC notice of 28 August 2024',
+    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/permit-inside/eligibility.html',
+    checked: '2026-12-17',
   },
 };
 
