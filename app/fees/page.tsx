@@ -178,6 +178,21 @@ export default function FeesPage() {
           Government fees are on top of these and are paid to IRCC, not to us. Your own case may fall
           outside these ranges — they are what happened, not a quote.
         </p>
+        <p className="mt-4 max-w-3xl text-ink-600 text-pretty">
+          Read what each one involves: a{' '}
+          <Link href="/canada-visit-visa" className="font-semibold text-accent-500 link-underline">
+            Canada visit visa
+          </Link>
+          , a{' '}
+          <Link href="/work-permit-canada" className="font-semibold text-accent-500 link-underline">
+            C11 work permit
+          </Link>{' '}
+          or a{' '}
+          <Link href="/refusals/judicial-review" className="font-semibold text-accent-500 link-underline">
+            judicial review
+          </Link>
+          .
+        </p>
         <div className="mx-auto mt-10 max-w-3xl">
           <Callout title="Why the visit visa spread is so wide">
             <p>

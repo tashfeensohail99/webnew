@@ -259,7 +259,11 @@ export default function C11BusinessPlanPage() {
                 Start-up Denmark from Pakistan
               </Link>
               . And you must control at least 51% of the business for C11 at all; below that, you
-              would apply as an employee.
+              would apply as an employee. Our page on the{' '}
+              <Link href="/blog/c10-visa-canada" className="font-semibold text-accent-500 link-underline">
+                C10 work permit
+              </Link>{' '}
+              explains that side.
             </p>
           </Callout>
         </div>

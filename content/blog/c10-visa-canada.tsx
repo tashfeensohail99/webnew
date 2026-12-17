@@ -91,6 +91,13 @@ export default function C10VisaCanada() {
         Copying wording from IRCC’s website is “not sufficient evidence”, the instructions say. The officer also
         checks that your duties, qualifications and experience match both the job and the benefit.
       </p>
+      <p>
+        Already refused? Our page on{' '}
+        <Link href="/work-permit-canada/refusals" className={a}>
+          why C11 permits are refused
+        </Link>{' '}
+        covers the benefit test, which both codes use.
+      </p>
 
       <h2>What counts as a significant benefit?</h2>
       <p>
@@ -116,7 +123,7 @@ export default function C10VisaCanada() {
         <a href={OFFICIAL.fees} rel="noopener noreferrer" target="_blank" className={a}>
           fee list
         </a>{' '}
-        of 1 December 2026.
+        of 16 December 2026.
       </p>
       <p>
         IRCC does not publish a time for C10 alone. For all work permit applications from Pakistan, its{' '}

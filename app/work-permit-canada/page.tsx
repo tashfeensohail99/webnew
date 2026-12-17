@@ -452,6 +452,10 @@ export default function WorkPermitPage() {
                 <Link href="/work-permits" className="font-semibold text-accent-500 link-underline">
                   overview of Canadian work permits
                 </Link>
+                . If a Canadian employer wants you for a job that brings a clear benefit, read{' '}
+                <Link href="/blog/c10-visa-canada" className="font-semibold text-accent-500 link-underline">
+                  how C10 differs from C11
+                </Link>
                 .
               </p>
             </div>

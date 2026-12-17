@@ -47,7 +47,7 @@ const money = (n: number) => (
 const FAQS = [
   {
     q: 'How much is a Canada visit visa from Pakistan?',
-    a: 'The government cost for one person is C$185: C$100 for the visitor visa and C$85 for biometrics, on IRCC’s fee list dated 1 December 2026. That is about PKR 38,000. Anything else you are quoted is a service charge, courier or agent’s fee, not the visa price.',
+    a: 'The government cost for one person is C$185: C$100 for the visitor visa and C$85 for biometrics, on IRCC’s fee list dated 16 December 2026. That is about PKR 38,000. Anything else you are quoted is a service charge, courier or agent’s fee, not the visa price.',
   },
   {
     q: 'Is the fee higher for a multiple-entry or 10-year visa?',
@@ -145,6 +145,21 @@ export default function VisaFeesPage() {
             ones still count, is in our{' '}
             <Link href="/canada-immigration-from-pakistan/biometrics" className={a}>
               biometrics guide
+            </Link>
+            .
+          </p>
+          <p>
+            The fee is the easy part. See{' '}
+            <Link href="/canada-visit-visa" className={a}>
+              what a visit visa needs from Pakistan
+            </Link>
+            , how to prepare your{' '}
+            <Link href="/visitor-visa/bank-statement" className={a}>
+              bank statements
+            </Link>
+            , and who can use the{' '}
+            <Link href="/work-permit-canada" className={a}>
+              C11 work permit
             </Link>
             .
           </p>

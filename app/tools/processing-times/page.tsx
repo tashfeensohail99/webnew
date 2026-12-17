@@ -165,6 +165,11 @@ export default async function ProcessingTimesPage() {
           </Callout>
         </div>
         <p className="mt-8 max-w-3xl text-ink-600 text-pretty">
+          Applying from Pakistan? See the documents, fee and steps for a{' '}
+          <Link href="/canada-visit-visa" className={a}>Canada visit visa from Pakistan</Link>. If you own a business, read about the{' '}
+          <Link href="/work-permit-canada" className={a}>C11 work permit</Link>.
+        </p>
+        <p className="mt-4 max-w-3xl text-ink-600 text-pretty">
           Living in the Gulf? See how to apply from <Link href="/canada-visa-from-uae" className={a}>the UAE</Link>,{' '}
           <Link href="/canada-visa-from-saudi-arabia" className={a}>Saudi Arabia</Link> or{' '}
           <Link href="/canada-visa-from-gulf" className={a}>Qatar, Kuwait, Oman and Bahrain</Link>. For how often applications succeed, see{' '}
@@ -273,7 +278,7 @@ export default async function ProcessingTimesPage() {
               IRCC Help Centre, <Out href={CALCULATED}>How are processing times calculated?</Out> (14 December 2026)
             </li>
             <li>
-              IRCC, <Out href={FEES}>Fee list</Out> (1 December 2026)
+              IRCC, <Out href={FEES}>Fee list</Out> (16 December 2026)
             </li>
           </ul>
           <p>Journalists and other websites may reuse these figures with a link to this page.</p>

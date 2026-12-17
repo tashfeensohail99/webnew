@@ -392,7 +392,15 @@ export default function JudicialReviewPage() {
               <Link href="/refusals/gcms-notes" className="font-semibold text-accent-500 link-underline">
                 the officer’s notes
               </Link>{' '}
-              usually say more than the letter.
+              usually say more than the letter. Our page on{' '}
+              <Link href="/canada-visa-refused" className="font-semibold text-accent-500 link-underline">
+                a refused Canadian visa
+              </Link>{' '}
+              compares every option, and business owners can read{' '}
+              <Link href="/work-permit-canada/refusals" className="font-semibold text-accent-500 link-underline">
+                why C11 permits are refused
+              </Link>
+              .
             </p>
             <p>
               And it does not suit anyone who wants a promised result. Two separate judicial

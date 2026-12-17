@@ -46,7 +46,7 @@ export default async function FromSaudiPage() {
     },
     {
       q: 'How much is a Canada visa in Saudi riyals?',
-      a: 'A visit visa costs C$185 for one person with biometrics, on IRCC’s fee list of 1 December 2026. That is about SAR 510. Courier, photos and any agent’s fee are extra.',
+      a: 'A visit visa costs C$185 for one person with biometrics, on IRCC’s fee list of 16 December 2026. That is about SAR 510. Courier, photos and any agent’s fee are extra.',
     },
     {
       q: 'Should I get my Saudi police certificate before I apply for PR?',

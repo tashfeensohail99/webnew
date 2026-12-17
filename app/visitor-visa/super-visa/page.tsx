@@ -192,7 +192,11 @@ export default function SuperVisaPage() {
         <div className="mt-8 max-w-3xl">
           <Prose>
             <p>
-              An ordinary visitor visa lets you come to Canada for a short trip. The stay authorised
+              An{' '}
+              <Link href="/canada-visit-visa" className="font-semibold text-accent-500 link-underline">
+                ordinary visit visa
+              </Link>{' '}
+              lets you come to Canada for a short trip. The stay authorised
               when you land is measured in months, and each time you want longer you are back in front
               of the system asking for it.
             </p>

@@ -50,7 +50,7 @@ export default async function FromUaePage() {
     },
     {
       q: 'How much does a Canada visit visa cost in dirhams?',
-      a: 'C$185 for one person: C$100 for the visa and C$85 for biometrics, on IRCC’s fee list of 1 December 2026. That is about AED 500. Courier, photos and any agent’s fee are extra.',
+      a: 'C$185 for one person: C$100 for the visa and C$85 for biometrics, on IRCC’s fee list of 16 December 2026. That is about AED 500. Courier, photos and any agent’s fee are extra.',
     },
     {
       q: 'Does the premium lounge at the centre make the visa faster?',

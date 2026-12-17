@@ -368,7 +368,13 @@ export default function MofaLahorePage() {
           <FAQ items={FAQS} />
         </div>
         <div className="mx-auto mt-10 max-w-3xl text-sm text-ink-500">
-          <p>We are a private firm. We are not MOFA, and we do not attest documents.</p>
+          <p>
+            We are a private firm. We are not MOFA, and we do not attest documents. If you need help with a visa file, see{' '}
+            <Link href="/immigration-consultant-lahore" className={a}>
+              our Lahore office
+            </Link>
+            .
+          </p>
         </div>
         <div className="mx-auto mt-6 max-w-3xl">
           <ReviewedBy updated={CHECKED} />

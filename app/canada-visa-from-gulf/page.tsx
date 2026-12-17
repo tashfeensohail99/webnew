@@ -49,7 +49,7 @@ export default async function FromGulfPage() {
     },
     {
       q: 'Is the Canada visa fee different in the Gulf?',
-      a: 'No. IRCC charges the same fee everywhere: C$100 for a visit visa and C$85 for biometrics for one person, on its list of 1 December 2026.',
+      a: 'No. IRCC charges the same fee everywhere: C$100 for a visit visa and C$85 for biometrics for one person, on its list of 16 December 2026.',
     },
   ];
   return (

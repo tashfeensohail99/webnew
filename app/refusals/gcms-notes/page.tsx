@@ -408,6 +408,17 @@ export default function GcmsNotesPage() {
             cheaper than a second refusal on your record.
           </p>
           <p>
+            Once you know the reason, compare{' '}
+            <Link href="/canada-visa-refused" className="font-semibold text-accent-500 link-underline">
+              your options after a refusal
+            </Link>
+            , or read{' '}
+            <Link href="/refusals/re-applying" className="font-semibold text-accent-500 link-underline">
+              what to change before you apply again
+            </Link>
+            .
+          </p>
+          <p>
             We cannot guarantee an outcome on any application, and no consultant can.{' '}
             <Link href="/no-guarantee-policy" className="font-semibold text-accent-500 link-underline">
               Read our no-guarantee policy

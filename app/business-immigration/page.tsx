@@ -408,7 +408,18 @@ export default function BusinessImmigrationPage() {
             Second, the business has to be real. Officers assess whether the enterprise is genuine and
             viable, whether you actually control and run it, and what benefit it brings to Canada.
             Buying a dormant company to generate paperwork is a well-recognised pattern, it is
-            expensive, and it risks a misrepresentation finding.
+            expensive, and it risks a misrepresentation finding. We list{' '}
+            <Link href="/work-permit-canada/refusals" className="font-semibold text-accent-500 link-underline">
+              why C11 applications are refused
+            </Link>{' '}
+            on a separate page.
+          </p>
+          <p>
+            If you would work for a Canadian employer and not own the business, one code to look at is the{' '}
+            <Link href="/blog/c10-visa-canada" className="font-semibold text-accent-500 link-underline">
+              C10 work permit
+            </Link>
+            .
           </p>
           <p>
             The work-permit mechanics — including which permits require a Labour Market Impact
