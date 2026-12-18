@@ -10848,6 +10848,33 @@ export const FACTS: Record<string, Fact> = {
     sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/permit-inside/eligibility.html',
     checked: '2026-12-17',
   },
+  pkVacLahore: {
+    id: 'pk.vac.lahore',
+    claim:
+      'VFS Global’s Canada visa application centre in Lahore is at First Floor, MCT Madina Corporate Tower, 8 Queens Road, Lahore, open Monday to Friday, 09:00 to 17:00 for business, passport collection and walk-ins. Visitors may bring one cabin-size bag; photography and recording are not allowed.',
+    provenance: 'primary',
+    source: 'VFS Global, Canada in Pakistan: Lahore centre',
+    sourceUrl: 'https://visa.vfsglobal.com/pak/en/can/attend-centre/lahore',
+    checked: '2026-12-18',
+  },
+  pkVacIslamabad: {
+    id: 'pk.vac.islamabad',
+    claim:
+      'VFS Global’s Canada visa application centre in Islamabad is at Park Road, Chattha Bakhtawar, Chak Shahzad, Islamabad, open Monday to Friday, 09:00 to 17:00 for business, passport collection and walk-ins.',
+    provenance: 'primary',
+    source: 'VFS Global, Canada in Pakistan: Islamabad centre',
+    sourceUrl: 'https://visa.vfsglobal.com/pak/en/can/attend-centre/islamabad',
+    checked: '2026-12-18',
+  },
+  pkPoliceIslamabad: {
+    id: 'pk.police.islamabad',
+    claim:
+      'IRCC’s Pakistan police certificate page sends people living in Islamabad to Islamabad Police’s character certificate service, and people in Punjab to Police Khidmat Markaz, where any centre in the province can issue a certificate for any district. It says the Canadian High Commission in Islamabad cannot help.',
+    provenance: 'primary',
+    source: 'IRCC, How to get a police certificate: Pakistan',
+    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/application/medical-police/police-certificates/how/pakistan.html',
+    checked: '2026-12-18',
+  },
 };
 
 /** Facts still awaiting a lawyer's sign-off. Nothing here may be stated on a page. */
