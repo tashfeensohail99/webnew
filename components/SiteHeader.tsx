@@ -5,6 +5,10 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 import { DestinationBar } from '@/components/DestinationBar';
 import { NavIcon, hasNavIcon } from '@/components/NavIcon';
 import { liveNav, OTHER_DESTINATIONS } from '@/lib/nav';
+import { waHref } from '@/lib/wa';
+
+/** Both header buttons carry a tag, so their messages can be told from cold WhatsApp traffic. */
+const WA_MESSAGE = 'Hi, I’d like to speak with your team.';
 
 /**
  * The site header and mega-menu.
@@ -44,7 +48,7 @@ export function SiteHeader({ display, digits }: { display: string; digits: strin
           <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-1">
             {digits ? (
               <a
-                href={`https://wa.me/${digits}`}
+                href={waHref({ service: 'GENERAL', page: 'header', message: WA_MESSAGE }, digits)}
                 rel="noopener"
                 aria-label={`WhatsApp ${display || 'us'}`}
                 className="tap inline-flex items-center gap-1.5 px-1.5 transition-colors hover:text-white sm:px-0"
@@ -245,7 +249,7 @@ export function SiteHeader({ display, digits }: { display: string; digits: strin
             <span className="sm:hidden">Free consult</span>
           </Link>
 
-          <MobileNav groups={groups} waHref={digits ? `https://wa.me/${digits}` : null} waLabel={display || 'WhatsApp'} />
+          <MobileNav groups={groups} waHref={digits ? waHref({ service: 'GENERAL', page: 'phone-menu', message: WA_MESSAGE }, digits) : null} waLabel={display || 'WhatsApp'} />
         </nav>
 
       </header>

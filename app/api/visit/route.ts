@@ -51,6 +51,9 @@ export async function POST(req: Request) {
   // The code of the post whose link was followed (?p=fb1). It names our post, not the reader.
   const post = text(d.post, /^[a-z0-9-]+$/, 20);
   if (post && event !== 'view') line.post = post;
+  // Which WhatsApp button was tapped: the code in its ready-made message.
+  const button = text(d.button, /^[A-Z]{2,3}-[A-Z0-9]{4}$/, 8);
+  if (button && event === 'whatsapp') line.button = button;
   if (event === 'visit') {
     const host = text(d.host, /^[a-z0-9.\-]+$/i, 100).toLowerCase();
     const tag = text(d.tag, /^[a-z0-9._\-]+$/i, 40).toLowerCase();

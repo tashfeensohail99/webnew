@@ -16,7 +16,8 @@ let post = '';
  *
  * Each event sends four things to /api/visit: the page, what happened, the kind of
  * site the visitor came from (its host name only, or a utm_source tag), and the
- * device's time-zone name, which tells us the region. A "visit" is the first page
+ * device's time-zone name, which tells us the region. A WhatsApp tap also sends the
+ * button's own code, the one in its ready-made message. A "visit" is the first page
  * opened from outside this site. It cannot recognise the same person twice, so it
  * counts visits, not people. app/privacy/page.tsx says exactly this; change both
  * together.
@@ -46,9 +47,13 @@ export function VisitCounter() {
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
-      const link = (e.target as Element | null)?.closest?.('a[href^="https://wa.me/"],a[href^="tel:"]');
+      const link = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href^="https://wa.me/"],a[href^="tel:"]');
       if (!link) return;
-      send({ event: (link as HTMLAnchorElement).protocol === 'tel:' ? 'phone' : 'whatsapp', path: window.location.pathname });
+      const path = window.location.pathname;
+      if (link.protocol === 'tel:') return send({ event: 'phone', path });
+      // Names the button (lib/wa.ts), not the person: everyone who taps it sends the same code.
+      const button = /\[Ref: ([A-Z]{2,3}-[A-Z0-9]{4})\]/.exec(new URLSearchParams(link.search).get('text') ?? '')?.[1] ?? '';
+      send({ event: 'whatsapp', path, button });
     };
     document.addEventListener('click', onClick, true);
     return () => document.removeEventListener('click', onClick, true);

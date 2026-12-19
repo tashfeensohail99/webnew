@@ -20,16 +20,26 @@ import { type ServiceCode } from './site';
  * blockers, and it works on the mid-range Androids most of our audience uses.
  */
 
-const REF_PREFIX: Record<ServiceCode, string> = {
+/**
+ * GENERAL ('GN') is for buttons that are not about one service, such as the phone
+ * number in the header. It is not a CRM service code. On 19 December 2026 the CRM did
+ * not know the prefix, so it files such a chat as plain 'whatsapp' with no service:
+ * the tag can be counted in the message text, and nobody is marked as wanting a work
+ * permit by mistake. That matters because the CRM passes the service to the voice
+ * assistant and then stops it recording the real one. If the CRM learns GN, use it
+ * for the homepage and booking buttons too.
+ */
+const REF_PREFIX: Record<ServiceCode | 'GENERAL', string> = {
   WORK_PERMIT: 'WP',
   VISIT_VISA: 'VV',
   JR_RESUBMISSION: 'JR',
   STUDY_VISA: 'SV',
+  GENERAL: 'GN',
 };
 
 export type WaIntent = {
   /** Canonical CRM service code. C11 maps to WORK_PERMIT — it has no code of its own. */
-  service: ServiceCode;
+  service: ServiceCode | 'GENERAL';
   /** Opening line the customer sends. Written in their voice, not ours. */
   message: string;
   /** Page slug this CTA sits on, e.g. 'work-permit-canada'. Recorded for attribution. */
