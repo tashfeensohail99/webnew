@@ -11,7 +11,7 @@ import { site } from '@/lib/site';
  * Read 18 December 2026: VFS Global's Islamabad centre page (address and hours)
  * and IRCC's Pakistan police certificate page, which links Islamabad Police's
  * character certificate service. Earlier reads in lib/facts.ts: IRCC's visa
- * office list (Islamabad, 17 November), MOFA's hall hours (16 December).
+ * office list (Islamabad, 17 November), MOFA's two sets of hours (19 December).
  *
  * The office address is the firm's own; lib/site.ts asks for it to be checked
  * against the Google Business Profile, which has not been done.
@@ -97,7 +97,8 @@ export default function IslamabadOfficePage() {
             term: 'MOFA and medical exams',
             body: (
               <>
-                MOFA’s Consular Services Hall in Islamabad opens Monday to Friday, 8 am to 4 pm. Since October 2026 MOFA says it emails the certificate, so a visit is rarely needed. The
+                MOFA opens for consular services Monday to Friday. Its consular page says 8:30 am to 4:30 pm, and its May 2026 rules say 8 am to 4 pm for
+                the Islamabad hall. Since October 2026 MOFA says it emails the certificate, so a visit is rarely needed. The
                 medical must be done by a doctor on <LocalSource href={LOCAL_SOURCES.panel}>IRCC’s panel list</LocalSource>, which includes
                 Islamabad.
               </>

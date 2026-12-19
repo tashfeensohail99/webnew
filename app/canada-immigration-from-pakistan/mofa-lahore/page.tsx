@@ -23,12 +23,17 @@ import { SERVICE } from '@/lib/site';
  *
  * MOFA contradicts itself in four places, and the page says so each time: Gulberg
  * II or III; the Lahore phone number; whether you must still visit; and the UAE,
- * listed twice with different answers. Never smooth these over. MOFA publishes no
- * hours for Lahore; third-party sites do, and they disagree, so none is printed.
+ * listed twice with different answers. Never smooth these over.
+ *
+ * Hours corrected 19 December 2026. The page used to say MOFA publishes none for
+ * Lahore. Its consular services page does: "MOFA and Camp Offices will remain
+ * open for consular services", Monday to Friday, 8:30 am to 4:30 pm. The SOPs give
+ * 8:00 to 4:00 for the Islamabad hall, so both are printed. The weekend closure on
+ * that page sits under its Ramadan token times: say "weekdays only", no more.
  * Re-check monthly, with the post /blog/mofa-online-attestation.
  */
 export const metadata: Metadata = {
-  title: 'MOFA Lahore Office: Address, Fees, Attestation',
+  title: 'MOFA Lahore Office: Timings, Phone and Address',
   description:
     'MOFA Lahore office address, phone and email, official attestation and apostille fees, which documents still need a visit, and how to apply online.',
   alternates: { canonical: '/canada-immigration-from-pakistan/mofa-lahore' },
@@ -54,7 +59,7 @@ const SRC = {
 const FAQS = [
   {
     q: 'What are the MOFA Lahore office timings?',
-    a: 'MOFA does not publish hours for its Lahore office. Its May 2026 rules give Monday to Friday, 8:00 am to 4:00 pm, for the Consular Services Hall in Islamabad only. Websites that list Lahore hours disagree with each other, so call 042-99268247 before you travel.',
+    a: 'Monday to Friday, 8:30 am to 4:30 pm. MOFA’s consular page gives these hours for its main office and its camp offices, and Lahore is one of them. It lists weekdays only. MOFA’s May 2026 rules give 8:00 am to 4:00 pm for the hall in Islamabad, so call 042-99268247 before you travel.',
   },
   {
     q: 'How much is the MOFA attestation fee in Pakistan?',
@@ -123,13 +128,14 @@ export default function MofaLahorePage() {
             { label: 'Address', cells: ['43-N, Gulberg III, Lahore'] },
             { label: 'Phone', cells: ['042-99268247 and 042-99268248'] },
             { label: 'Email', cells: ['campofficelahore@mofa.gov.pk'] },
-            { label: 'Opening hours', cells: ['Not published for Lahore. The Islamabad hall opens Monday to Friday, 8:00 am to 4:00 pm'] },
+            { label: 'Opening hours', cells: ['Monday to Friday, 8:30 am to 4:30 pm, on MOFA’s consular page. Its May 2026 rules give 8:00 am to 4:00 pm for the Islamabad hall, so call before you travel'] },
             { label: 'MOFA’s WhatsApp help desk', cells: ['+92 307 1339682, run by the Consular Section'] },
           ]}
         />
         <Prose>
           <p>
-            These come from MOFA’s <Out href={SRC.sop}>attestation rules of May 2026</Out>. Its general{' '}
+            The address, phone and email come from MOFA’s <Out href={SRC.sop}>attestation rules of May 2026</Out>, and
+            the hours from its <Out href={SRC.consular}>consular services page</Out>. Its general{' '}
             <Out href={SRC.contact}>contact page</Out> gives the same building but says Gulberg II, with a
             different number, 042-37824023. If one line does not answer, try the other.
           </p>

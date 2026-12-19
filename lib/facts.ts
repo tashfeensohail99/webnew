@@ -10637,12 +10637,22 @@ export const FACTS: Record<string, Fact> = {
   mofaLahoreOffice: {
     id: 'pk.mofa.lahore-office-2026-12',
     claim:
-      'MOFA’s Foreign Affairs Liaison Office in Lahore is at 43-N, Gulberg III, phone 042-99268247-8, email campofficelahore@mofa.gov.pk. MOFA gives hours for the Islamabad hall only (Monday to Friday, 8:00 am to 4:00 pm).',
+      'MOFA’s Foreign Affairs Liaison Office in Lahore is at 43-N, Gulberg III, phone 042-99268247-8, email campofficelahore@mofa.gov.pk. These rules give hours for the Islamabad hall only (Monday to Friday, 8:00 am to 4:00 pm).',
     provenance: 'primary',
     source: 'MOFA, SOPs for Attestation of Documents, May 2026, section 1.5 (scanned PDF)',
     sourceUrl: 'https://mofa.gov.pk/storage/files/1/6a8535a9aff29.pdf',
     checked: '2026-12-16',
     note: 'The contact page says Gulberg II and 042-37824023. A notice of January 2024 says the office moved to 43-N Block, Gulberg III, on 1 February 2024.',
+  },
+  mofaOfficeHours: {
+    id: 'pk.mofa.office-hours-2026-12',
+    claim:
+      'MOFA’s consular services page says MOFA and its camp offices are open for consular services Monday to Friday, 8:30 am to 4:30 pm. The same page lists the Lahore liaison office at 43-N, Gulberg III.',
+    provenance: 'primary',
+    source: 'MOFA, Consular Services, contacts and timings',
+    sourceUrl: 'https://mofa.gov.pk/tabs/consular-service-attestation-of-documents',
+    checked: '2026-12-19',
+    note: 'The SOPs of May 2026 give 8:00 am to 4:00 pm for the Islamabad hall, so print both. The "Saturday and Sunday: Closed" line sits under Ramadan token timings. Missed on 16 December, when our page said MOFA published no Lahore hours.',
   },
   mofaFees: {
     id: 'pk.mofa.attestation-fees-2026-12',
