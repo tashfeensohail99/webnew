@@ -9,7 +9,7 @@ import {
   Icon,
 } from '@/components/ui';
 import { WhatsAppCta } from '@/components/WhatsAppCta';
-import { site } from '@/lib/site';
+import { OFFER, offerIsOn } from '@/lib/offer';
 
 /**
  * Cost is the first thing people search and the last thing this market answers.
@@ -21,57 +21,46 @@ import { site } from '@/lib/site';
  * feel cheated by an agent were never told which part of their money the agent
  * kept, and a firm that itemises is making a claim the reader can check against
  * the government's own published fees.
- *
- * TODO(tashfeen): every [range] is a real number only the firm has. An invented
- * fee is worse than no page — prospects self-disqualify on a figure that isn't
- * yours, or hold you to one you never quoted.
  */
+/** Re-read every six hours, so the offer column goes away without a new release. */
+export const revalidate = 21600;
+
 export const metadata: Metadata = {
   // Absolute: "Our Fees" told a searcher nothing, and the brand suffix would
   // push the descriptive version past the ~60 characters Google shows.
   title: { absolute: 'Immigration Fees in Pakistan: What Tashfeen Charges' },
   description:
-    'What we have actually charged for Canada visit visas, C11 work permits and judicial reviews — and which part is our fee, which is the government’s.',
+    'Our fee for a visit visa, a C11 or C10 work permit and a judicial review, how you pay it, and which part of the cost goes to the government instead.',
   alternates: { canonical: '/fees' },
 };
 
-/*
-  Source: crm agreements, live data pulled 2026-07-17. Active (non-cancelled,
-  non-deleted) agreements with totalAmount > 0, grouped by categoryKey+currency.
-  n is the real count. Zero-value drafts excluded.
-
-  TODO(tashfeen): CONFIRM COMPOSITION before launch. This is Agreement.totalAmount —
-  what the client contracts to pay the firm. If it already includes government
-  fees passed through, then presenting it under "our fee" beside a separate
-  "government fees" column double-counts and misleads. The whole point of this
-  page is the split; getting the split wrong is worse than not publishing.
-
-  Refresh: scripts/dig-real-outcomes.ts
-*/
-const FEE_ROWS: [string, string, string, string][] = [
-  ['Canada visit visa', 'PKR 115,000 – 270,000', 'PKR 150,000', '51'],
-  ['Canada work permit (C11)', 'PKR 2,600,000 – 3,000,000', 'PKR 2,600,000', '13'],
-  ['Canada work permit (C11), billed in CAD', 'CAD 11,000 – 20,000', 'CAD 13,000', '10'],
-  ['Judicial review after a refusal', 'PKR 350,000 – 650,000', 'PKR 450,000', '8'],
-  ['US investor visa (E-2) · Canada C10', 'Too few cases to publish a range', '—', '2 each'],
+/**
+ * The firm's official fees: the approved prices in the CRM (owner, 14 December 2026; the UK
+ * and USA visit visa at the Canada price, 20 December 2026). Zara quotes the same ones, so
+ * change both together. For one person applying alone. They replaced a table of what clients
+ * had paid up to July 2026, which no longer matched.
+ */
+const FEE_ROWS: [string, number, string][] = [
+  ['Visit visa (Canada, UK or USA)', 1000, '/canada-visit-visa'],
+  ['Judicial review (Canada refusal)', 2000, '/refusals/judicial-review'],
+  ['C10 work permit (Canada)', 10000, '/blog/c10-visa-canada'],
+  ['C11 work permit (Canada, own business)', 20000, '/work-permit-canada'],
 ];
+const fee = (n: number) => `CAD ${n.toLocaleString('en-US')}`;
 
 const NO_CHARGE: [string, string][] = [
-  [
-    'We don’t charge on approval.',
-    '“Pay us when your visa comes” sounds generous. It means the firm only earns if you’re approved — which is precisely the incentive that gets weak cases filed and documents “improved”. We bill for work done, not outcomes we don’t control.',
-  ],
   [
     'We don’t take a percentage of your investment.',
     'If a route involves you investing money, that money is yours and goes into your business. Anyone taking a cut of it has an interest in the size of the investment, not in whether it’s right for you.',
   ],
   [
-    'We don’t quote a fee before we know your case.',
-    'Which is what the consultation is for. A number given before anyone has looked at your situation is a number invented to win you.',
+    'We don’t take money before you sign.',
+    'First you get the fee in writing, in your agreement. You pay the first stage when you sign it, not before.',
   ],
 ];
 
 export default function FeesPage() {
+  const offer = offerIsOn();
   return (
     <>
       <PageHero
@@ -145,61 +134,58 @@ export default function FeesPage() {
         </div>
       </Section>
 
-      {/* ==================== WHAT WE HAVE CHARGED ==================== */}
+      {/* ========================= OUR FEES ========================= */}
       <Section tone="paper">
         <SectionHeading
-          eyebrow="Real ranges, not a brochure"
-          title="What we have actually charged"
-          subtitle="Not a marketing range — these are the real spreads from agreements clients have signed with us. Where we have handled too few cases to show an honest range, we say so rather than inventing one."
+          eyebrow="Our professional fee"
+          title="What we charge"
+          subtitle="For one person applying alone. Government fees are on top, and are paid to the government, not to us."
         />
         <div className="mt-12 overflow-x-auto rounded-2xl border border-rule bg-paper shadow-soft">
-          <table className="w-full text-left text-sm">
+          <table className="w-full text-left text-[0.95rem] sm:text-base">
             <thead>
-              <tr className="border-b border-rule bg-paper-alt">
-                <th className="p-4 font-semibold text-ink-900">Service</th>
-                <th className="p-4 font-semibold text-ink-900">What clients have paid</th>
-                <th className="p-4 font-semibold text-ink-900">Typical</th>
-                <th className="p-4 font-semibold text-ink-900">Cases</th>
+              <tr className="border-b border-rule bg-paper-alt text-sm">
+                <th className="px-3 py-3.5 sm:p-4 font-semibold text-ink-900">Service</th>
+                <th className="px-3 py-3.5 sm:p-4 font-semibold text-ink-900">Our fee</th>
+                {offer ? <th className="px-3 py-3.5 sm:p-4 font-semibold text-ink-900">Code {OFFER.code}</th> : null}
               </tr>
             </thead>
             <tbody className="text-ink-600">
-              {FEE_ROWS.map(([svc, range, typical, cases]) => (
+              {FEE_ROWS.map(([svc, amount, href]) => (
                 <tr key={svc} className="border-b border-rule last:border-0">
-                  <td className="p-4 font-medium text-ink-900">{svc}</td>
-                  <td className="p-4">{range}</td>
-                  <td className="p-4">{typical}</td>
-                  <td className="p-4 tabular-nums">{cases}</td>
+                  <td className="px-3 py-3.5 sm:p-4 font-medium text-ink-900">
+                    <Link href={href} className="text-accent-500 link-underline">
+                      {svc}
+                    </Link>
+                  </td>
+                  <td className="whitespace-nowrap px-3 py-3.5 sm:p-4 tabular-nums">{fee(amount)}</td>
+                  {offer ? (
+                    <td className="whitespace-nowrap px-3 py-3.5 sm:p-4 font-semibold tabular-nums text-ink-900">
+                      {fee((amount * (100 - OFFER.percent)) / 100)}
+                    </td>
+                  ) : null}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="mt-5 text-sm text-ink-400 text-pretty">
-          Government fees are on top of these and are paid to IRCC, not to us. Your own case may fall
-          outside these ranges — they are what happened, not a quote.
-        </p>
-        <p className="mt-4 max-w-3xl text-ink-600 text-pretty">
-          Read what each one involves: a{' '}
-          <Link href="/canada-visit-visa" className="font-semibold text-accent-500 link-underline">
-            Canada visit visa
-          </Link>
-          , a{' '}
-          <Link href="/work-permit-canada" className="font-semibold text-accent-500 link-underline">
-            C11 work permit
-          </Link>{' '}
-          or a{' '}
-          <Link href="/refusals/judicial-review" className="font-semibold text-accent-500 link-underline">
-            judicial review
-          </Link>
-          .
-        </p>
+        {offer ? (
+          <p className="mt-5 max-w-3xl text-ink-600 text-pretty">
+            The {OFFER.name} is for new agreements signed by {OFFER.lastDayText}.{' '}
+            <Link href={OFFER.termsPath} className="font-semibold text-accent-500 link-underline">
+              Offer terms
+            </Link>
+          </p>
+        ) : null}
         <div className="mx-auto mt-10 max-w-3xl">
-          <Callout title="Why the visit visa spread is so wide">
+          <Callout title="How you pay">
             <p>
-              Notice the spread on the visit visa: the cheapest case cost less than half the most
-              expensive. That is not inconsistency — it is the difference between one straightforward
-              applicant and a family with a refusal history. Anyone quoting you a single fixed number
-              before looking at your file is quoting the wrong number.
+              You pay in stages. The first is due when you sign the agreement, and the last when the
+              application is approved. If you pay in rupees, we confirm the amount at that day’s rate.
+            </p>
+            <p className="mt-4">
+              For a family, a group or a service that is not in the table, the fee depends on the case.
+              Ask us, and we will tell you before you decide.
             </p>
           </Callout>
         </div>
@@ -212,7 +198,7 @@ export default function FeesPage() {
           title="How we don’t charge"
           subtitle="How a firm structures its fee tells you what it’s optimising for. Here’s what we’ve deliberately ruled out — and why."
         />
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <div className="mx-auto mt-12 grid max-w-4xl gap-6 sm:grid-cols-2">
           {NO_CHARGE.map(([term, def]) => (
             <FeatureCard key={term} icon={<Icon name="shield" />} title={term}>
               <p>{def}</p>

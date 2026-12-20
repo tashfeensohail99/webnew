@@ -489,6 +489,38 @@ img, svg { max-width: 100%; height: auto; }
   }
 }
 
+/* The New Year offer (lib/offer.ts): the same evening sky in light and dark mode, a gold
+   ticket for the code, and a soft glow on the button. Remove with the offer. */
+.offer-sky {
+  background:
+    radial-gradient(60% 130% at 50% 130%, rgb(255 190 120 / .3), transparent 70%),
+    linear-gradient(105deg, #0f1c40 0%, #2d2a66 48%, #5b3a78 100%);
+}
+.promo-ticket {
+  position: relative;
+  overflow: hidden;
+  border-radius: .55rem;
+  background: linear-gradient(180deg, #ffe9ad, #e9b858);
+  /* A bite out of each short side, like a real ticket. */
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent 7px, #000 7.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 7px, #000 7.5px) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle at 0 50%, transparent 7px, #000 7.5px) left / 51% 100% no-repeat, radial-gradient(circle at 100% 50%, transparent 7px, #000 7.5px) right / 51% 100% no-repeat;
+}
+.promo-ticket::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .75), transparent);
+}
+@keyframes offer-in { from { opacity: 0; transform: translateY(26px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes offer-shine { 0%, 55% { transform: translateX(-120%) skewX(-18deg); } 85%, 100% { transform: translateX(120%) skewX(-18deg); } }
+@keyframes offer-glow { 0%, 100% { box-shadow: 0 0 0 0 rgb(64 220 130 / .5); } 60% { box-shadow: 0 0 0 11px rgb(64 220 130 / 0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .welcome-offer { animation: offer-in .45s cubic-bezier(.2, .8, .2, 1) both; }
+  .promo-ticket::after { animation: offer-shine 4.5s ease-in-out 4; }
+  .offer-glow { animation: offer-glow 2.4s ease-out 6; }
+}
+
 /* Hero entrance: the CTA row and trust bar rise in after the text. The
    headline and the lede never animate — on a phone either can be the page's
    largest paint, and an element that starts at opacity 0 makes Lighthouse

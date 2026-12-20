@@ -27,6 +27,7 @@ const GROUP_LABEL: Record<string, string> = {
 
 /** Hub pages whose menu label is a sentence ("How the PNP works"). */
 const PAGE_LABEL: Record<string, string> = {
+  '/new-year-offer': 'New Year offer',
   '/express-entry': 'Express Entry',
   '/pnp': 'Provincial Nominee Programs',
   '/family-sponsorship': 'Family sponsorship',

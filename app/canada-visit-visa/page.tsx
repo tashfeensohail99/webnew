@@ -371,9 +371,9 @@ export default async function VisitVisaPage() {
             .
           </p>
           <p>
-            Our own charge is separate, and you can see{' '}
+            Our own charge is separate. You can see it on our{' '}
             <Link href="/fees" className={textLink}>
-              what clients have paid us
+              fees page
             </Link>
             .
           </p>

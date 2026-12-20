@@ -2,6 +2,10 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { WhatsAppCta } from '@/components/WhatsAppCta';
 import { WhatsAppFloat } from '@/components/WhatsAppFloat';
+import { OfferBar } from '@/components/OfferBar';
+import { OFFER, offerIsOn } from '@/lib/offer';
+import { waHref } from '@/lib/wa';
+import { getWhatsAppChannel } from '@/lib/wa-channel';
 import { DestinationGrid } from '@/components/DestinationGrid';
 import { HeroSkyline } from '@/components/HeroSkyline';
 import { HomeVisitVisa } from '@/components/HomeVisitVisa';
@@ -239,11 +243,16 @@ const HOME_FAQS = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
   const lead = leadLawyer();
+  const { digits } = await getWhatsAppChannel();
 
   return (
     <>
+      {offerIsOn() ? (
+        <OfferBar href={waHref({ service: 'GENERAL', page: 'offer-bar', message: OFFER.waMessage }, digits)} />
+      ) : null}
+
       {/* ============================= HERO =============================
           Laid out after the firm's banner (Nov 2026): copy on the left, the
           consultation photo on the right. The photo is cut from that banner

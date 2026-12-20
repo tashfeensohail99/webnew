@@ -100,7 +100,9 @@ export default function PrivacyPage() {
         </p>
         <p>
           We use no other analytics or advertising tools. If you choose the light or dark theme, that
-          choice is saved in your own browser and is not sent to us.
+          choice is saved in your own browser and is not sent to us. While we have a special offer, your
+          browser also remembers the day you last saw our welcome message, so that it appears once a
+          day at most. That is not sent to us either.
         </p>
         <p>
           Our hosting provider keeps ordinary server logs, as every web host does. We do not use them

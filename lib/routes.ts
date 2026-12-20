@@ -55,7 +55,7 @@ export const ROUTES: Route[] = [
   { path: '/about/our-team', reviewed: '2026-07-17', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/book-consultation', reviewed: '2026-07-17', priority: 0.7, changeFrequency: 'monthly' },
   // Cost is the first thing this market searches and the last thing it answers.
-  { path: '/fees', reviewed: '2026-07-17', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/fees', reviewed: '2026-12-20', priority: 0.7, changeFrequency: 'monthly' },
   // The blog index. Posts add themselves to the sitemap from lib/blog.ts.
   { path: '/blog', reviewed: '2026-10-23', priority: 0.7, changeFrequency: 'weekly' },
   // Rebuilt hourly from the YouTube feed (ISR), so 'daily' is the honest value.
