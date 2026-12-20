@@ -10885,6 +10885,63 @@ export const FACTS: Record<string, Fact> = {
     sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/application/medical-police/police-certificates/how/pakistan.html',
     checked: '2026-12-18',
   },
+  ukVisitStatsPakistanYeSep2026: {
+    id: 'uk.stats.visitor.pakistan.yeSep2026',
+    claim:
+      'Year to September 2026, Pakistani nationals, UK visitor visas: 147,738 applications; 86,994 granted; 70,741 refused; grant rate 55%. Year to September 2025: 158,084 applications; 92,926 granted; 62,521 refused; 60%. July to September 2026: 27,049 granted, 23,157 refused, 54%; the same months of 2025, 59%. All nationalities: 80% in both years.',
+    provenance: 'primary',
+    source: 'Home Office, Immigration system statistics, year ending September 2026 (published 26 November 2026): table Vis_06, and our sums of Vis_D01 and Vis_D02',
+    sourceUrl: 'https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables',
+    checked: '2026-12-20',
+    note: 'Our sums reproduce Vis_06 exactly, for this release and the June 2026 one. Withdrawn left out, as the Home Office does. Figures from January 2026 are provisional. Printed from lib/uk-visit-stats.ts.',
+  },
+  ukVisitGuidanceV19: {
+    id: 'uk.visit.guidance.version-19',
+    claim:
+      'UKVI’s Visit caseworker guidance is version 19.0, published on 10 December 2026. The only listed change is the visa penalty for Eritrea. It still says there is no set level of funds.',
+    provenance: 'primary',
+    source: 'UKVI, Visit: caseworker guidance, version 19.0',
+    sourceUrl: 'https://www.gov.uk/government/publications/visit-guidance/visit-caseworker-guidance-accessible--2',
+    checked: '2026-12-20',
+    note: 'The facts read from version 18.0 on 23 November 2026 still hold.',
+  },
+  ukVisitLessUsefulDocuments: {
+    id: 'uk.visit.supportingDocs.list-2026-10',
+    claim:
+      'GOV.UK lists documents that are less useful for a visit visa: bank statements more than a year old, credit card statements, driving licence, car papers, personal photographs, hotel and flight bookings, travel insurance, and a sponsor’s utility or council tax bills. It gives no number of months of bank statements.',
+    provenance: 'primary',
+    source: 'UKVI, Visiting the UK: guide to supporting documents (updated 8 October 2026), section 13',
+    sourceUrl: 'https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents/guide-to-supporting-documents-visiting-the-uk',
+    checked: '2026-12-20',
+  },
+  ukVisitApply: {
+    id: 'uk.visit.apply-2026-12',
+    claim:
+      'A Standard Visitor visa is applied for online, at most 3 months before travel. Each family member applies and pays separately. The passport comes back on the day of the appointment, a decision usually takes 3 weeks, and a successful applicant gets an eVisa. The fee is not refunded after a refusal or a shorter visa.',
+    provenance: 'primary',
+    source: 'GOV.UK, Apply for a Standard Visitor visa',
+    sourceUrl: 'https://www.gov.uk/standard-visitor/apply-standard-visitor-visa',
+    checked: '2026-12-20',
+  },
+  ukVfsPakistan: {
+    id: 'uk.vac.pakistan-2026-12',
+    claim:
+      'UK visa application centres in Pakistan (VFS Global): Islamabad, Park Road, Chattha Bakhtawar, Chak Shahzad; Lahore, Ground Floor, MCT Madina Corporate Tower, 8 Queens Road; Karachi, Bahria Complex IV, Ground Floor, Chaudhary Khaliq-uz-Zaman Road, Gizri, Clifton. Monday to Friday 08:00 to 17:00, submissions until 15:00. Mirpur is a premium centre, Monday to Wednesday.',
+    provenance: 'primary',
+    source: 'VFS Global, UK in Pakistan: attend a centre',
+    sourceUrl: 'https://visa.vfsglobal.com/pak/en/gbr/attend-centre',
+    checked: '2026-12-20',
+    note: 'The Mirpur page returned an error, so its address is not printed. VFS blocks scripts; read it in a browser.',
+  },
+  ukVfsMissedAppointment: {
+    id: 'uk.vac.missed-appointment-2026-10',
+    claim:
+      'Since 6 October 2026, someone who misses a UK visa appointment in Pakistan can rebook within five days for GBP 20 instead of applying again.',
+    provenance: 'primary',
+    source: 'VFS Global, Important update about rescheduling your appointment',
+    sourceUrl: 'https://visa.vfsglobal.com/pak/en/gbr/news/important-update-about-rescheduling-your-appointment',
+    checked: '2026-12-20',
+  },
 };
 
 /** Facts still awaiting a lawyer's sign-off. Nothing here may be stated on a page. */

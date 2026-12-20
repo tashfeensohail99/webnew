@@ -272,6 +272,13 @@ export default function UkPage() {
             </p>
             <p>Send it to us and we’ll tell you honestly which one it is.</p>
             <p>
+              Applying for the first time? Our{' '}
+              <Link href="/uk/visit-visa-pakistan" className="font-semibold text-accent-500 link-underline">
+                UK visit visa guide for Pakistan
+              </Link>{' '}
+              has the documents, the bank statement question, the visa centres and the latest approval figures.
+            </p>
+            <p>
               How the genuine visitor test works, with the official refusal figures for Pakistan, is in{' '}
               <Link href="/blog/uk-visit-visa-refused-pakistan" className="font-semibold text-accent-500 link-underline">
                 UK visit visa refused from Pakistan

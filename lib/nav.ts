@@ -209,7 +209,8 @@ export const NAV: NavGroup[] = [
     columns: [
       {
         items: [
-          { href: '/canada-visit-visa', label: 'Canada visitor visa (TRV)', status: 'live' },
+          { href: '/canada-visit-visa', label: 'Canada visit visa', status: 'live' },
+          { href: '/uk/visit-visa-pakistan', label: 'UK visit visa', status: 'live' },
           { href: '/canada-visa-ratio-pakistan', label: 'Canada visa ratio for Pakistan', status: 'live' },
           { href: '/canada-visa-from-uae', label: 'Applying from the UAE', status: 'live' },
           { href: '/canada-visa-from-saudi-arabia', label: 'Applying from Saudi Arabia', status: 'live' },

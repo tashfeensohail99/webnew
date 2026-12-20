@@ -2143,6 +2143,60 @@
    "label": "What else do people ask about UK visa fees?"
   }
  ],
+ "/uk/visit-visa-pakistan": [
+  {
+   "id": "what-are-the-requirements-for-a-uk-visit-visa",
+   "label": "What are the requirements for a UK visit visa?"
+  },
+  {
+   "id": "which-documents-do-you-need-for-a-uk-visit-visa-from-pakistan",
+   "label": "Which documents do you need for a UK visit visa from Pakistan?"
+  },
+  {
+   "id": "how-much-bank-balance-do-you-need-for-a-uk-visit-visa",
+   "label": "How much bank balance do you need for a UK visit visa?"
+  },
+  {
+   "id": "how-much-is-the-uk-visit-visa-fee-from-pakistan",
+   "label": "How much is the UK visit visa fee from Pakistan?"
+  },
+  {
+   "id": "how-long-does-a-uk-visit-visa-take-from-pakistan",
+   "label": "How long does a UK visit visa take from Pakistan?"
+  },
+  {
+   "id": "how-do-you-apply-for-a-uk-visit-visa-from-pakistan",
+   "label": "How do you apply for a UK visit visa from Pakistan?"
+  },
+  {
+   "id": "where-is-the-uk-visa-centre-in-pakistan",
+   "label": "Where is the UK visa centre in Pakistan?"
+  },
+  {
+   "id": "what-is-the-uk-visit-visa-ratio-for-pakistanis",
+   "label": "What is the UK visit visa ratio for Pakistanis?"
+  },
+  {
+   "id": "why-are-uk-visit-visas-refused-and-what-can-you-do",
+   "label": "Why are UK visit visas refused, and what can you do?"
+  },
+  {
+   "id": "how-do-you-visit-family-in-the-uk-or-bring-a-child",
+   "label": "How do you visit family in the UK, or bring a child?"
+  },
+  {
+   "id": "how-do-we-help-with-a-uk-visit-visa",
+   "label": "How do we help with a UK visit visa?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-uk-visit-visa",
+   "label": "What else do people ask about the UK visit visa?"
+  },
+  {
+   "id": "where-does-this-information-come-from",
+   "label": "Where does this information come from?"
+  }
+ ],
  "/visitor-visa/bank-statement": [
   {
    "id": "is-there-a-minimum-bank-balance-for-a-canada-visit-visa",

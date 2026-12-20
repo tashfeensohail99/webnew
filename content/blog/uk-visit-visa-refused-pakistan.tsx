@@ -299,7 +299,8 @@ export default function UkVisitVisaRefusedPakistan() {
       <p>
         Pakistan was the fifth-largest nationality for UK visitor visa applications in the year to June
         2026. The grant rate is grants divided by grants plus refusals. The 2025 column is our own sum of
-        the Home Office’s detailed data, by the same method.
+        the Home Office’s detailed data, by the same method. Newer figures, to September 2026, are in our{' '}
+        <Link href="/uk/visit-visa-pakistan" className={a}>UK visit visa guide</Link>.
       </p>
       <p>
         Refusal rates for Europe are in{' '}

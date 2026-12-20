@@ -1,4 +1,4 @@
-import { NAV, type NavGroup, type NavItem } from './nav';
+import { NAV, OTHER_DESTINATIONS, type NavGroup, type NavItem } from './nav';
 import { ROUTES } from './routes';
 import { POSTS } from './blog';
 
@@ -19,7 +19,7 @@ const GROUP_LABEL: Record<string, string> = {
   '/work-permits': 'Work permits',
   '/study-in-canada': 'Study in Canada',
   '/family-sponsorship': 'Family sponsorship',
-  '/canada-visit-visa': 'Visit Canada',
+  '/canada-visit-visa': 'Visit visas',
   '/canada-visa-refused': 'Visa refusals',
   '/tools': 'Free tools',
   '/about': 'About',
@@ -31,7 +31,7 @@ const PAGE_LABEL: Record<string, string> = {
   '/pnp': 'Provincial Nominee Programs',
   '/family-sponsorship': 'Family sponsorship',
   '/canada-visa-refused': 'Visa refusals',
-  '/canada-visit-visa': 'Canada visitor visa',
+  '/canada-visit-visa': 'Canada visit visa',
   '/usa': 'United States',
   '/uk': 'United Kingdom',
   '/europe': 'Europe',
@@ -40,6 +40,7 @@ const PAGE_LABEL: Record<string, string> = {
   '/europe/schengen-visa-pakistan': 'Schengen visa',
   '/europe/italy-visa-pakistan': 'Italy visa',
   '/uk/visa-fees-pakistan': 'UK visa fees',
+  '/uk/visit-visa-pakistan': 'UK visit visa',
   '/privacy': 'Privacy',
   '/terms': 'Terms',
   '/canada-immigration-from-pakistan': 'Immigrate from Pakistan',
@@ -80,6 +81,8 @@ const SECTION_FOR_PREFIX: [string, string][] = [['/visitor-visa/', '/canada-visi
 /** The menu group a page belongs to. A page listed in two groups (Super Visa is
  *  under Visit AND Family) goes to the group whose landing URL prefixes it. */
 export function groupFor(path: string): NavGroup | undefined {
+  // A UK, US or European guide belongs to its country, even when the menu also lists it.
+  if (OTHER_DESTINATIONS.some((d) => path.startsWith(`${d.href}/`))) return undefined;
   const inGroup = (g: NavGroup) =>
     g.status === 'live' && (g.href === path || g.columns.some((c) => c.items.some((i) => i.href === path && live(i))));
   const groups = NAV.filter(inGroup);

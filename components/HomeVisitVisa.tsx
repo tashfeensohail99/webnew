@@ -48,7 +48,7 @@ const MORE: [string, string][] = [
 ];
 
 const ELSEWHERE: [string, string][] = [
-  ['/uk', 'UK'],
+  ['/uk/visit-visa-pakistan', 'UK'],
   ['/europe/schengen-visa-pakistan', 'Schengen countries'],
   ['/europe/italy-visa-pakistan', 'Italy'],
   ['/europe/denmark-visit-visa', 'Denmark'],

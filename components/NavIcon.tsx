@@ -127,6 +127,7 @@ const BY_HREF: Record<string, NavIconName> = {
   '/family-sponsorship/dependent-children': 'child',
   // Visit
   '/canada-visit-visa': 'plane',
+  '/uk/visit-visa-pakistan': 'plane',
   '/visitor-visa/super-visa': 'calendar',
   '/visitor-visa/eta': 'phone',
   '/visitor-visa/extension': 'clock',

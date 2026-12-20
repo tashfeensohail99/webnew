@@ -168,6 +168,10 @@
   "question": "How much is a UK visa from Pakistan?"
  },
  {
+  "path": "/uk/visit-visa-pakistan",
+  "question": "What do you need for a UK visit visa from Pakistan?"
+ },
+ {
   "path": "/visitor-visa/bank-statement",
   "question": "How much bank balance do I need for a Canada visit visa from Pakistan?"
  },

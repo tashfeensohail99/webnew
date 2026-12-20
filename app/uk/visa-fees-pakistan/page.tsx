@@ -120,7 +120,12 @@ export default function UkVisaFeesPage() {
           </p>
           <p>
             A longer visit visa does not mean a longer stay. You can still spend{' '}
-            <Out href={UK_SRC.visitor}>no more than six months</Out> in the UK on each visit.
+            <Out href={UK_SRC.visitor}>no more than six months</Out> in the UK on each visit. What to send with the
+            application is in our{' '}
+            <Link href="/uk/visit-visa-pakistan" className={a}>
+              UK visit visa guide
+            </Link>
+            .
           </p>
         </Prose>
       </Section>

@@ -46,6 +46,8 @@ export const ROUTES: Route[] = [
   { path: '/europe/schengen-visa-pakistan', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
   { path: '/europe/italy-visa-pakistan', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
   { path: '/uk/visa-fees-pakistan', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  // Batch 48, 20 Dec 2026: new guide, no human review to claim yet. Statistics next due late Feb 2027.
+  { path: '/uk/visit-visa-pakistan', reviewed: '2026-12-20', priority: 0.9, changeFrequency: 'monthly', dataPage: true },
   { path: '/study-visa-ratio-pakistan', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
 
   // Trust. The team page is the highest-value page on the site once it has names.

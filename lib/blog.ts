@@ -130,7 +130,7 @@ export const POSTS: Post[] = [
     published: '2026-11-23',
     topic: 'UK',
     service: 'VISIT_VISA',
-    guide: { href: '/uk', label: 'UK visas guide' },
+    guide: { href: '/uk/visit-visa-pakistan', label: 'UK visit visa guide' },
     sources: [
       { label: 'GOV.UK — Immigration Rules: Appendix V: Visitor (V 4.1 to V 4.3, V 16.1; updated 29 October 2026)', href: 'https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-v-visitor' },
       { label: 'GOV.UK — Immigration Rules: Appendix Visitor: Visa national list (VN 1.1; updated 29 October 2026)', href: 'https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list' },
