@@ -458,6 +458,7 @@ export default function IecPage() {
       </Section>
 
       <CTASection
+        service="WORK_PERMIT"
         eyebrow="Before you pay anyone"
         title="If IEC is closed to you, find out what is not"
         subtitle="Tell us your age, education, work history and whether you hold any second citizenship. We will tell you plainly whether IEC is even a question in your case — and which Canadian route is worth your money instead."

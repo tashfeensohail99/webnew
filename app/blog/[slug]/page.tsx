@@ -218,6 +218,7 @@ export default async function BlogPostPage({ params }: Props) {
         title="Does this change anything for you?"
         subtitle={site.consult.promise}
         page={`blog-${p.slug}`}
+        service={p.service}
         waMessage={`Hi, I read your post “${p.short}” and would like to ask about my case.`}
       />
     </>

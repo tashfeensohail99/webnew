@@ -374,6 +374,7 @@ export default function LmiaExemptPage() {
       </Section>
 
       <CTASection
+        service="WORK_PERMIT"
         eyebrow="Find out which family, if any, fits"
         title="Check whether an LMIA exemption genuinely applies to you"
         subtitle="Tell us about your employer, your business or your citizenship and we’ll tell you honestly whether an exemption describes your situation — and if none does, what your realistic options are."

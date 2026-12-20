@@ -484,6 +484,7 @@ export default function PostGraduationWorkPermitPage() {
       </Section>
 
       <CTASection
+        service="WORK_PERMIT"
         eyebrow="Before you pay a deposit"
         title="Check the course before you commit the money"
         subtitle="Tell us the institution and the exact programme you are considering, and where you are in the process. We will go through it against the rules IRCC publishes today, show you where the risk sits, and say plainly if your profile looks strong enough that the detour may not be worth it."

@@ -15,7 +15,7 @@ import {
 } from '@/components/ui';
 import { ReviewedBy } from '@/components/ReviewedBy';
 import { WhatsAppCta } from '@/components/WhatsAppCta';
-import { SERVICE } from '@/lib/site';
+
 
 /**
  * The "start here" page for the single biggest question this audience searches:
@@ -361,7 +361,7 @@ export default function CanadaFromPakistanPage() {
         <WhatsAppCta
           variant="ghost"
           intent={{
-            service: SERVICE.WORK_PERMIT,
+            service: 'GENERAL',
             page: PAGE,
             targetCountry: 'Canada',
             message: 'Hi, I’d like to know which route to Canada fits me.',

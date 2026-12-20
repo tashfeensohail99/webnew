@@ -2,7 +2,6 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { WhatsAppCta } from '@/components/WhatsAppCta';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
-import { SERVICE } from '@/lib/site';
 import type { WaIntent } from '@/lib/wa';
 
 /**
@@ -316,7 +315,7 @@ export function CTASection({
   subtitle,
   waMessage = 'Hi, I’d like to book a consultation.',
   page = 'cta',
-  service = SERVICE.WORK_PERMIT,
+  service = 'GENERAL',
   targetCountry = 'Canada',
 }: {
   eyebrow?: string;
@@ -324,7 +323,7 @@ export function CTASection({
   subtitle?: ReactNode;
   waMessage?: string;
   page?: string;
-  /** Which CRM service an enquiry from this button is tagged with; GENERAL if it is not about one. */
+  /** The CRM service this page is about. Leave it out unless the page is clearly about that one service. */
   service?: WaIntent['service'];
   /** The destination an enquiry from this button is tagged with. */
   targetCountry?: string;

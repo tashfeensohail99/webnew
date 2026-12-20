@@ -486,6 +486,7 @@ export default function SpousalOpenWorkPermitPage() {
       </Section>
 
       <CTASection
+        service="WORK_PERMIT"
         eyebrow="Before you plan around a second income"
         title="Find out whether the criteria include your spouse at all"
         subtitle="Tell us what your spouse actually does in Canada — the occupation, or the exact programme and level — and how long their permit runs. That lets us check the current IRCC criteria against your situation and tell you honestly what we find. No one can promise you a permit; the decision belongs to a visa officer."

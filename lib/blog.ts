@@ -15,6 +15,8 @@
  * The index, sitemap, RSS feed and llms.txt pick it up from this list.
  */
 
+import type { ServiceCode } from './site';
+
 export type Post = {
   slug: string;
   title: string;
@@ -25,6 +27,8 @@ export type Post = {
   published: string;
   updated?: string;
   topic: 'Canada' | 'USA' | 'UK' | 'Europe' | 'Pakistan';
+  /** Set only when the post is clearly about one service; the WhatsApp button then tags the enquiry with it. */
+  service?: ServiceCode;
   /** The evergreen guide this post hands the reader on to. */
   guide: { href: string; label: string };
   /** Official sources the post was written from, shown at the end. */
@@ -43,6 +47,7 @@ export const POSTS: Post[] = [
       'What the C10 visa in Canada is, who qualifies, what it costs, and how it differs from the C11 work permit for business owners. Checked 16 December 2026.',
     published: '2026-12-16',
     topic: 'Canada',
+    service: 'WORK_PERMIT',
     guide: { href: '/work-permit-canada', label: 'C11 work permit guide' },
     sources: [
       { label: 'IRCC — Significant benefit to Canada [R205(a) – C10] (page details 2026-10-20)', href: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/temporary-residents/foreign-workers/exemption-codes/canadian-interests-significant-benefit-general-guidelines-r205-c10.html' },
@@ -92,6 +97,7 @@ export const POSTS: Post[] = [
     published: '2026-11-23',
     updated: '2026-12-16',
     topic: 'Canada',
+    service: 'WORK_PERMIT',
     guide: { href: '/work-permits/lmia-exempt', label: 'LMIA-exempt work permits guide' },
     sources: [
       { label: 'IRCC — Francophone Mobility work permit: Check if you can apply (page details 2026-04-20)', href: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/special-instructions/francophone-mobility/eligibility.html' },
@@ -123,6 +129,7 @@ export const POSTS: Post[] = [
       'A UK visit visa refused on the ‘genuine visitor’ test has no appeal. What officers weigh, how a sponsor can help, and the 2026 figures for Pakistanis.',
     published: '2026-11-23',
     topic: 'UK',
+    service: 'VISIT_VISA',
     guide: { href: '/uk', label: 'UK visas guide' },
     sources: [
       { label: 'GOV.UK — Immigration Rules: Appendix V: Visitor (V 4.1 to V 4.3, V 16.1; updated 29 October 2026)', href: 'https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-v-visitor' },
@@ -717,6 +724,7 @@ export const POSTS: Post[] = [
       'What LMIA exemption codes such as C11, C10 and the old C12 mean, as of 23 November 2026, and which ones a Pakistani citizen can use.',
     published: '2026-11-23',
     topic: 'Canada',
+    service: 'WORK_PERMIT',
     guide: { href: '/work-permits/lmia-exempt', label: 'LMIA-exempt work permits' },
     sources: [
       { label: 'IRCC — Labour market impact assessment (LMIA) exemption codes – International Mobility Program (IMP) (page details 2026-09-23)', href: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/temporary-residents/foreign-workers/exemption-codes.html' },
@@ -851,6 +859,7 @@ export const POSTS: Post[] = [
       'Students who apply to Denmark from 1 October 2026 get up to 1 year to look for work, not 3, and cannot bring family. Who is affected, by date.',
     published: '2026-11-22',
     topic: 'Europe',
+    service: 'STUDY_VISA',
     guide: { href: '/europe', label: 'Europe guide' },
     sources: [
       { label: 'SIRI (New to Denmark) — New rules for third-country students in state-approved higher educational programmes (30 September 2026)', href: 'https://www.nyidanmark.dk/en-GB/News-Front-Page/2026/09/SIRI---Nye-regler-for-studerende' },
@@ -992,6 +1001,7 @@ export const POSTS: Post[] = [
       'From 30 November 2026, UK Student visa applicants must show £1,570 a month in London or £1,203 elsewhere. Who it affects, and the 28-day rule from Pakistan.',
     published: '2026-11-18',
     topic: 'UK',
+    service: 'STUDY_VISA',
     guide: { href: '/uk', label: 'UK guide' },
     sources: [
       { label: 'GOV.UK — Statement of changes to the Immigration Rules: HC 584, 3 September 2026 (paragraphs APP ST8 to APP ST10 and Implementation)', href: 'https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-584-3-september-2026/statement-of-changes-to-the-immigration-rules-hc-584-3-september-2026-accessible' },
@@ -1062,6 +1072,7 @@ export const POSTS: Post[] = [
       'Official EU figures: 89,270 Schengen visa applications at consulates in Pakistan in 2025, 45.9% not issued, and the rate for each Schengen country.',
     published: '2026-11-18',
     topic: 'Europe',
+    service: 'VISIT_VISA',
     guide: { href: '/europe', label: 'Europe guide' },
     sources: [
       { label: 'European Commission (DG HOME) — Statistics on short-stay visas', href: 'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/eu-visa-policy/statistics-short-stay-visas_en' },

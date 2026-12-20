@@ -420,6 +420,7 @@ export default function WorkPermitsPage() {
       </Section>
 
       <CTASection
+        service="WORK_PERMIT"
         eyebrow="Find the route that fits your facts"
         title="Which work permit is actually open to you?"
         subtitle="Tell us about your work, your business and your family situation, and we will tell you honestly which route applies — including when the answer is none of them yet."

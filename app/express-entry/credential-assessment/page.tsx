@@ -5,7 +5,7 @@ import { OnThisPage } from '@/components/OnThisPage';
 import { CompareTable } from '@/components/CompareTable';
 import { ReviewedBy } from '@/components/ReviewedBy';
 import { PageHero, Section, SectionHeading, Callout, FAQ, CTASection, ShortAnswer, Prose } from '@/components/ui';
-import { SERVICE } from '@/lib/site';
+
 
 /**
  * Express Entry: the Educational Credential Assessment (ECA) for Pakistani degrees.
@@ -542,7 +542,6 @@ export default function CredentialAssessmentPage() {
         title="Check what your degree needs before you send it"
         subtitle="Tell us your university, your degree and how long it took. We will go through what the designated organisations ask for and how the result could affect your Express Entry profile. The assessment itself is the organisation’s decision."
         page={PAGE}
-        service={SERVICE.WORK_PERMIT}
         targetCountry="Canada"
         waMessage="Hi, I’d like help with an ECA for my Pakistani degree."
       />

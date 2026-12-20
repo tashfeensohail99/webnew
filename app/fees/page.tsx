@@ -9,7 +9,7 @@ import {
   Icon,
 } from '@/components/ui';
 import { WhatsAppCta } from '@/components/WhatsAppCta';
-import { site, SERVICE } from '@/lib/site';
+import { site } from '@/lib/site';
 
 /**
  * Cost is the first thing people search and the last thing this market answers.
@@ -86,7 +86,7 @@ export default function FeesPage() {
         <WhatsAppCta
           variant="ghost"
           intent={{
-            service: SERVICE.WORK_PERMIT,
+            service: 'GENERAL',
             page: 'fees',
             message: 'Hi, I’d like to ask what my case would cost.',
           }}
@@ -243,7 +243,7 @@ export default function FeesPage() {
             <WhatsAppCta
               variant="ghost"
               intent={{
-                service: SERVICE.WORK_PERMIT,
+                service: 'GENERAL',
                 page: 'fees',
                 message: 'Hi, I’d like to ask what my case would cost.',
               }}

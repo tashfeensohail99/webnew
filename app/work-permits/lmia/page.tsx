@@ -431,6 +431,7 @@ export default function LmiaPage() {
       </Section>
 
       <CTASection
+        service="WORK_PERMIT"
         eyebrow="Before you pay anyone"
         title="Find out whether an LMIA route is even the right question"
         subtitle="Tell us your occupation, your experience and whether you actually have a Canadian employer. We will tell you honestly whether this route fits — and if it does not, which one might."

@@ -13,7 +13,7 @@ import {
 } from '@/components/ui';
 import { WhatsAppCta } from '@/components/WhatsAppCta';
 import { FounderFeature } from '@/components/FounderFeature';
-import { site, lawyers, SERVICE, founder } from '@/lib/site';
+import { site, lawyers, founder } from '@/lib/site';
 
 /**
  * The trust page.
@@ -152,7 +152,7 @@ export default function AboutPage() {
         <WhatsAppCta
           variant="ghost"
           intent={{
-            service: SERVICE.WORK_PERMIT,
+            service: 'GENERAL',
             page: 'about',
             targetCountry: 'Canada',
             message: 'Hi, I’d like to ask about your firm before I book.',

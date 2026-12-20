@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHero, Section, SectionHeading, Callout, Icon, CTASection } from '@/components/ui';
 import { WhatsAppCta } from '@/components/WhatsAppCta';
-import { lawyers, site, SERVICE, assertLawyersPublishable } from '@/lib/site';
+import { lawyers, site, assertLawyersPublishable } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Our Lawyers',
@@ -48,7 +48,7 @@ export default function TeamPage() {
         <WhatsAppCta
           variant="ghost"
           intent={{
-            service: SERVICE.WORK_PERMIT,
+            service: 'GENERAL',
             page: 'our-team',
             targetCountry: 'Canada',
             message: 'Hi, I’d like to know who would handle my case.',

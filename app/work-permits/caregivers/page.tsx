@@ -548,6 +548,7 @@ export default function CaregiverWorkPermitsPage() {
       </Section>
 
       <CTASection
+        service="WORK_PERMIT"
         eyebrow="Before you sign or pay anything"
         title="Have the offer checked before you commit years to it"
         subtitle="Send us the offer, the employer’s details and your caregiving history. We will tell you whether it is credible, whether your experience supports the occupation, and what the conditions on the permit would actually mean for you."

@@ -288,6 +288,7 @@ export default function C11BusinessPlanPage() {
       </Section>
 
       <CTASection
+        service="WORK_PERMIT"
         eyebrow="Before you file"
         title="Have your plan read against IRCC’s checklist"
         subtitle="Bring your draft plan and your proof of funds. We’ll tell you where an officer is likely to stop — and whether C11 is the right route for you at all. No one can guarantee an outcome, and we won’t."

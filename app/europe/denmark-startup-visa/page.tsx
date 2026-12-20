@@ -7,7 +7,7 @@ import { CompareTable } from '@/components/CompareTable';
 import { WhatsAppCta } from '@/components/WhatsAppCta';
 import { ReviewedBy } from '@/components/ReviewedBy';
 import { PageHero, Section, SectionHeading, StatBand, Callout, FAQ, CTASection, Prose, Icon } from '@/components/ui';
-import { SERVICE } from '@/lib/site';
+
 
 /**
  * Start-up Denmark: the Danish residence and work permit for non-EU founders.
@@ -162,7 +162,7 @@ export default function DenmarkStartupVisaPage() {
         <WhatsAppCta
           variant="ghost"
           intent={{
-            service: SERVICE.WORK_PERMIT,
+            service: 'GENERAL',
             page: PAGE,
             targetCountry: 'Denmark',
             message: 'Hi, I’d like to ask about Start-up Denmark.',

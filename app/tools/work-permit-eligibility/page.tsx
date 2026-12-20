@@ -107,6 +107,7 @@ export default async function WorkPermitToolPage() {
       </Section>
 
       <CTASection
+        service="WORK_PERMIT"
         eyebrow="When you want a real answer"
         title="A tool can’t read your documents. A lawyer can."
         subtitle="Bring your result to a consultation and we’ll tell you honestly whether this route is worth pursuing — before you pay for anything else."

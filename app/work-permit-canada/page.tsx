@@ -786,6 +786,7 @@ export default function WorkPermitPage() {
       </Section>
 
       <CTASection
+        service="WORK_PERMIT"
         eyebrow="Where you actually stand"
         title="See whether a C11 is realistic for you"
         subtitle="Tell us about your business and your funds and we’ll tell you honestly whether this route fits — and if it doesn’t, what does. The consultation is free, and you get our read in writing."

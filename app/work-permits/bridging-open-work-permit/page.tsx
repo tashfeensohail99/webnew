@@ -477,6 +477,7 @@ export default function BridgingOpenWorkPermitPage() {
       </Section>
 
       <CTASection
+        service="WORK_PERMIT"
         eyebrow="Before your permit expires"
         title="Work backwards from your expiry date, not forwards from today"
         subtitle="Tell us what permit you hold, when it expires and where your permanent residence application has reached. We will tell you whether the bridge is open to you and when to move."

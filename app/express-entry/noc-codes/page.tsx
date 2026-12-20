@@ -5,7 +5,7 @@ import { OnThisPage } from '@/components/OnThisPage';
 import { CompareTable } from '@/components/CompareTable';
 import { ReviewedBy } from '@/components/ReviewedBy';
 import { PageHero, Section, SectionHeading, Callout, FAQ, CTASection, Prose, ShortAnswer } from '@/components/ui';
-import { SERVICE } from '@/lib/site';
+
 
 /**
  * Express Entry: finding your NOC 2021 code and TEER category, for applicants in Pakistan.
@@ -548,7 +548,6 @@ export default function NocCodesPage() {
         title="Get your NOC codes checked against your duties"
         subtitle="Send us your job titles and what you did in each role. We will tell you which codes fit and what your letters need to show. No one can guarantee an invitation, and we won’t."
         page={PAGE}
-        service={SERVICE.WORK_PERMIT}
         targetCountry="Canada"
         waMessage="Hi, I’d like help choosing the right NOC code for my Express Entry profile."
       />

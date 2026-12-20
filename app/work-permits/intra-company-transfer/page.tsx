@@ -451,6 +451,7 @@ export default function IntraCompanyTransferPage() {
       </Section>
 
       <CTASection
+        service="WORK_PERMIT"
         eyebrow="Before you restructure anything"
         title="Find out whether your company relationship actually qualifies"
         subtitle="Tell us how the two companies are owned, how long you have worked for the foreign one, and what you actually do there. We will tell you honestly whether a transfer is realistic — and if it is not, which route is."

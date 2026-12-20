@@ -13,7 +13,7 @@ import {
   CTASection,
   Icon,
 } from '@/components/ui';
-import { SERVICE } from '@/lib/site';
+
 
 /**
  * The USA page leads with the correction, not the pitch.
@@ -219,7 +219,7 @@ export default function UsaPage() {
         <WhatsAppCta
           variant="ghost"
           intent={{
-            service: SERVICE.WORK_PERMIT,
+            service: 'GENERAL',
             page: PAGE,
             targetCountry: 'United States',
             message: 'Hi, I’d like to ask about a US visa from Pakistan.',
@@ -368,7 +368,7 @@ export default function UsaPage() {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <WhatsAppCta
               intent={{
-                service: SERVICE.WORK_PERMIT,
+                service: 'GENERAL',
                 page: PAGE,
                 targetCountry: 'United States',
                 message: 'Hi, I’d like to ask about a US visa from Pakistan.',

@@ -407,6 +407,7 @@ export default function GlobalTalentStreamPage() {
       </Section>
 
       <CTASection
+        service="WORK_PERMIT"
         eyebrow="Before you pay anyone"
         title="Find out whether an employer route is even the right question"
         subtitle="Tell us your occupation, your experience and whether a Canadian employer has actually offered you a role. We will tell you honestly whether this stream is relevant — and if it is not, whether any other route realistically is."
