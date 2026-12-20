@@ -21,13 +21,10 @@ import { type ServiceCode } from './site';
  */
 
 /**
- * GENERAL ('GN') is for buttons that are not about one service, such as the phone
- * number in the header. It is not a CRM service code. On 19 December 2026 the CRM did
- * not know the prefix, so it files such a chat as plain 'whatsapp' with no service:
- * the tag can be counted in the message text, and nobody is marked as wanting a work
- * permit by mistake. That matters because the CRM passes the service to the voice
- * assistant and then stops it recording the real one. If the CRM learns GN, use it
- * for the homepage and booking buttons too.
+ * GENERAL ('GN') is for buttons that are not about one service: the header, the phone
+ * menu, the homepage and the booking page. It is not a CRM service code. The CRM files
+ * such a chat as a website enquiry and leaves the service blank, so Sales or the voice
+ * assistant records the real one (tafai, apps/backend/src/common/website-ref.ts).
  */
 const REF_PREFIX: Record<ServiceCode | 'GENERAL', string> = {
   WORK_PERMIT: 'WP',

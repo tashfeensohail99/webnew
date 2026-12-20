@@ -12,7 +12,7 @@ import {
   CTASection,
   Icon,
 } from '@/components/ui';
-import { site, SERVICE } from '@/lib/site';
+import { site } from '@/lib/site';
 
 /**
  * The consultation. Free since 2026-07-21 — see lib/site.ts for why the
@@ -114,7 +114,7 @@ export default function BookConsultationPage() {
         <WhatsAppCta
           variant="ghost"
           intent={{
-            service: SERVICE.WORK_PERMIT,
+            service: 'GENERAL',
             page: PAGE,
             message: 'Hi, I’d like to book a consultation.',
           }}
@@ -277,6 +277,7 @@ export default function BookConsultationPage() {
         subtitle="Tell us which country you’re asking about and we’ll put you with the right person. No one can guarantee the outcome of a visa application — not us, not anyone."
         page={PAGE}
         waMessage="Hi, I’d like to book a consultation."
+        service="GENERAL"
       />
     </>
   );

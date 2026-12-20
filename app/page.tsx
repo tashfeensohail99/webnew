@@ -7,7 +7,7 @@ import { HeroSkyline } from '@/components/HeroSkyline';
 import { FounderFeature } from '@/components/FounderFeature';
 import { SocialProof } from '@/components/SocialProof';
 import { SplitSection, FAQ, Icon, type IconName } from '@/components/ui';
-import { site, SERVICE, leadLawyer } from '@/lib/site';
+import { site, leadLawyer } from '@/lib/site';
 import { latestPerGuide } from '@/lib/blog';
 
 export const metadata: Metadata = {
@@ -325,7 +325,7 @@ export default function HomePage() {
               <WhatsAppCta
                 variant="ghost"
                 intent={{
-                  service: SERVICE.WORK_PERMIT,
+                  service: 'GENERAL',
                   page: 'home',
                   targetCountry: 'Canada',
                   message: 'Hi, I’d like to ask about immigrating to Canada.',
@@ -411,7 +411,7 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center gap-3 pt-3">
               <WhatsAppCta
                 intent={{
-                  service: SERVICE.WORK_PERMIT,
+                  service: 'GENERAL',
                   page: 'home-services',
                   targetCountry: 'Canada',
                   message: 'Hi, I’d like to speak with your team about my Canadian immigration options.',
@@ -841,7 +841,7 @@ export default function HomePage() {
             <WhatsAppCta
               variant="ghost"
               intent={{
-                service: SERVICE.WORK_PERMIT,
+                service: 'GENERAL',
                 page: 'home-cta',
                 targetCountry: 'Canada',
                 message: 'Hi, I’d like to book a consultation.',
@@ -855,7 +855,7 @@ export default function HomePage() {
 
       <WhatsAppFloat
         intent={{
-          service: SERVICE.WORK_PERMIT,
+          service: 'GENERAL',
           page: 'home-float',
           message: 'Hi, I’d like some advice about my immigration options.',
         }}

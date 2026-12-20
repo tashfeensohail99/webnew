@@ -2,7 +2,8 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { WhatsAppCta } from '@/components/WhatsAppCta';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
-import { SERVICE, type ServiceCode } from '@/lib/site';
+import { SERVICE } from '@/lib/site';
+import type { WaIntent } from '@/lib/wa';
 
 /**
  * The premium component library. Every page composes these so the whole site
@@ -323,8 +324,8 @@ export function CTASection({
   subtitle?: ReactNode;
   waMessage?: string;
   page?: string;
-  /** Which CRM service an enquiry from this button is tagged with. */
-  service?: ServiceCode;
+  /** Which CRM service an enquiry from this button is tagged with; GENERAL if it is not about one. */
+  service?: WaIntent['service'];
   /** The destination an enquiry from this button is tagged with. */
   targetCountry?: string;
 }) {
