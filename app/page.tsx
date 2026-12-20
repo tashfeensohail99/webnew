@@ -4,11 +4,16 @@ import { WhatsAppCta } from '@/components/WhatsAppCta';
 import { WhatsAppFloat } from '@/components/WhatsAppFloat';
 import { DestinationGrid } from '@/components/DestinationGrid';
 import { HeroSkyline } from '@/components/HeroSkyline';
+import { HomeVisitVisa } from '@/components/HomeVisitVisa';
 import { FounderFeature } from '@/components/FounderFeature';
 import { SocialProof } from '@/components/SocialProof';
 import { SplitSection, FAQ, Icon, type IconName } from '@/components/ui';
 import { site, leadLawyer } from '@/lib/site';
 import { latestPerGuide } from '@/lib/blog';
+import { FEE, FEES_PAGE_DATE, cad } from '@/lib/official-fees';
+
+/** The visit visa section shows IRCC's live waiting time. */
+export const revalidate = 21600;
 
 export const metadata: Metadata = {
   // Keyword first, then the short brand like every other page: Bing's URL
@@ -18,7 +23,7 @@ export const metadata: Metadata = {
   // immigration lawyers in Pakistan" is the query this page already ranks for.
   title: { absolute: 'Canadian Immigration Lawyers in Pakistan | Tashfeen' },
   description:
-    'Canadian immigration lawyers in Pakistan — work permits, study, visit visas, Express Entry and refusals. Offices in Lahore & Islamabad. Free consultation.',
+    'Canadian immigration lawyers in Pakistan for visit visas, refusals, work permits, study and Express Entry. Offices in Lahore & Islamabad. Free consultation.',
   alternates: { canonical: '/' },
 };
 
@@ -36,19 +41,11 @@ const HERO_POINTS: [IconName, string][] = [
 
 const SERVICES = [
   {
-    href: '/work-permit-canada',
-    icon: 'permit' as const,
-    kicker: 'Canada · No job offer needed',
-    title: 'C11 Work Permit',
-    body: 'You do not need a job offer to work in Canada. If you own a business or you are self-employed, there is a route most agents in Pakistan don’t know how to file.',
-    cta: 'See if it fits you',
-  },
-  {
     href: '/canada-visit-visa',
     icon: 'visit' as const,
     kicker: 'Canada · TRV',
     title: 'Canada Visit Visa',
-    body: 'The most common Canadian visa — and the most commonly refused. Most of the refusals we see were avoidable with the right file.',
+    body: 'For tourism, family and short business trips. We check your papers against Canada’s checklist for Pakistan before you apply.',
     cta: 'What it actually takes',
   },
   {
@@ -58,6 +55,14 @@ const SERVICES = [
     title: 'Your visa was refused',
     body: 'A refusal is not the end of it. Get your GCMS notes, find the real reason, and know whether reapplying or the Federal Court is your move.',
     cta: 'Start here',
+  },
+  {
+    href: '/work-permit-canada',
+    icon: 'permit' as const,
+    kicker: 'Canada · No job offer needed',
+    title: 'C11 Work Permit',
+    body: 'You do not need a job offer to work in Canada. If you own a business or you are self-employed, there is a route most agents in Pakistan don’t know how to file.',
+    cta: 'See if it fits you',
   },
 ];
 
@@ -140,7 +145,7 @@ const GUIDES: { heading: string; href: string; links: [string, string][] }[] = [
       ['/family-sponsorship/spouse-partner', 'Sponsor a spouse or partner'],
       ['/family-sponsorship/parents-grandparents', 'Parents & grandparents'],
       ['/visitor-visa/super-visa', 'Super Visa'],
-      ['/canada-visit-visa', 'Canada visitor visa'],
+      ['/canada-visit-visa', 'Canada visit visa'],
       ['/visitor-visa/invitation-letter', 'Invitation letters'],
     ],
   },
@@ -194,6 +199,14 @@ const OFFICES = site.offices
 
 /** Plain-text answers: rendered on the page AND emitted as FAQPage JSON-LD. */
 const HOME_FAQS = [
+  {
+    q: 'What do I need for a Canada visit visa from Pakistan?',
+    a: 'Your passport and old passports, a copy of your CNIC, the family information form, twelve months of bank statements, proof of your job or business, and a travel plan. Add an invitation letter if you are visiting someone. The list is Canada’s checklist for people applying through Islamabad.',
+  },
+  {
+    q: 'How much does a Canada visit visa cost from Pakistan?',
+    a: `Canada charges ${cad(FEE.visitorVisa + FEE.biometrics)} for one adult: ${cad(FEE.visitorVisa)} for the visa and ${cad(FEE.biometrics)} for fingerprints and a photo, on its fee list of ${FEES_PAGE_DATE}. You do not get it back if you are refused. Our own fee is separate, and we tell you what it is before you decide.`,
+  },
   {
     q: 'Is the consultation really free?',
     a: 'Yes. It costs nothing, you owe nothing unless you decide to go ahead, and you leave with a written summary of where you stand — including if the honest answer is not to apply yet.',
@@ -299,7 +312,7 @@ export default function HomePage() {
                 <Link prefetch={false} href="/pnp" className={HERO_LINK}>Provincial Nominee Programs (PNPs)</Link>,{' '}
                 <Link prefetch={false} href="/study-in-canada/study-permit" className={HERO_LINK}>study permits</Link>,{' '}
                 <Link prefetch={false} href="/work-permits" className={HERO_LINK}>work permits</Link>,{' '}
-                <Link prefetch={false} href="/canada-visit-visa" className={HERO_LINK}>visitor visas</Link>,{' '}
+                <Link prefetch={false} href="/canada-visit-visa" className={HERO_LINK}>visit visas</Link>,{' '}
                 <Link prefetch={false} href="/family-sponsorship" className={HERO_LINK}>family sponsorship</Link>, and{' '}
                 <Link prefetch={false} href="/business-immigration" className={HERO_LINK}>business immigration</Link>.
               </p>
@@ -384,7 +397,7 @@ export default function HomePage() {
               applicable immigration process.
             </p>
             <p>
-              Whether your goal is Canadian permanent residence, higher education, employment, family
+              Whether your goal is a visit to Canada, permanent residence, higher education, employment, family
               reunification, or business opportunities, we focus on providing clear information,
               professional support, and realistic expectations.
             </p>
@@ -426,6 +439,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ======================== VISIT VISAS ======================== */}
+      <HomeVisitVisa />
 
       {/* ======================== SOCIAL PROOF ========================
           The firm's real reach (~890K followers) — the strongest trust signal

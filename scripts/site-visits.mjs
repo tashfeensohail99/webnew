@@ -95,7 +95,7 @@ const code = (slug) => {
   return h.toString(36).toUpperCase().slice(0, 4).padStart(4, '0');
 };
 const NAMES = new Map(
-  ['header', 'phone-menu', 'home', 'home-services', 'home-cta', 'home-float', 'book-consultation'].map((s) => [code(s), s]),
+  ['header', 'phone-menu', 'home', 'home-services', 'home-cta', 'home-visit', 'home-float', 'book-consultation'].map((s) => [code(s), s]),
 );
 const perButton = [...buttons].sort(([, a], [, b]) => b.taps - a.taps).map(([c, b]) => [c, NAMES.get(c.split('-')[1]) ?? '', b.taps, b.first, b.last].join(','));
 writeFileSync(join(dir, 'buttons.csv'), ['button,name,whatsapp_taps,first_day,last_day', ...perButton].join('\n') + '\n');
