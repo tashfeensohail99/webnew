@@ -10942,6 +10942,63 @@ export const FACTS: Record<string, Fact> = {
     sourceUrl: 'https://visa.vfsglobal.com/pak/en/gbr/news/important-update-about-rescheduling-your-appointment',
     checked: '2026-12-20',
   },
+  usVisitFees: {
+    id: 'us.fees.pakistan-2026-12',
+    claim:
+      'US visa application fees for people applying in Pakistan: B, F, M and J USD 185; H, L, O, P, Q and R USD 205; E USD 315; K USD 265. Each applicant pays, children included. Not refundable. Payable in cash at Bank Alfalah, by electronic transfer or by card. The visa integrity fee is not listed.',
+    provenance: 'primary',
+    source: 'US visa appointment service for Pakistan (ustraveldocs.com), step 3: pay your visa fees',
+    sourceUrl: 'https://www.ustraveldocs.com/pk/en/step-3',
+    checked: '2026-12-28',
+    note: 'Read in a browser; scripts get a 404. Printed from lib/us-visas.ts.',
+  },
+  usVisitRefusalRates: {
+    id: 'us.stats.b-visa.pakistan',
+    claim:
+      'Adjusted refusal rate for B visas, Pakistani nationals: 52.32% in fiscal year 2025 and 45.65% in fiscal year 2024. Counted by nationality.',
+    provenance: 'primary',
+    source: 'US State Department, Adjusted Refusal Rate, B-Visas Only by Nationality, FY2025 and FY2024',
+    sourceUrl: 'https://travel.state.gov/content/dam/visas/Statistics/Non-Immigrant-Statistics/RefusalRates/FY25.pdf',
+    checked: '2026-12-28',
+    note: 'Read from Wayback copies of 1 and 8 May 2026. Read row by row: a layout extraction shifts rows on the last page. No FY2026 table found.',
+  },
+  usVisitWait: {
+    id: 'us.wait.islamabad-2026-07',
+    claim:
+      'Visitor visa interviews in Islamabad: next available in 6.5 months, average wait the month before 7 months. Karachi showed no figure.',
+    provenance: 'primary',
+    source: 'US State Department, Global Visa Wait Times (Wayback copy of 9 July 2026)',
+    sourceUrl: 'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/global-visa-wait-times.html',
+    checked: '2026-12-28',
+    note: 'The live page shows a human check. Old figure, printed with its date; a person should open the live page monthly.',
+  },
+  usVisitRules: {
+    id: 'us.visit.rules-2026',
+    claim:
+      'A visitor visa needs a passport valid six months beyond the stay, the DS-160 confirmation, the fee receipt and a photo. A letter of invitation or Affidavit of Support is not needed and is not a factor in the decision. A 214(b) refusal is not permanent and cannot be appealed.',
+    provenance: 'primary',
+    source: 'US State Department, Visitor Visa and Visa Denials (Wayback copies of 11 July 2026)',
+    sourceUrl: 'https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html',
+    checked: '2026-12-28',
+  },
+  usVisitReciprocity: {
+    id: 'us.reciprocity.pakistan.b',
+    claim:
+      'B-1, B-2 and B-1/B-2 visas for Pakistanis: no issuance fee, multiple entries, valid up to 60 months.',
+    provenance: 'primary',
+    source: 'US State Department, Pakistan reciprocity schedule (Wayback copy of 2 July 2026)',
+    sourceUrl: 'https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Pakistan.html',
+    checked: '2026-12-28',
+  },
+  caJobBankForeignCandidates: {
+    id: 'ca.jobbank.foreign-candidates',
+    claim:
+      'Job Bank tells candidates outside Canada to apply only to jobs from employers recruiting international candidates, which it marks with an icon. Other postings are for citizens, permanent residents and work permit holders.',
+    provenance: 'primary',
+    source: 'Job Bank, Foreign candidates from outside Canada (modified 2026-12-01)',
+    sourceUrl: 'https://www.jobbank.gc.ca/findajob/foreign-candidates',
+    checked: '2026-12-28',
+  },
 };
 
 /** Facts still awaiting a lawyer's sign-off. Nothing here may be stated on a page. */

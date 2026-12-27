@@ -291,7 +291,11 @@ export default function UsVisaRulesPakistan2026() {
         </li>
       </ul>
       <p>
-        For the visa routes themselves, from visitor and student visas to green cards, read our{' '}
+        Going for a visit? Our{' '}
+        <Link href="/usa/visit-visa-pakistan" className={a}>
+          USA visit visa guide
+        </Link>{' '}
+        has the fee, documents and waiting time. For every other route, read our{' '}
         <Link href="/usa" className={a}>
           US guide
         </Link>

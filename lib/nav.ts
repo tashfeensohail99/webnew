@@ -116,6 +116,7 @@ export const NAV: NavGroup[] = [
       {
         heading: 'With an employer',
         items: [
+          { href: '/work-permits/canada-work-visa-pakistan', label: 'Canada work visa: price and jobs', status: 'live' },
           { href: '/work-permits/lmia', label: 'LMIA-based work permits', status: 'live' },
           { href: '/work-permits/global-talent-stream', label: 'Global Talent Stream', status: 'live' },
           { href: '/work-permits/intra-company-transfer', label: 'Intra-company transfer', status: 'live' },
@@ -211,6 +212,7 @@ export const NAV: NavGroup[] = [
         items: [
           { href: '/canada-visit-visa', label: 'Canada visit visa', status: 'live' },
           { href: '/uk/visit-visa-pakistan', label: 'UK visit visa', status: 'live' },
+          { href: '/usa/visit-visa-pakistan', label: 'USA visit visa', status: 'live' },
           { href: '/canada-visa-ratio-pakistan', label: 'Canada visa ratio for Pakistan', status: 'live' },
           { href: '/canada-visa-from-uae', label: 'Applying from the UAE', status: 'live' },
           { href: '/canada-visa-from-saudi-arabia', label: 'Applying from Saudi Arabia', status: 'live' },

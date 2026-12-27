@@ -29,6 +29,15 @@ const ROWS: [string, string, string][] = [
   ['Length', 'No standard length given in the instructions', 'Normally up to 18 months'],
 ];
 
+/** Left: from IRCC's C10 instructions. Right: our suggestions, except the awards and publications, which IRCC names. */
+const EVIDENCE: [string, string][] = [
+  ['Does the job match the benefit?', 'A detailed job offer: the duties, and how each one leads to the benefit'],
+  ['Can this person do it?', 'Degrees, licences, reference letters and proof of past results'],
+  ['Does the good reach beyond the employer?', 'Jobs or training planned for Canadians, contracts, letters from customers or the community'],
+  ['Is the achievement real?', 'Awards, patents, publications, or membership of a body that requires excellence'],
+  ['Is the employer active in the field?', 'Company records, and its plans to grow or improve in its industry'],
+];
+
 export default function C10VisaCanada() {
   return (
     <>
@@ -92,12 +101,18 @@ export default function C10VisaCanada() {
         checks that your duties, qualifications and experience match both the job and the benefit.
       </p>
       <p>
-        Already refused? Our page on{' '}
-        <Link href="/work-permit-canada/refusals" className={a}>
-          why C11 permits are refused
-        </Link>{' '}
-        covers the benefit test, which both codes use.
+        There is no published success rate for C10, and no minimum investment. Be careful with anyone who quotes you either.
       </p>
+
+      <h2>What evidence should a C10 application include?</h2>
+      <p>
+        IRCC sets no fixed list. Its instructions tell officers what to look at, so the file should answer each point.
+      </p>
+      <CompareTable
+        caption="What an officer checks in a C10 application and what can support it"
+        columns={['What the officer checks', 'What can support it']}
+        rows={EVIDENCE.map(([q, e]) => ({ label: q, cells: [e] }))}
+      />
 
       <h2>What counts as a significant benefit?</h2>
       <p>
@@ -135,6 +150,38 @@ export default function C10VisaCanada() {
           Canada visa fees and times from Pakistan
         </Link>{' '}
         has the rupee amounts and the other visas.
+      </p>
+
+      <h2>How do you apply for a C10 work permit from Pakistan?</h2>
+      <ol>
+        <li>The Canadian employer submits the job offer in IRCC’s Employer Portal and explains the benefit there.</li>
+        <li>The employer pays the compliance fee, unless exempt, and gives you the offer of employment number.</li>
+        <li>You apply online for a work permit, with that number and the evidence of the benefit.</li>
+        <li>
+          You give{' '}
+          <Link href="/canada-immigration-from-pakistan/biometrics" className={a}>
+            biometrics in Pakistan
+          </Link>
+          , if IRCC asks for them, and wait for the decision.
+        </li>
+      </ol>
+      <p>For a job in Quebec, C10 does not need a Quebec Acceptance Certificate (CAQ).</p>
+
+      <h2>Why is a C10 work permit refused?</h2>
+      <p>Going by the instructions, a C10 file is weak when:</p>
+      <ul>
+        <li>the benefit helps only you, your family and the employer;</li>
+        <li>the explanation is copied from IRCC’s website;</li>
+        <li>your duties or experience do not match the benefit claimed;</li>
+        <li>the officer thinks the risk, such as displacing Canadians or holding down wages, is greater than the benefit;</li>
+        <li>C10 looks like a convenient way around the LMIA.</li>
+      </ul>
+      <p>
+        A refusal does not end your options. Our guide to{' '}
+        <Link href="/work-permit-canada/refusals" className={a}>
+          C11 and C10 refusals
+        </Link>{' '}
+        shows what to do next, and how long you have to go to court.
       </p>
 
       <h2>Can a Pakistani business owner use C10?</h2>

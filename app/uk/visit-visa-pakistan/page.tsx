@@ -483,6 +483,10 @@ export default function UkVisitVisaPage() {
             <Link href="/canada-visit-visa" className={a}>
               Canada visit visa guide
             </Link>
+            . For America, see the{' '}
+            <Link href="/usa/visit-visa-pakistan" className={a}>
+              USA visit visa guide
+            </Link>
             .
           </p>
         </Prose>

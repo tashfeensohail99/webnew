@@ -157,7 +157,11 @@ export default function VisaFeesPage() {
             <Link href="/visitor-visa/bank-statement" className={a}>
               bank statements
             </Link>
-            , and who can use the{' '}
+            , how a{' '}
+            <Link href="/work-permits/canada-work-visa-pakistan" className={a}>
+              Canada work visa
+            </Link>{' '}
+            works, and who can use the{' '}
             <Link href="/work-permit-canada" className={a}>
               C11 work permit
             </Link>

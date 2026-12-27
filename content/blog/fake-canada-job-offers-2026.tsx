@@ -394,6 +394,10 @@ export default function FakeCanadaJobOffers2026() {
         <Link href="/work-permits/lmia" className={a}>
           LMIA work permits guide
         </Link>
+        . For the official price and where to find real jobs, see{' '}
+        <Link href="/work-permits/canada-work-visa-pakistan" className={a}>
+          Canada work visa from Pakistan
+        </Link>
         .
       </p>
     </>

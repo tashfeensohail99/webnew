@@ -129,7 +129,11 @@ export default function UsVisa221gIslamabad() {
         <Link href="/usa" className={a}>
           US visas guide
         </Link>{' '}
-        explains the usual reason visitor visas are refused.
+        covers every route. Our{' '}
+        <Link href="/usa/visit-visa-pakistan" className={a}>
+          USA visit visa guide
+        </Link>{' '}
+        explains the usual reason visitors are refused.
       </p>
 
       <h2>Why did the officer give you a 221(g)?</h2>

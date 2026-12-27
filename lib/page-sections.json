@@ -2197,6 +2197,56 @@
    "label": "Where does this information come from?"
   }
  ],
+ "/usa/visit-visa-pakistan": [
+  {
+   "id": "what-is-the-usa-visa-price-in-pakistan",
+   "label": "What is the USA visa price in Pakistan?"
+  },
+  {
+   "id": "what-are-the-requirements-for-a-usa-visit-visa-from-pakistan",
+   "label": "What are the requirements for a USA visit visa from Pakistan?"
+  },
+  {
+   "id": "which-documents-do-you-need-for-a-us-visit-visa",
+   "label": "Which documents do you need for a US visit visa?"
+  },
+  {
+   "id": "how-do-you-apply-for-a-us-visit-visa-from-pakistan",
+   "label": "How do you apply for a US visit visa from Pakistan?"
+  },
+  {
+   "id": "how-long-is-the-wait-for-a-us-visit-visa-in-pakistan",
+   "label": "How long is the wait for a US visit visa in Pakistan?"
+  },
+  {
+   "id": "what-happens-at-the-us-visa-interview-in-islamabad-or-karachi",
+   "label": "What happens at the US visa interview in Islamabad or Karachi?"
+  },
+  {
+   "id": "what-is-the-usa-visit-visa-ratio-for-pakistan",
+   "label": "What is the USA visit visa ratio for Pakistan?"
+  },
+  {
+   "id": "why-are-us-visit-visas-refused-and-can-you-apply-again",
+   "label": "Why are US visit visas refused, and can you apply again?"
+  },
+  {
+   "id": "is-pakistan-banned-from-us-visit-visas",
+   "label": "Is Pakistan banned from US visit visas?"
+  },
+  {
+   "id": "how-do-we-help-with-a-usa-visit-visa",
+   "label": "How do we help with a USA visit visa?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-us-visit-visa",
+   "label": "What else do people ask about the US visit visa?"
+  },
+  {
+   "id": "where-does-this-information-come-from",
+   "label": "Where does this information come from?"
+  }
+ ],
  "/visitor-visa/bank-statement": [
   {
    "id": "is-there-a-minimum-bank-balance-for-a-canada-visit-visa",
@@ -2503,6 +2553,44 @@
   {
    "id": "questions-about-the-bridging-open-work-permit",
    "label": "Questions about the bridging open work permit"
+  }
+ ],
+ "/work-permits/canada-work-visa-pakistan": [
+  {
+   "id": "what-is-the-canada-work-visa-price-in-pakistan",
+   "label": "What is the Canada work visa price in Pakistan?"
+  },
+  {
+   "id": "which-canada-work-permits-can-pakistanis-apply-for",
+   "label": "Which Canada work permits can Pakistanis apply for?"
+  },
+  {
+   "id": "how-do-you-find-real-jobs-in-canada-from-pakistan",
+   "label": "How do you find real jobs in Canada from Pakistan?"
+  },
+  {
+   "id": "how-do-you-apply-for-a-canada-work-permit-from-pakistan",
+   "label": "How do you apply for a Canada work permit from Pakistan?"
+  },
+  {
+   "id": "what-are-the-requirements-for-a-canada-work-visa-from-pakistan",
+   "label": "What are the requirements for a Canada work visa from Pakistan?"
+  },
+  {
+   "id": "how-long-does-a-canada-work-visa-take-from-pakistan",
+   "label": "How long does a Canada work visa take from Pakistan?"
+  },
+  {
+   "id": "what-if-your-canada-work-visa-was-refused",
+   "label": "What if your Canada work visa was refused?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-canada-work-visas",
+   "label": "What else do people ask about Canada work visas?"
+  },
+  {
+   "id": "where-does-this-information-come-from",
+   "label": "Where does this information come from?"
   }
  ],
  "/work-permits/caregivers": [

@@ -67,6 +67,7 @@ const BY_HREF: Record<string, NavIconName> = {
   // Section landing pages — the icons on the top-bar labels. (Family,
   // Refused? and About reuse their hub items' entries below.)
   '/work-permits': 'briefcase',
+  '/work-permits/canada-work-visa-pakistan': 'briefcase',
   '/study-in-canada': 'cap',
   '/tools': 'calculator',
 
@@ -128,6 +129,7 @@ const BY_HREF: Record<string, NavIconName> = {
   // Visit
   '/canada-visit-visa': 'plane',
   '/uk/visit-visa-pakistan': 'plane',
+  '/usa/visit-visa-pakistan': 'plane',
   '/visitor-visa/super-visa': 'calendar',
   '/visitor-visa/eta': 'phone',
   '/visitor-visa/extension': 'clock',

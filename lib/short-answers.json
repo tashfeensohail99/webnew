@@ -172,6 +172,10 @@
   "question": "What do you need for a UK visit visa from Pakistan?"
  },
  {
+  "path": "/usa/visit-visa-pakistan",
+  "question": "How do you get a USA visit visa from Pakistan?"
+ },
+ {
   "path": "/visitor-visa/bank-statement",
   "question": "How much bank balance do I need for a Canada visit visa from Pakistan?"
  },
@@ -194,6 +198,10 @@
  {
   "path": "/work-permits/bridging-open-work-permit",
   "question": "What is a bridging open work permit, and who can get one?"
+ },
+ {
+  "path": "/work-permits/canada-work-visa-pakistan",
+  "question": "How can you get a Canada work visa from Pakistan?"
  },
  {
   "path": "/work-permits/caregivers",

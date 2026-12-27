@@ -49,7 +49,7 @@ const MAIN: [string, string][] = [
 ];
 const ALSO: [string, string][] = [
   ['/uk', 'United Kingdom'],
-  ['/usa', 'United States'],
+  ['/usa/visit-visa-pakistan', 'USA visit visas'],
   ['/europe/schengen-visa-pakistan', 'Schengen visas'],
   ['/family-sponsorship', 'Family sponsorship'],
   ['/canada-immigration-from-pakistan', 'Other Canada routes'],

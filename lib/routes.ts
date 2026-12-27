@@ -48,6 +48,8 @@ export const ROUTES: Route[] = [
   { path: '/uk/visa-fees-pakistan', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
   // Batch 48, 20 Dec 2026: new guide, no human review to claim yet. Statistics next due late Feb 2027.
   { path: '/uk/visit-visa-pakistan', reviewed: '2026-12-20', priority: 0.9, changeFrequency: 'monthly', dataPage: true },
+  // Batch 50, 28 Dec 2026: new guide, no human review to claim yet. Figures in lib/us-visas.ts, re-check monthly.
+  { path: '/usa/visit-visa-pakistan', reviewed: '2026-12-28', priority: 0.9, changeFrequency: 'monthly', dataPage: true },
   { path: '/study-visa-ratio-pakistan', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
 
   // Trust. The team page is the highest-value page on the site once it has names.
@@ -122,6 +124,8 @@ export const ROUTES: Route[] = [
 
   { path: '/study-in-canada', reviewed: '2026-07-20', priority: 0.8, changeFrequency: 'monthly' },
 
+  // Batch 50, 28 Dec 2026: new guide, no human review to claim yet. Fees from lib/official-fees.ts, time live from IRCC (ISR).
+  { path: '/work-permits/canada-work-visa-pakistan', reviewed: '2026-12-28', priority: 0.9, changeFrequency: 'weekly', dataPage: true },
   { path: '/work-permits', reviewed: '2026-07-20', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/work-permits/lmia', reviewed: '2026-07-20', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/work-permits/lmia-exempt', reviewed: '2026-07-20', priority: 0.8, changeFrequency: 'monthly' },

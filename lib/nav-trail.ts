@@ -28,6 +28,7 @@ const GROUP_LABEL: Record<string, string> = {
 /** Hub pages whose menu label is a sentence ("How the PNP works"). */
 const PAGE_LABEL: Record<string, string> = {
   '/new-year-offer': 'New Year offer',
+  '/work-permits/canada-work-visa-pakistan': 'Canada work visa',
   '/express-entry': 'Express Entry',
   '/pnp': 'Provincial Nominee Programs',
   '/family-sponsorship': 'Family sponsorship',
@@ -42,6 +43,7 @@ const PAGE_LABEL: Record<string, string> = {
   '/europe/italy-visa-pakistan': 'Italy visa',
   '/uk/visa-fees-pakistan': 'UK visa fees',
   '/uk/visit-visa-pakistan': 'UK visit visa',
+  '/usa/visit-visa-pakistan': 'USA visit visa',
   '/privacy': 'Privacy',
   '/terms': 'Terms',
   '/canada-immigration-from-pakistan': 'Immigrate from Pakistan',

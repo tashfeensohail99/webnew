@@ -97,7 +97,11 @@ const ROUTES = [
       <p>
         Available, and heavily refused. Most Pakistani refusals come under one section — the officer
         isn’t satisfied you’ll return. Reapplying without changing what caused that is usually just
-        paying the fee twice. Given a 221(g) slip instead? Read{' '}
+        paying the fee twice. Our{' '}
+        <Link href="/usa/visit-visa-pakistan" className="font-semibold text-accent-500 link-underline">
+          USA visit visa guide
+        </Link>{' '}
+        has the price in rupees, the documents, the wait and the official refusal rate. Given a 221(g) slip instead? Read{' '}
         <Link href="/blog/us-visa-221g-islamabad" className="font-semibold text-accent-500 link-underline">
           221(g) at the US Embassy Islamabad
         </Link>

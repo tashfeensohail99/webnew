@@ -18,9 +18,9 @@ import { SERVICE } from '@/lib/site';
  * pages this one links to.
  */
 export const metadata: Metadata = {
-  title: 'C11 Work Permit Refused? The Usual Reasons',
+  title: 'C11 or C10 Work Permit Refused: What to Do',
   description:
-    'Why IRCC refuses C11 work permits — significant benefit, the business plan, funds, temporary intent, ownership — and what to do after a refusal.',
+    'C11 or C10 work permit refused, or an extension refused? What each reason means, the evidence that answers it, and how long you have to act.',
   alternates: { canonical: '/work-permit-canada/refusals' },
 };
 
@@ -28,6 +28,10 @@ const PAGE = 'work-permit-canada-refusals';
 
 const IRCC_C11 =
   'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/temporary-residents/foreign-workers/exemption-codes/entrepreneurs-self-employed-seeking-only-temp-residence-r205-c11.html';
+
+/** IRCC's own pages for R182 (restoration) and R186(u) (working while an extension is decided), read 28 December 2026. */
+const R182 = 'https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/restore.html';
+const R186 = 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/temporary-residents/visitors/implied-status-extending-stay.html';
 
 /** The rules a C11 decision turns on, and how each one fails. */
 const REASONS: { icon: IconName; kicker: string; title: string; body: string }[] = [
@@ -192,8 +196,78 @@ export default function C11RefusalsPage() {
         </div>
       </Section>
 
-      {/* ===================== WHAT NEXT ===================== */}
+      {/* ===================== WHAT ANSWERS EACH REASON ===================== */}
       <Section tone="alt">
+        <SectionHeading
+          eyebrow="Fixing it"
+          title="What evidence answers each C11 refusal reason?"
+          subtitle="The right-hand column is our advice, not IRCC’s wording. Start with the reason in your own letter."
+        />
+        <CompareTable
+          caption="C11 refusal reasons and the evidence that can answer each one"
+          columns={['The reason', 'What the officer doubted', 'What can answer it']}
+          rows={[
+            { label: 'No significant benefit', cells: ['That Canadians gain anything from this business', 'Hiring plans with dates, local suppliers or contracts, and proof of a gap in that town or industry'] },
+            { label: 'Weak business plan', cells: ['That the business will really start', 'A location, quotes, a hiring timeline and costs that add up, not a market report'] },
+            { label: 'Funds', cells: ['That the money is enough, yours and separate', 'Statements that show the history, sale or business papers behind large deposits, and living money kept apart'] },
+            { label: 'You may not leave', cells: ['That the stay is temporary', 'What you will return to, and who will run the business when you step back'] },
+            { label: 'Ability to do the work', cells: ['That you can run this business', 'Tax records and papers from your own business, and experience in the same field'] },
+            { label: 'Ownership', cells: ['That you control at least 51%', 'Share register, agreements and company records that all agree'] },
+          ]}
+        />
+      </Section>
+
+      {/* ===================== C10 AND EXTENSIONS ===================== */}
+      <Section tone="paper">
+        <SectionHeading eyebrow="C10" title="Was it a C10 work permit that was refused?" />
+        <div className="mx-auto mt-8 max-w-3xl space-y-4 text-ink-600 text-pretty">
+          <p>
+            C10 uses the same benefit test, but it is for an employee, not an owner. The officer looks at the employer’s job offer, whether your duties and experience
+            match the benefit, and whether the good reaches beyond you and the employer. Text copied from IRCC’s website does not count as evidence.
+          </p>
+          <p>
+            So the employer usually has to help fix a C10 refusal. Our{' '}
+            <Link href="/blog/c10-visa-canada" className="font-semibold text-accent-500 link-underline">
+              C10 work permit guide
+            </Link>{' '}
+            lists what officers check. If you own the business, the right code may be{' '}
+            <Link href="/work-permit-canada" className="font-semibold text-accent-500 link-underline">
+              C11
+            </Link>{' '}
+            instead.
+          </p>
+        </div>
+      </Section>
+      <Section tone="alt">
+        <SectionHeading eyebrow="Extensions" title="What if your C11 extension was refused in Canada?" />
+        <div className="mx-auto mt-8 max-w-3xl space-y-4 text-ink-600 text-pretty">
+          <p>
+            <strong className="text-ink-900">Act the same day, because the time limits are short.</strong> If you applied in time and your old permit has since expired, you could work only{' '}
+            <a href={R186} rel="noopener noreferrer" target="_blank" className="font-semibold text-accent-500 link-underline">
+              until the decision was made
+            </a>
+            . Stop working once you are refused.
+          </p>
+          <ul className="list-disc space-y-2 pl-5">
+            <li>For a decision made in Canada, the Act allows 15 days to ask the Federal Court for judicial review.</li>
+            <li>
+              A worker who has lost status can ask to have it restored{' '}
+              <a href={R182} rel="noopener noreferrer" target="_blank" className="font-semibold text-accent-500 link-underline">
+                within 90 days
+              </a>
+              , if they still meet the first requirements of their stay and broke no other condition.
+            </li>
+            <li>The two limits run side by side. Asking for one does not stop the clock on the other.</li>
+          </ul>
+          <p>
+            An extension is judged on what the business has actually done. Payroll, tax filings, contracts and accounts since you arrived carry more weight than a new
+            plan. That is our advice, not a rule.
+          </p>
+        </div>
+      </Section>
+
+      {/* ===================== WHAT NEXT ===================== */}
+      <Section tone="paper">
         <SectionHeading
           eyebrow="After a refusal"
           title="What can you do after a C11 refusal?"
@@ -227,7 +301,7 @@ export default function C11RefusalsPage() {
       </Section>
 
       {/* ===================== FAQ ===================== */}
-      <Section tone="paper">
+      <Section tone="alt">
         <SectionHeading eyebrow="Straight answers" title="C11 refusal questions" />
         <div className="mt-10">
           <FAQ items={FAQS} />

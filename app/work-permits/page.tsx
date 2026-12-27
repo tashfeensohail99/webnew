@@ -273,7 +273,8 @@ export default function WorkPermitsPage() {
           ]}
         />
         <p className="mx-auto mt-10 max-w-3xl text-center text-ink-600 text-pretty">
-          Other routes:{' '}
+          Looking for the price, the waiting time or real job sites? See{' '}
+          <Link href="/work-permits/canada-work-visa-pakistan" className="font-semibold text-accent-500 link-underline">Canada work visa from Pakistan</Link>. Other routes:{' '}
           <Link href="/work-permits/lmia-exempt" className="font-semibold text-accent-500 link-underline">LMIA-exempt permits</Link>,{' '}
           <Link href="/work-permits/global-talent-stream" className="font-semibold text-accent-500 link-underline">Global Talent Stream</Link>,{' '}
           <Link href="/work-permits/international-experience-canada" className="font-semibold text-accent-500 link-underline">International Experience Canada</Link>,{' '}

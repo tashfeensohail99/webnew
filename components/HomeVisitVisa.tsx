@@ -52,7 +52,7 @@ const ELSEWHERE: [string, string][] = [
   ['/europe/schengen-visa-pakistan', 'Schengen countries'],
   ['/europe/italy-visa-pakistan', 'Italy'],
   ['/europe/denmark-visit-visa', 'Denmark'],
-  ['/usa', 'USA'],
+  ['/usa/visit-visa-pakistan', 'USA'],
 ];
 
 export async function HomeVisitVisa() {
