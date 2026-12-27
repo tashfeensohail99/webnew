@@ -10999,6 +10999,73 @@ export const FACTS: Record<string, Fact> = {
     sourceUrl: 'https://www.jobbank.gc.ca/findajob/foreign-candidates',
     checked: '2026-12-28',
   },
+  trVisitFees: {
+    id: 'tr.visit.fees-2026',
+    claim:
+      'Turkey sticker visa for Pakistani passports, before GST: single entry PKR 52,200 (3 months), 58,000 (6), 63,800 (12); multiple entry 98,600 (12 months only). Cash, non-refundable.',
+    provenance: 'primary',
+    source: 'Anatolia Travel Services, visa fee structure 2026',
+    sourceUrl: 'https://www.anatoliatravelservices.com/en/turkiye-visa-fee-structure.html',
+    checked: '2026-12-28',
+    note: 'Scanned image, read by eye. Printed from lib/visit-fees.ts.',
+  },
+  trEvisaPakistan: {
+    id: 'tr.evisa.pakistan',
+    claim:
+      'Ordinary Pakistani passport holders need a visa. Holders of a valid Schengen, US, UK or Irish visa or residence permit can get a one-month single-entry e-visa.',
+    provenance: 'primary',
+    source: 'Turkish Ministry of Foreign Affairs, visa information for foreigners',
+    sourceUrl: 'https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa',
+    checked: '2026-12-28',
+  },
+  trVisitRefusal: {
+    id: 'tr.visit.reapply',
+    claim:
+      'The tourism checklist says no new application within 6 months of a refusal; the centre’s questions page says you can reapply at any time.',
+    provenance: 'primary',
+    source: 'Anatolia Travel Services, tourism checklist and commonly asked questions',
+    sourceUrl: 'https://www.anatoliatravelservices.com/en/turkiye-frequently-asked-questions.html',
+    checked: '2026-12-28',
+    note: 'They contradict each other. The page prints both.',
+  },
+  jpVisitPakistan: {
+    id: 'jp.visit.pakistan',
+    claim:
+      'Japan: applications through VFS Global only; 6 working days at the earliest; no reason given for a refusal; a new application after 6 months. Since 24 June 2026 agents cannot submit tourist applications in Karachi.',
+    provenance: 'primary',
+    source: 'Embassy of Japan in Pakistan, visa page; VFS Global notice of 23 June 2026',
+    sourceUrl: 'https://www.pk.emb-japan.go.jp/itpr_ja/VisaInfo.html',
+    checked: '2026-12-28',
+    note: 'The fee was not found on an official page and is not printed.',
+  },
+  esVisitFees: {
+    id: 'es.visit.fees-2026-12',
+    claim:
+      'Spain tourist visa in Pakistan: PKR 29,578 (adult), 14,789 (child 6 to 11), service charge 5,554. The centre announced a fee change for the end of December 2026.',
+    provenance: 'primary',
+    source: 'Spain Visa Application Centre, Intiana (thespainvisa.com)',
+    sourceUrl: 'https://thespainvisa.com/short-term-visa-tourist.php',
+    checked: '2026-12-28',
+    note: 'Re-read in January 2027.',
+  },
+  chVisitPakistan: {
+    id: 'ch.visit.pakistan',
+    claim:
+      'Switzerland: apply at Gerry’s / VFS centres in Islamabad, Lahore and Karachi; decision normally within 15 days; appeal within 30 days of receiving a refusal.',
+    provenance: 'primary',
+    source: 'Embassy of Switzerland in Pakistan (27 April and 22 September 2026)',
+    sourceUrl: 'https://www.schweiz-pakistan.eda.admin.ch/en/application-schengen-visa-procedure',
+    checked: '2026-12-28',
+  },
+  auVisit600: {
+    id: 'au.visit.600',
+    claim:
+      'Australia Visitor visa (subclass 600), tourist stream, applied for overseas: AUD 250 each, generally a 3-month stay, no work, study up to 3 months. Immigration assistance only from a registered migration agent, legal practitioner or exempt person.',
+    provenance: 'primary',
+    source: 'Department of Home Affairs, subclass 600 and current visa pricing',
+    sourceUrl: 'https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas',
+    checked: '2026-12-28',
+  },
 };
 
 /** Facts still awaiting a lawyer's sign-off. Nothing here may be stated on a page. */

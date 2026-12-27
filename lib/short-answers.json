@@ -68,6 +68,14 @@
   "question": "How do I get a Schengen visa from Pakistan?"
  },
  {
+  "path": "/europe/spain-visit-visa-pakistan",
+  "question": "How do you get a Spain visit visa from Pakistan?"
+ },
+ {
+  "path": "/europe/switzerland-visit-visa-pakistan",
+  "question": "How do you get a Switzerland visit visa from Pakistan?"
+ },
+ {
   "path": "/express-entry/category-based-draws",
   "question": "What are category-based Express Entry draws?"
  },
@@ -174,6 +182,18 @@
  {
   "path": "/usa/visit-visa-pakistan",
   "question": "How do you get a USA visit visa from Pakistan?"
+ },
+ {
+  "path": "/visit-visa/australia",
+  "question": "How do you get an Australia visit visa from Pakistan?"
+ },
+ {
+  "path": "/visit-visa/japan",
+  "question": "How do you get a Japan visit visa from Pakistan?"
+ },
+ {
+  "path": "/visit-visa/turkey",
+  "question": "How do you get a Turkey visit visa from Pakistan?"
  },
  {
   "path": "/visitor-visa/bank-statement",

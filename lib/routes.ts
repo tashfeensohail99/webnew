@@ -50,6 +50,12 @@ export const ROUTES: Route[] = [
   { path: '/uk/visit-visa-pakistan', reviewed: '2026-12-20', priority: 0.9, changeFrequency: 'monthly', dataPage: true },
   // Batch 50, 28 Dec 2026: new guide, no human review to claim yet. Figures in lib/us-visas.ts, re-check monthly.
   { path: '/usa/visit-visa-pakistan', reviewed: '2026-12-28', priority: 0.9, changeFrequency: 'monthly', dataPage: true },
+  // Batch 51, 28 Dec 2026: the owner confirmed the firm sells these. Figures in lib/visit-fees.ts, re-check monthly. No human review to claim yet.
+  { path: '/visit-visa/turkey', reviewed: '2026-12-28', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/visit-visa/australia', reviewed: '2026-12-28', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/visit-visa/japan', reviewed: '2026-12-28', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/europe/spain-visit-visa-pakistan', reviewed: '2026-12-28', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/europe/switzerland-visit-visa-pakistan', reviewed: '2026-12-28', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
   { path: '/study-visa-ratio-pakistan', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
 
   // Trust. The team page is the highest-value page on the site once it has names.

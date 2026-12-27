@@ -353,6 +353,18 @@ export default function SchengenVisaPakistanPage() {
               : visit, study, work and family visas, with rupee prices
             </li>
             <li>
+              <Link href="/europe/spain-visit-visa-pakistan" className={a}>
+                Spain
+              </Link>
+              : the price, the real visa centre and the documents
+            </li>
+            <li>
+              <Link href="/europe/switzerland-visit-visa-pakistan" className={a}>
+                Switzerland
+              </Link>
+              : the price, the centres and the 30-day appeal
+            </li>
+            <li>
               <Link href="/europe/denmark-visit-visa" className={a}>
                 Denmark
               </Link>

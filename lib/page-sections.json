@@ -607,6 +607,74 @@
    "label": "What else do people ask about Schengen visas?"
   }
  ],
+ "/europe/spain-visit-visa-pakistan": [
+  {
+   "id": "what-is-the-spain-visa-price-in-pakistan",
+   "label": "What is the Spain visa price in Pakistan?"
+  },
+  {
+   "id": "where-is-the-spain-visa-centre-in-pakistan",
+   "label": "Where is the Spain visa centre in Pakistan?"
+  },
+  {
+   "id": "which-documents-do-you-need-for-a-spain-visit-visa-from-pakistan",
+   "label": "Which documents do you need for a Spain visit visa from Pakistan?"
+  },
+  {
+   "id": "how-long-does-a-spain-visa-take-from-pakistan",
+   "label": "How long does a Spain visa take from Pakistan?"
+  },
+  {
+   "id": "what-is-the-spain-visit-visa-ratio-from-pakistan",
+   "label": "What is the Spain visit visa ratio from Pakistan?"
+  },
+  {
+   "id": "how-do-we-help-with-a-spain-visit-visa",
+   "label": "How do we help with a Spain visit visa?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-spain-visa",
+   "label": "What else do people ask about the Spain visa?"
+  },
+  {
+   "id": "where-does-this-information-come-from",
+   "label": "Where does this information come from?"
+  }
+ ],
+ "/europe/switzerland-visit-visa-pakistan": [
+  {
+   "id": "what-is-the-switzerland-visa-price-in-pakistan",
+   "label": "What is the Switzerland visa price in Pakistan?"
+  },
+  {
+   "id": "where-do-you-apply-for-a-switzerland-visa-in-pakistan",
+   "label": "Where do you apply for a Switzerland visa in Pakistan?"
+  },
+  {
+   "id": "which-documents-do-you-need-for-a-switzerland-visit-visa",
+   "label": "Which documents do you need for a Switzerland visit visa?"
+  },
+  {
+   "id": "what-is-the-switzerland-visa-ratio-from-pakistan",
+   "label": "What is the Switzerland visa ratio from Pakistan?"
+  },
+  {
+   "id": "what-can-you-do-if-switzerland-refuses-your-visa",
+   "label": "What can you do if Switzerland refuses your visa?"
+  },
+  {
+   "id": "how-do-we-help-with-a-switzerland-visit-visa",
+   "label": "How do we help with a Switzerland visit visa?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-switzerland-visa",
+   "label": "What else do people ask about the Switzerland visa?"
+  },
+  {
+   "id": "where-does-this-information-come-from",
+   "label": "Where does this information come from?"
+  }
+ ],
  "/express-entry/category-based-draws": [
   {
    "id": "what-category-based-selection-actually-is",
@@ -2241,6 +2309,112 @@
   {
    "id": "what-else-do-people-ask-about-the-us-visit-visa",
    "label": "What else do people ask about the US visit visa?"
+  },
+  {
+   "id": "where-does-this-information-come-from",
+   "label": "Where does this information come from?"
+  }
+ ],
+ "/visit-visa/australia": [
+  {
+   "id": "what-is-the-australia-visit-visa-price-in-pakistan",
+   "label": "What is the Australia visit visa price in Pakistan?"
+  },
+  {
+   "id": "what-are-the-requirements-for-an-australia-visit-visa",
+   "label": "What are the requirements for an Australia visit visa?"
+  },
+  {
+   "id": "which-documents-do-you-need-for-an-australia-visit-visa-from-pakistan",
+   "label": "Which documents do you need for an Australia visit visa from Pakistan?"
+  },
+  {
+   "id": "how-do-you-apply-for-an-australia-visit-visa-from-pakistan",
+   "label": "How do you apply for an Australia visit visa from Pakistan?"
+  },
+  {
+   "id": "how-long-does-an-australia-visit-visa-take-from-pakistan",
+   "label": "How long does an Australia visit visa take from Pakistan?"
+  },
+  {
+   "id": "what-if-your-australia-visit-visa-is-refused",
+   "label": "What if your Australia visit visa is refused?"
+  },
+  {
+   "id": "how-do-we-help-with-an-australia-visit-visa",
+   "label": "How do we help with an Australia visit visa?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-australia-visa",
+   "label": "What else do people ask about the Australia visa?"
+  },
+  {
+   "id": "where-does-this-information-come-from",
+   "label": "Where does this information come from?"
+  }
+ ],
+ "/visit-visa/japan": [
+  {
+   "id": "which-documents-do-you-need-for-a-japan-visit-visa",
+   "label": "Which documents do you need for a Japan visit visa?"
+  },
+  {
+   "id": "what-is-the-japan-visa-price-in-pakistan",
+   "label": "What is the Japan visa price in Pakistan?"
+  },
+  {
+   "id": "where-do-you-apply-for-a-japan-visa-in-pakistan",
+   "label": "Where do you apply for a Japan visa in Pakistan?"
+  },
+  {
+   "id": "how-long-does-a-japan-visa-take-from-pakistan",
+   "label": "How long does a Japan visa take from Pakistan?"
+  },
+  {
+   "id": "what-happens-if-japan-refuses-your-visa",
+   "label": "What happens if Japan refuses your visa?"
+  },
+  {
+   "id": "how-do-we-help-with-a-japan-visit-visa",
+   "label": "How do we help with a Japan visit visa?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-japan-visa",
+   "label": "What else do people ask about the Japan visa?"
+  },
+  {
+   "id": "where-does-this-information-come-from",
+   "label": "Where does this information come from?"
+  }
+ ],
+ "/visit-visa/turkey": [
+  {
+   "id": "what-is-the-turkey-visa-price-in-pakistan",
+   "label": "What is the Turkey visa price in Pakistan?"
+  },
+  {
+   "id": "can-pakistanis-get-a-turkey-e-visa-online",
+   "label": "Can Pakistanis get a Turkey e-visa online?"
+  },
+  {
+   "id": "which-documents-do-you-need-for-a-turkey-visit-visa",
+   "label": "Which documents do you need for a Turkey visit visa?"
+  },
+  {
+   "id": "where-do-you-apply-for-a-turkey-visa-in-pakistan",
+   "label": "Where do you apply for a Turkey visa in Pakistan?"
+  },
+  {
+   "id": "can-you-apply-again-after-a-turkey-visa-refusal",
+   "label": "Can you apply again after a Turkey visa refusal?"
+  },
+  {
+   "id": "how-do-we-help-with-a-turkey-visit-visa",
+   "label": "How do we help with a Turkey visit visa?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-turkey-visa",
+   "label": "What else do people ask about the Turkey visa?"
   },
   {
    "id": "where-does-this-information-come-from",

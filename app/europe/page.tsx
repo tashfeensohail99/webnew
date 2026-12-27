@@ -230,7 +230,9 @@ export default function EuropePage() {
           with an innovative, scalable business, read{' '}
           <Link href="/europe/denmark-startup-visa" className="font-semibold text-accent-500 link-underline">Start-up Denmark from Pakistan</Link>, Denmark’s residence permit for
           people who will build a company there. Visiting Denmark? Read{' '}
-          <Link href="/europe/denmark-visit-visa" className="font-semibold text-accent-500 link-underline">the Denmark visit visa from Pakistan</Link>, and check{' '}
+          <Link href="/europe/denmark-visit-visa" className="font-semibold text-accent-500 link-underline">the Denmark visit visa from Pakistan</Link>. We also have guides to the{' '}
+          <Link href="/europe/spain-visit-visa-pakistan" className="font-semibold text-accent-500 link-underline">Spain visit visa</Link> and the{' '}
+          <Link href="/europe/switzerland-visit-visa-pakistan" className="font-semibold text-accent-500 link-underline">Switzerland visit visa</Link>. Check{' '}
           <Link href="/blog/denmark-job-seeker-visa-green-card" className="font-semibold text-accent-500 link-underline">whether a Danish job-seeker visa exists</Link>{' '}
           before paying anyone who sells one. Students should read{' '}
           <Link href="/blog/denmark-student-rules-october-2026" className="font-semibold text-accent-500 link-underline">Denmark’s student rules from 1 October 2026</Link>. Joining a husband or wife who studies,
