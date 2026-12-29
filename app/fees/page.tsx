@@ -9,7 +9,6 @@ import {
   Icon,
 } from '@/components/ui';
 import { WhatsAppCta } from '@/components/WhatsAppCta';
-import { OFFER, offerIsOn } from '@/lib/offer';
 
 /**
  * Cost is the first thing people search and the last thing this market answers.
@@ -22,9 +21,6 @@ import { OFFER, offerIsOn } from '@/lib/offer';
  * kept, and a firm that itemises is making a claim the reader can check against
  * the government's own published fees.
  */
-/** Re-read every six hours, so the offer column goes away without a new release. */
-export const revalidate = 21600;
-
 export const metadata: Metadata = {
   // Absolute: "Our Fees" told a searcher nothing, and the brand suffix would
   // push the descriptive version past the ~60 characters Google shows.
@@ -60,7 +56,6 @@ const NO_CHARGE: [string, string][] = [
 ];
 
 export default function FeesPage() {
-  const offer = offerIsOn();
   return (
     <>
       <PageHero
@@ -147,7 +142,6 @@ export default function FeesPage() {
               <tr className="border-b border-rule bg-paper-alt text-sm">
                 <th className="px-3 py-3.5 sm:p-4 font-semibold text-ink-900">Service</th>
                 <th className="px-3 py-3.5 sm:p-4 font-semibold text-ink-900">Our fee</th>
-                {offer ? <th className="px-3 py-3.5 sm:p-4 font-semibold text-ink-900">Code {OFFER.code}</th> : null}
               </tr>
             </thead>
             <tbody className="text-ink-600">
@@ -159,24 +153,11 @@ export default function FeesPage() {
                     </Link>
                   </td>
                   <td className="whitespace-nowrap px-3 py-3.5 sm:p-4 tabular-nums">{fee(amount)}</td>
-                  {offer ? (
-                    <td className="whitespace-nowrap px-3 py-3.5 sm:p-4 font-semibold tabular-nums text-ink-900">
-                      {fee((amount * (100 - OFFER.percent)) / 100)}
-                    </td>
-                  ) : null}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        {offer ? (
-          <p className="mt-5 max-w-3xl text-ink-600 text-pretty">
-            The {OFFER.name} is for new agreements signed by {OFFER.lastDayText}.{' '}
-            <Link href={OFFER.termsPath} className="font-semibold text-accent-500 link-underline">
-              Offer terms
-            </Link>
-          </p>
-        ) : null}
         <div className="mx-auto mt-10 max-w-3xl">
           <Callout title="How you pay">
             <p>

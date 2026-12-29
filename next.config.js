@@ -163,6 +163,9 @@ const nextConfig = {
         destination,
         permanent: true,
       })),
+      // The New Year offer was withdrawn on 29 December 2026. Its page is gone; old links
+      // land on the fees page. Temporary, so the address stays free for a later offer.
+      { source: '/new-year-offer', destination: '/fees', permanent: false },
     ];
   },
 };

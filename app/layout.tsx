@@ -11,10 +11,7 @@ import { SocialIcon } from '@/components/SocialIcon';
 import { RelatedGuides } from '@/components/RelatedGuides';
 import { MetaPixel } from '@/components/MetaPixel';
 import { VisitCounter } from '@/components/VisitCounter';
-import { WelcomeOffer } from '@/components/WelcomeOffer';
 import { getWhatsAppChannel } from '@/lib/wa-channel';
-import { waHref } from '@/lib/wa';
-import { OFFER, offerIsOn } from '@/lib/offer';
 
 /* Premium type pairing: Fraunces (a modern, high-contrast serif) for display,
    Inter for body. Loaded via next/font — self-hosted at build time, no layout
@@ -208,10 +205,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             </div>
           </div>
         </footer>
-        {/* The New Year welcome card. It stops by itself when the offer ends (lib/offer.ts). */}
-        {offerIsOn() && digits ? (
-          <WelcomeOffer href={waHref({ service: 'GENERAL', page: 'offer-welcome', message: OFFER.waMessage }, digits)} />
-        ) : null}
         <MetaPixel />
         <VisitCounter />
       </body>
