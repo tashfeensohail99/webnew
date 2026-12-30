@@ -359,8 +359,11 @@ export default function MofaLahorePage() {
             the UAE embassy or whoever wants the document before you pay for an apostille.
           </p>
           <p>
-            With general attestation, the country’s embassy may have to legalise the document too. Either
-            way, the office that receives it has the last word.
+            With general attestation, the country’s embassy may have to legalise the document too. The{' '}
+            <Link href="/embassies/uae-embassy-islamabad" className={a}>
+              UAE embassy in Islamabad
+            </Link>{' '}
+            does this online, after MOFA. Either way, the office that receives it has the last word.
           </p>
           <p>
             To test a document someone gives you, use MOFA’s free checks for an{' '}

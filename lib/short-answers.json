@@ -60,6 +60,18 @@
   "question": "Who can I legally pay to help with my Canadian immigration application, and how do I check them?"
  },
  {
+  "path": "/embassies/japan-embassy-islamabad",
+  "question": "Where is the Japan embassy in Islamabad, and can I apply for a visa there?"
+ },
+ {
+  "path": "/embassies/saudi-embassy-islamabad",
+  "question": "Where is the Saudi embassy in Islamabad, and when is it open?"
+ },
+ {
+  "path": "/embassies/uae-embassy-islamabad",
+  "question": "Where is the UAE embassy in Islamabad, and what does it do for Pakistanis?"
+ },
+ {
   "path": "/europe/denmark-visit-visa",
   "question": "How do I apply for a Denmark visit visa from Pakistan, and why are so many refused?"
  },

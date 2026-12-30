@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { CompareTable } from '@/components/CompareTable';
 import { MidPagePrompt } from '@/components/MidPagePrompt';
 import { OnThisPage } from '@/components/OnThisPage';
@@ -129,7 +130,7 @@ export default function JapanVisitVisaPage() {
           columns={['You live in', 'Who decides', 'How to apply']}
           rows={[
             { label: 'Sindh or Balochistan', cells: ['Consulate General of Japan, Karachi', 'VFS Global, Karachi. No appointment needed'] },
-            { label: 'Everywhere else', cells: ['Embassy of Japan, Islamabad', 'VFS Global. Check its page for the centre and appointment'] },
+            { label: 'Everywhere else', cells: [<Link key="e" href="/embassies/japan-embassy-islamabad" className="font-semibold text-accent-500 link-underline">Embassy of Japan, Islamabad</Link>, 'VFS Global. Check its page for the centre and appointment'] },
           ]}
         />
         <Prose>

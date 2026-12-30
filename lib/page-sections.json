@@ -485,6 +485,68 @@
    "label": "Questions about caregiver immigration"
   }
  ],
+ "/embassies/japan-embassy-islamabad": [
+  {
+   "id": "where-is-the-japan-embassy-in-islamabad-and-when-is-it-open",
+   "label": "Where is the Japan embassy in Islamabad, and when is it open?"
+  },
+  {
+   "id": "where-do-you-apply-for-a-japan-visa-in-pakistan",
+   "label": "Where do you apply for a Japan visa in Pakistan?"
+  },
+  {
+   "id": "when-is-the-japan-embassy-closed-in-2027",
+   "label": "When is the Japan embassy closed in 2027?"
+  },
+  {
+   "id": "is-there-a-japanese-consulate-in-karachi-lahore-peshawar-or-quetta",
+   "label": "Is there a Japanese consulate in Karachi, Lahore, Peshawar or Quetta?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-japan-embassy",
+   "label": "What else do people ask about the Japan embassy?"
+  }
+ ],
+ "/embassies/saudi-embassy-islamabad": [
+  {
+   "id": "where-are-the-saudi-embassy-and-consulate-in-pakistan",
+   "label": "Where are the Saudi embassy and consulate in Pakistan?"
+  },
+  {
+   "id": "where-does-the-saudi-embassy-send-visa-applicants",
+   "label": "Where does the Saudi embassy send visa applicants?"
+  },
+  {
+   "id": "are-you-a-pakistani-in-saudi-arabia-planning-a-move-to-canada",
+   "label": "Are you a Pakistani in Saudi Arabia planning a move to Canada?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-saudi-embassy",
+   "label": "What else do people ask about the Saudi embassy?"
+  }
+ ],
+ "/embassies/uae-embassy-islamabad": [
+  {
+   "id": "where-is-the-uae-embassy-in-islamabad-and-when-is-it-open",
+   "label": "Where is the UAE embassy in Islamabad, and when is it open?"
+  },
+  {
+   "id": "how-do-you-get-a-pakistani-document-attested-by-the-uae-embassy",
+   "label": "How do you get a Pakistani document attested by the UAE embassy?"
+  },
+  {
+   "id": "which-documents-will-the-uae-embassy-attest",
+   "label": "Which documents will the UAE embassy attest?"
+  },
+  {
+   "id": "can-you-apply-for-a-uae-visa-at-the-embassy",
+   "label": "Can you apply for a UAE visa at the embassy?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-uae-embassy",
+   "label": "What else do people ask about the UAE embassy?"
+  }
+ ],
  "/europe/denmark-startup-visa": [
   {
    "id": "start-up-denmark-at-a-glance",

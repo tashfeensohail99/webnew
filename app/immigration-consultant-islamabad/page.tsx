@@ -102,7 +102,10 @@ export default function IslamabadOfficePage() {
                 the documents that still need a visit are in our guide to{' '}
                 <Link href="/canada-immigration-from-pakistan/mofa-lahore" className={a}>MOFA attestation and the Lahore office</Link>. The
                 medical must be done by a doctor on <LocalSource href={LOCAL_SOURCES.panel}>IRCC’s panel list</LocalSource>, which includes
-                Islamabad.
+                Islamabad. Embassy addresses and timings:{' '}
+                <Link href="/embassies/japan-embassy-islamabad" className={a}>Japan</Link>,{' '}
+                <Link href="/embassies/uae-embassy-islamabad" className={a}>UAE</Link> and{' '}
+                <Link href="/embassies/saudi-embassy-islamabad" className={a}>Saudi Arabia</Link>.
               </>
             ),
           },
