@@ -136,7 +136,7 @@ export default function SpainVisitVisaPage() {
           rows={[
             { label: 'Passport, form, photo and CNIC copy', cells: ['The form in English or Spanish, and one recent photo on a white background'] },
             { label: 'Flights and hotel', cells: ['A return reservation, travel between countries, and a booking for the whole stay'] },
-            { label: 'NADRA family certificate', cells: ['The FRC, in English'] },
+            { label: 'NADRA family certificate', cells: [<>The <Link href="/canada-immigration-from-pakistan/nadra-frc" className={a}>FRC</Link>, in English</>] },
             { label: 'Bank statements', cells: ['The last 6 months, stamped by the bank'] },
             { label: 'Tax papers', cells: ['NTN certificate and two years of FBR returns'] },
             { label: 'If you have a job', cells: ['A letter with your job, salary and approved leave, and 3 months of payslips'] },

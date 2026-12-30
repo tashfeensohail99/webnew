@@ -123,7 +123,7 @@ export default function SwitzerlandVisitVisaPage() {
           rows={[
             { label: 'Passport, form, photo and CNIC copy', cells: ['Two empty pages, and valid for 3 months after you leave the Schengen area. Add copies of old visas and refusals'] },
             { label: 'Flights and hotel', cells: ['A return reservation, travel between countries, and a booking for the whole stay'] },
-            { label: 'NADRA family certificate', cells: ['The FRC, in English'] },
+            { label: 'NADRA family certificate', cells: [<>The <Link href="/canada-immigration-from-pakistan/nadra-frc" className={a}>FRC</Link>, in English</>] },
             { label: 'Bank statements', cells: ['The balance and movements, signed and stamped by the bank. We suggest 6 months'] },
             { label: 'Tax papers', cells: ['NTN certificate and two years of FBR returns'] },
             { label: 'If you have a job', cells: ['A letter with your job, salary and approved leave, and 3 months of payslips'] },

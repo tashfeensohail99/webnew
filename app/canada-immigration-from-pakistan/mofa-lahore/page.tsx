@@ -398,6 +398,13 @@ export default function MofaLahorePage() {
             .
           </p>
           <p>
+            A visa checklist may also ask for a family certificate. Our guide to the{' '}
+            <Link href="/canada-immigration-from-pakistan/nadra-frc" className={a}>
+              NADRA FRC
+            </Link>{' '}
+            covers its fee and types.
+          </p>
+          <p>
             Italy is different. Its embassy wants Pakistani documents to carry an apostille, as our{' '}
             <Link href="/europe/italy-visa-pakistan" className={a}>
               Italy visa guide

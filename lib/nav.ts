@@ -96,6 +96,7 @@ export const NAV: NavGroup[] = [
           { href: '/canada-immigration-from-pakistan/biometrics', label: 'Biometrics in Pakistan', status: 'live' },
           { href: '/canada-immigration-from-pakistan/pr-card-residency', label: 'Keeping your PR from Pakistan', status: 'live' },
           { href: '/canada-immigration-from-pakistan/mofa-lahore', label: 'MOFA attestation in Lahore', status: 'live' },
+          { href: '/canada-immigration-from-pakistan/nadra-frc', label: 'NADRA family certificate (FRC)', status: 'live' },
           { href: '/canada-immigration-from-pakistan/karachi', label: 'Applying from Karachi', status: 'live' },
           { href: '/canada-immigration-statistics-pakistan', label: 'Pakistan to Canada: official figures', status: 'live', blurb: 'Yearly counts from IRCC’s own tables' },
           { href: '/atlantic-immigration-program', label: 'Atlantic Immigration Program', status: 'live' },

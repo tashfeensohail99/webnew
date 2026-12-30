@@ -248,7 +248,7 @@ export default function SchengenVisaPakistanPage() {
             { label: 'Who you are', cells: ['Passport, application form, photo and a copy of your CNIC'] },
             { label: 'The journey', cells: ['A return flight reservation, and bookings for travel between countries'] },
             { label: 'Where you will stay', cells: ['A booking for the whole stay, or proof of sponsorship from your host'] },
-            { label: 'Your family', cells: ['A NADRA Family Registration Certificate in English'] },
+            { label: 'Your family', cells: [<>A <Link href="/canada-immigration-from-pakistan/nadra-frc" className={a}>NADRA Family Registration Certificate</Link> in English</>] },
             { label: 'Your money', cells: ['Six months of stamped bank statements, your NTN certificate and two years of FBR returns'] },
             { label: 'Your job', cells: ['Three months of payslips, the contract and a leave letter. Government staff need a No Objection Certificate'] },
             { label: 'Your business', cells: ['The company registration certificate'] },

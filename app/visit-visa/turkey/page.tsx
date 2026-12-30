@@ -137,7 +137,7 @@ export default function TurkeyVisitVisaPage() {
             { label: 'Passport', cells: ['Valid for 180 days from travel for one entry, 365 days for multiple entry, with old passports'] },
             { label: 'Two photos', cells: ['White background, 50 x 60 mm'] },
             { label: 'Cover letter', cells: ['One typed page: who you are, why you are going, the dates, and who pays'] },
-            { label: 'NADRA family certificate', cells: ['The FRC, or a marriage certificate if you married in the last 90 days'] },
+            { label: 'NADRA family certificate', cells: [<>The <Link href="/canada-immigration-from-pakistan/nadra-frc" className={a}>FRC</Link>, or a marriage certificate if you married in the last 90 days</>] },
             { label: 'Bank papers', cells: ['At least 3 months of stamped statements and an account maintenance certificate, no more than 30 days old'] },
             { label: 'Tax papers', cells: ['NTN and last year’s FBR return'] },
             { label: 'If you have a job', cells: ['A signed job letter and 3 months of salary slips'] },

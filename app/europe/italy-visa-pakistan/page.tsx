@@ -195,7 +195,9 @@ export default function ItalyVisaPakistanPage() {
             <li>a residence certificate and a copy of your CNIC;</li>
             <li>a return flight reservation, and bookings for travel between Schengen countries;</li>
             <li>a hotel booking, or a signed declaration from the person you will stay with;</li>
-            <li>a NADRA Family Registration Certificate in English, with an apostille;</li>
+            <li>
+              a <Link href="/canada-immigration-from-pakistan/nadra-frc" className={a}>NADRA Family Registration Certificate</Link> in English, with an apostille;
+            </li>
             <li>travel insurance covering at least €30,000;</li>
             <li>six months of bank statements, signed and stamped by the bank;</li>
             <li>your NTN certificate and FBR tax return confirmations for two years;</li>

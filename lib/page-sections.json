@@ -135,6 +135,36 @@
    "label": "What else do people ask about MOFA attestation?"
   }
  ],
+ "/canada-immigration-from-pakistan/nadra-frc": [
+  {
+   "id": "what-is-a-family-registration-certificate",
+   "label": "What is a Family Registration Certificate?"
+  },
+  {
+   "id": "which-type-of-frc-do-you-need",
+   "label": "Which type of FRC do you need?"
+  },
+  {
+   "id": "how-much-is-the-nadra-frc-fee",
+   "label": "How much is the NADRA FRC fee?"
+  },
+  {
+   "id": "what-do-you-need-for-an-frc",
+   "label": "What do you need for an FRC?"
+  },
+  {
+   "id": "how-do-you-apply-for-an-frc-online-or-at-a-nadra-centre",
+   "label": "How do you apply for an FRC, online or at a NADRA centre?"
+  },
+  {
+   "id": "which-visas-ask-for-a-nadra-frc",
+   "label": "Which visas ask for a NADRA FRC?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-nadra-frc",
+   "label": "What else do people ask about the NADRA FRC?"
+  }
+ ],
  "/canada-immigration-from-pakistan": [
   {
    "id": "two-kinds-of-route-and-why-the-difference-matters",

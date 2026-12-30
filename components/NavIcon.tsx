@@ -80,6 +80,7 @@ const BY_HREF: Record<string, NavIconName> = {
   '/canada-immigration-from-pakistan/medical-exam': 'heart',
   '/canada-immigration-from-pakistan/biometrics': 'fingerprint',
   '/canada-immigration-from-pakistan/mofa-lahore': 'doc',
+  '/canada-immigration-from-pakistan/nadra-frc': 'doc',
   '/study-visa-ratio-pakistan': 'growth',
   '/express-entry/federal-skilled-worker': 'briefcase',
   '/express-entry/canadian-experience-class': 'leaf',
