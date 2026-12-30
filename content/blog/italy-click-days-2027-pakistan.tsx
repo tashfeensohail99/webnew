@@ -221,7 +221,11 @@ export default function ItalyClickDays2027Pakistan() {
         ))}
       </ul>
       <p>
-        Pakistani documents need an apostille, and papers must be in English or translated into Italian.
+        Pakistani documents need an{' '}
+        <Link href="/canada-immigration-from-pakistan/mofa-lahore" className={a}>
+          apostille from MOFA
+        </Link>
+        , and papers must be in English or translated into Italian.
         The embassy takes applications only from people who live permanently in its district. Its{' '}
         <a href={WHERE} rel="noopener noreferrer" target="_blank" className={a}>
           where-to-apply page

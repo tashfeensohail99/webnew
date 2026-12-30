@@ -252,7 +252,11 @@ export default function NadraMarriageCertificateCanadaSpouse() {
         <Link href="/blog/mofa-online-attestation" className={a}>
           MOFA online attestation
         </Link>{' '}
-        explains how it works.
+        explains how it works, and our page on the{' '}
+        <Link href="/canada-immigration-from-pakistan/mofa-lahore" className={a}>
+          MOFA Lahore office
+        </Link>{' '}
+        has the fees and timings.
       </p>
 
       <h2>What if either of you was married before?</h2>

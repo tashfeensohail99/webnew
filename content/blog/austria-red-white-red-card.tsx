@@ -191,7 +191,11 @@ export default function AustriaRedWhiteRedCard() {
           <Link href="/blog/mofa-online-attestation" className={a}>
             MOFA’s new online attestation
           </Link>
-          .
+          , and our page on the{' '}
+          <Link href="/canada-immigration-from-pakistan/mofa-lahore" className={a}>
+            Foreign Office in Lahore
+          </Link>{' '}
+          for fees and timings.
         </li>
         <li>
           <strong>The fee</strong> for the card application is €218 (from 1 January 2026), paid in

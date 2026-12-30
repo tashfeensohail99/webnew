@@ -31,15 +31,28 @@ import { SERVICE } from '@/lib/site';
  * 8:00 to 4:00 for the Islamabad hall, so both are printed. The weekend closure on
  * that page sits under its Ramadan token times: say "weekdays only", no more.
  * Re-check monthly, with the post /blog/mofa-online-attestation.
+ *
+ * Search wording, 30 December 2026. Search Console for December: 3,101 impressions at
+ * position 9 and 7 clicks. People search "foreign office lahore", "mofa lahore timing
+ * saturday", "contact number", "helpline", "location" and "camp office", so the title,
+ * the first table and four new questions now use those words. The consular page was
+ * read again that day: hours unchanged; its Ramadan token times (Monday to Thursday
+ * 9:00 to 12:00, Friday 9:00 to 11:00, Saturday and Sunday closed) and its queries line,
+ * 051-90569524, are new on this page. Fees and the rules PDF were not re-read.
  */
 export const metadata: Metadata = {
-  title: 'MOFA Lahore Office: Timings, Phone and Address',
+  // Absolute: the brand suffix would push the words people search past what Google shows.
+  title: { absolute: 'MOFA Lahore (Foreign Office): Address, Timings, Phone Number' },
   description:
-    'MOFA Lahore office address, phone and email, official attestation and apostille fees, which documents still need a visit, and how to apply online.',
+    'MOFA Lahore, the Foreign Office camp office: 43-N, Gulberg III. Open Monday to Friday, 8:30 am to 4:30 pm. Phone numbers, attestation fees and what still needs a visit.',
   alternates: { canonical: '/canada-immigration-from-pakistan/mofa-lahore' },
 };
 
+/** The day the fees and the rules were read. */
 const CHECKED = '16 December 2026';
+/** The day the hours and contact lines were last read on MOFA's consular page. */
+const HOURS_CHECKED = '30 December 2026';
+const MAP = 'https://www.google.com/maps/search/?api=1&query=Ministry+of+Foreign+Affairs+Liaison+Office+43-N+Gulberg+III+Lahore';
 
 const SRC = {
   sop: 'https://mofa.gov.pk/storage/files/1/6a8535a9aff29.pdf',
@@ -60,6 +73,26 @@ const FAQS = [
   {
     q: 'What are the MOFA Lahore office timings?',
     a: 'Monday to Friday, 8:30 am to 4:30 pm. MOFA’s consular page gives these hours for its main office and its camp offices, and Lahore is one of them. It lists weekdays only. MOFA’s May 2026 rules give 8:00 am to 4:00 pm for the hall in Islamabad, so call 042-99268247 before you travel.',
+  },
+  {
+    q: 'Is the MOFA Lahore office open on Saturday or Sunday?',
+    a: 'MOFA lists no weekend hours. Its consular page gives Monday to Friday, 8:30 am to 4:30 pm, and its Ramadan token times show Saturday and Sunday as closed. Friday is a working day with the same hours. In Ramadan, tokens are issued from 9:00 to 11:00 on Fridays and 9:00 to 12:00 from Monday to Thursday.',
+  },
+  {
+    q: 'What is the MOFA Lahore contact number?',
+    a: 'MOFA’s attestation rules give 042-99268247 and 042-99268248 for the Lahore office, and its contact page gives 042-37824023. For questions about consular services, MOFA lists 051-90569524 in Islamabad, and a WhatsApp help desk on +92 307 1339682. The Lahore office’s email is campofficelahore@mofa.gov.pk.',
+  },
+  {
+    q: 'Is the Foreign Office in Lahore the same as MOFA?',
+    a: 'Yes. MOFA is the Ministry of Foreign Affairs, which many people call the Foreign Office. Its Lahore branch is officially the Foreign Affairs Liaison Office, also known as the MOFA camp office. It is one office, at 43-N, Gulberg III.',
+  },
+  {
+    q: 'Can I go to MOFA Lahore without an appointment?',
+    a: 'Apply online first. MOFA says apostille requests that were not submitted on its portal are not accepted, and that you should visit only after your application is approved for further processing. Since 12 October 2026 most general attestations end with a certificate by email, with no visit.',
+  },
+  {
+    q: 'How do I get MOFA attestation in Lahore?',
+    a: 'First get the document signed by its own authority, such as HEC for a degree or IBCC for a matric certificate. Then apply on MOFA’s portal, choose Lahore as your office, wait for approval and pay the challan. MOFA emails the certificate, or asks you to come to 43-N, Gulberg III.',
   },
   {
     q: 'How much is the MOFA attestation fee in Pakistan?',
@@ -94,10 +127,10 @@ export default function MofaLahorePage() {
         eyebrow="From Pakistan · Document attestation"
         title={
           <>
-            MOFA Lahore office: <span className="text-gold-300">where it is, what it charges, and when you can skip the visit</span>
+            MOFA Lahore office: <span className="text-gold-300">address, timings, contact numbers and fees</span>
           </>
         }
-        subtitle={`Address, phone and fees from the Ministry of Foreign Affairs’ own pages, read on ${CHECKED}. Where those pages disagree, we say so.`}
+        subtitle={`The Foreign Office’s camp office in Gulberg: where it is, when it opens and when you can skip the visit. From the Ministry of Foreign Affairs’ own pages. Where those pages disagree, we say so.`}
       >
         <a href={SRC.portal} rel="noopener noreferrer" target="_blank" className="btn btn-gold">
           Open MOFA’s portal <span aria-hidden="true">↗</span>
@@ -107,10 +140,10 @@ export default function MofaLahorePage() {
         </Link>
       </PageHero>
       <ShortAnswer question="Where is the MOFA office in Lahore, and do I still need to go?">
-        MOFA’s Lahore liaison office is at 43-N, Gulberg III, phone 042-99268247. Since 12 October 2026 you
-        can apply online for general attestation and apostille, and MOFA says most people no longer need
-        to visit. Powers of attorney, affidavits, divorce certificates and commercial documents are the
-        exceptions.
+        MOFA’s Lahore liaison office, often called the Foreign Office, is at 43-N, Gulberg III, phone
+        042-99268247. It opens Monday to Friday, 8:30 am to 4:30 pm. Since 12 October 2026 you can apply
+        online for general attestation and apostille, and MOFA says most people no longer need to visit.
+        Powers of attorney, affidavits, divorce certificates and commercial documents are the exceptions.
       </ShortAnswer>
       <OnThisPage path="/canada-immigration-from-pakistan/mofa-lahore" />
 
@@ -119,20 +152,27 @@ export default function MofaLahorePage() {
         <SectionHeading
           eyebrow="Address and hours"
           title="Where is the MOFA Lahore office, and when is it open?"
-          subtitle="Its full name is the Foreign Affairs Liaison Office, Lahore. Many people call it the camp office."
+          subtitle="Its full name is the Foreign Affairs Liaison Office, Lahore. People also call it the Foreign Office, the MOFA camp office or the attestation building."
         />
         <CompareTable
-          caption="Contact details for the Foreign Affairs Liaison Office in Lahore"
+          caption="Address, timings and contact numbers for the MOFA office in Lahore"
           columns={['Detail', 'What MOFA publishes']}
           rows={[
             { label: 'Address', cells: ['43-N, Gulberg III, Lahore'] },
             { label: 'Phone', cells: ['042-99268247 and 042-99268248'] },
             { label: 'Email', cells: ['campofficelahore@mofa.gov.pk'] },
-            { label: 'Opening hours', cells: ['Monday to Friday, 8:30 am to 4:30 pm, on MOFA’s consular page. Its May 2026 rules give 8:00 am to 4:00 pm for the Islamabad hall, so call before you travel'] },
+            { label: 'Timings', cells: ['Monday to Friday, 8:30 am to 4:30 pm, on MOFA’s consular page. Its May 2026 rules give 8:00 am to 4:00 pm for the Islamabad hall, so call before you travel'] },
+            { label: 'Saturday and Sunday', cells: ['No hours listed. MOFA’s Ramadan token times show both days as closed'] },
+            { label: 'Ramadan token times', cells: ['Monday to Thursday, 9:00 to 12:00. Friday, 9:00 to 11:00'] },
+            { label: 'Helpline for consular questions', cells: ['051-90569524 in Islamabad, Monday to Friday, 8:30 am to 4:30 pm'] },
             { label: 'MOFA’s WhatsApp help desk', cells: ['+92 307 1339682, run by the Consular Section'] },
           ]}
         />
         <Prose>
+          <p>
+            <Out href={MAP}>Find 43-N, Gulberg III on Google Maps</Out>. We read the hours and the contact lines
+            again on {HOURS_CHECKED}.
+          </p>
           <p>
             The address, phone and email come from MOFA’s <Out href={SRC.sop}>attestation rules of May 2026</Out>, and
             the hours from its <Out href={SRC.consular}>consular services page</Out>. Its general{' '}
@@ -383,7 +423,7 @@ export default function MofaLahorePage() {
           </p>
         </div>
         <div className="mx-auto mt-6 max-w-3xl">
-          <ReviewedBy updated={CHECKED} />
+          <ReviewedBy updated={HOURS_CHECKED} />
         </div>
       </Section>
 

@@ -349,6 +349,10 @@ export default function CredentialAssessmentPage() {
               <Link href="/blog/mofa-online-attestation" className={a}>
                 MOFA online attestation
               </Link>
+              . Fees, timings and the address are on{' '}
+              <Link href="/canada-immigration-from-pakistan/mofa-lahore" className={a}>
+                MOFA Lahore office
+              </Link>
               .
             </p>
           </Callout>

@@ -143,7 +143,9 @@ export default function KarachiPage() {
             More on each: <Link href="/canada-immigration-from-pakistan/medical-exam" className={a}>medical exam</Link>,{' '}
             <Link href="/canada-immigration-from-pakistan/police-certificate" className={a}>police certificate</Link>,{' '}
             <Link href="/blog/ielts-pte-core-celpip-pakistan" className={a}>which English test to take</Link> and{' '}
-            <Link href="/blog/mofa-online-attestation" className={a}>online attestation</Link>.
+            <Link href="/blog/mofa-online-attestation" className={a}>online attestation</Link>. MOFA’s fees and
+            the documents that still need a visit are on our page about the{' '}
+            <Link href="/canada-immigration-from-pakistan/mofa-lahore" className={a}>MOFA office in Lahore</Link>.
           </p>
         </Prose>
       </Section>

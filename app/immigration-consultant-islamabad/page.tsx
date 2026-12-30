@@ -98,7 +98,9 @@ export default function IslamabadOfficePage() {
             body: (
               <>
                 MOFA opens for consular services Monday to Friday. Its consular page says 8:30 am to 4:30 pm, and its May 2026 rules say 8 am to 4 pm for
-                the Islamabad hall. Since October 2026 MOFA says it emails the certificate, so a visit is rarely needed. The
+                the Islamabad hall. Since October 2026 MOFA says it emails the certificate, so a visit is rarely needed. Fees and
+                the documents that still need a visit are in our guide to{' '}
+                <Link href="/canada-immigration-from-pakistan/mofa-lahore" className={a}>MOFA attestation and the Lahore office</Link>. The
                 medical must be done by a doctor on <LocalSource href={LOCAL_SOURCES.panel}>IRCC’s panel list</LocalSource>, which includes
                 Islamabad.
               </>
