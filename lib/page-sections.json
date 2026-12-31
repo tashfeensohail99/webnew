@@ -571,6 +571,28 @@
    "label": "Questions about caregiver immigration"
   }
  ],
+ "/embassies/german-embassy-islamabad": [
+  {
+   "id": "which-german-office-serves-your-province",
+   "label": "Which German office serves your province?"
+  },
+  {
+   "id": "when-is-the-german-embassy-in-islamabad-open",
+   "label": "When is the German embassy in Islamabad open?"
+  },
+  {
+   "id": "when-is-the-german-consulate-in-karachi-open",
+   "label": "When is the German consulate in Karachi open?"
+  },
+  {
+   "id": "how-do-you-apply-for-a-germany-visa-at-the-embassy-or-consulate",
+   "label": "How do you apply for a Germany visa at the embassy or consulate?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-german-embassy",
+   "label": "What else do people ask about the German embassy?"
+  }
+ ],
  "/embassies/japan-embassy-islamabad": [
   {
    "id": "where-is-the-japan-embassy-in-islamabad-and-when-is-it-open",
@@ -631,6 +653,24 @@
   {
    "id": "what-else-do-people-ask-about-the-uae-embassy",
    "label": "What else do people ask about the UAE embassy?"
+  }
+ ],
+ "/embassies/us-embassy-islamabad": [
+  {
+   "id": "where-are-the-us-embassy-and-consulates-in-pakistan",
+   "label": "Where are the US embassy and consulates in Pakistan?"
+  },
+  {
+   "id": "where-do-you-go-for-a-us-visa-interview-in-pakistan",
+   "label": "Where do you go for a US visa interview in Pakistan?"
+  },
+  {
+   "id": "what-does-the-us-consulate-in-lahore-do",
+   "label": "What does the US consulate in Lahore do?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-us-embassy",
+   "label": "What else do people ask about the US embassy?"
   }
  ],
  "/europe/denmark-startup-visa": [

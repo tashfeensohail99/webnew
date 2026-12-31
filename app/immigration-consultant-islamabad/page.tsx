@@ -104,7 +104,9 @@ export default function IslamabadOfficePage() {
                 medical must be done by a doctor on <LocalSource href={LOCAL_SOURCES.panel}>IRCC’s panel list</LocalSource>, which includes
                 Islamabad. Embassy addresses and timings:{' '}
                 <Link href="/embassies/japan-embassy-islamabad" className={a}>Japan</Link>,{' '}
-                <Link href="/embassies/uae-embassy-islamabad" className={a}>UAE</Link> and{' '}
+                <Link href="/embassies/uae-embassy-islamabad" className={a}>UAE</Link>,{' '}
+                <Link href="/embassies/us-embassy-islamabad" className={a}>United States</Link>,{' '}
+                <Link href="/embassies/german-embassy-islamabad" className={a}>Germany</Link> and{' '}
                 <Link href="/embassies/saudi-embassy-islamabad" className={a}>Saudi Arabia</Link>.
               </>
             ),

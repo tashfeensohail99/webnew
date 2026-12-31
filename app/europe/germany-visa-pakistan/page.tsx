@@ -87,7 +87,7 @@ export default function GermanyVisaPage() {
           columns={['Office', 'You live in', 'How to register']}
           rows={[
             {
-              label: 'Embassy, Islamabad',
+              label: <Link href="/embassies/german-embassy-islamabad" className={a}>Embassy, Islamabad</Link>,
               cells: ['Islamabad, Punjab, Khyber Pakhtunkhwa or Azad Jammu and Kashmir', <Out key="i" href={S.bookIslamabad}>Islamabad waiting list</Out>],
             },
             { label: 'Consulate General, Karachi', cells: ['Sindh or Balochistan', <Out key="k" href={S.bookKarachi}>Karachi appointment page</Out>] },

@@ -258,7 +258,11 @@ export default function UsaVisitVisaPage() {
               Pay the fee through the <Out href={US_SRC.fees}>appointment service</Out>. Keep the receipt.
             </li>
             <li>
-              <Out href={US_SRC.appointment}>Book the interview</Out> online, in Islamabad or Karachi. The call centre cannot book it for you.
+              <Out href={US_SRC.appointment}>Book the interview</Out> online, in Islamabad or Karachi. The call centre cannot book it for you. Addresses and the shuttle rule are on our page about the{' '}
+              <Link href="/embassies/us-embassy-islamabad" className={a}>
+                US embassy in Islamabad
+              </Link>
+              .
             </li>
             <li>Check the booking site often. New dates are added, and you can move to an earlier one.</li>
             <li>
