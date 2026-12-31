@@ -118,6 +118,8 @@ export const ROUTES: Route[] = [
   // From MOFA's own pages, which contradict each other in places. Re-check monthly.
   { path: '/canada-immigration-from-pakistan/mofa-lahore', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
   { path: '/canada-immigration-from-pakistan/nadra-frc', reviewed: '2026-12-30', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/canada-immigration-from-pakistan/ibcc-attestation', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/canada-immigration-from-pakistan/hec-degree-attestation', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
   { path: '/embassies/japan-embassy-islamabad', reviewed: '2026-12-30', priority: 0.7, changeFrequency: 'monthly', dataPage: true },
   { path: '/embassies/uae-embassy-islamabad', reviewed: '2026-12-30', priority: 0.7, changeFrequency: 'monthly', dataPage: true },
   { path: '/embassies/saudi-embassy-islamabad', reviewed: '2026-12-30', priority: 0.7, changeFrequency: 'monthly', dataPage: true },

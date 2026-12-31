@@ -79,6 +79,62 @@
    "label": "Questions about business immigration"
   }
  ],
+ "/canada-immigration-from-pakistan/hec-degree-attestation": [
+  {
+   "id": "how-does-hec-degree-attestation-work-now",
+   "label": "How does HEC degree attestation work now?"
+  },
+  {
+   "id": "how-much-is-the-hec-degree-attestation-fee",
+   "label": "How much is the HEC degree attestation fee?"
+  },
+  {
+   "id": "how-do-you-apply-for-hec-attestation-online",
+   "label": "How do you apply for HEC attestation online?"
+  },
+  {
+   "id": "what-will-hec-not-attest",
+   "label": "What will HEC not attest?"
+  },
+  {
+   "id": "where-does-hec-fit-with-ibcc-and-mofa",
+   "label": "Where does HEC fit with IBCC and MOFA?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-hec-attestation",
+   "label": "What else do people ask about HEC attestation?"
+  }
+ ],
+ "/canada-immigration-from-pakistan/ibcc-attestation": [
+  {
+   "id": "where-are-the-ibcc-offices-in-lahore-islamabad-and-karachi",
+   "label": "Where are the IBCC offices in Lahore, Islamabad and Karachi?"
+  },
+  {
+   "id": "which-documents-does-ibcc-attest",
+   "label": "Which documents does IBCC attest?"
+  },
+  {
+   "id": "how-much-is-the-ibcc-attestation-fee",
+   "label": "How much is the IBCC attestation fee?"
+  },
+  {
+   "id": "how-do-you-apply-for-ibcc-attestation",
+   "label": "How do you apply for IBCC attestation?"
+  },
+  {
+   "id": "which-documents-are-required-for-ibcc-attestation",
+   "label": "Which documents are required for IBCC attestation?"
+  },
+  {
+   "id": "what-comes-after-ibcc-attestation-for-a-visa-or-study-abroad",
+   "label": "What comes after IBCC attestation for a visa or study abroad?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-ibcc",
+   "label": "What else do people ask about IBCC?"
+  }
+ ],
  "/canada-immigration-from-pakistan/karachi": [
   {
    "id": "where-is-the-canada-visa-application-centre-in-karachi",

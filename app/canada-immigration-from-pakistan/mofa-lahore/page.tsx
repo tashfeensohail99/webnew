@@ -305,8 +305,8 @@ export default function MofaLahorePage() {
           caption="What MOFA needs on each document before it will attest it"
           columns={['Document', 'What MOFA wants first']}
           rows={[
-            { label: 'University degree', cells: ['Attestation by HEC'] },
-            { label: 'Matric or intermediate certificate', cells: ['Attestation by IBCC'] },
+            { label: 'University degree', cells: [<Link key="h" href="/canada-immigration-from-pakistan/hec-degree-attestation" className={a}>Attestation by HEC</Link>] },
+            { label: 'Matric or intermediate certificate', cells: [<Link key="i" href="/canada-immigration-from-pakistan/ibcc-attestation" className={a}>Attestation by IBCC</Link>] },
             { label: 'Technical or trade certificate', cells: ['The technical board, then NAVTTC'] },
             {
               label: 'Nikah Nama',

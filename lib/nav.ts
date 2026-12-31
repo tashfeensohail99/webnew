@@ -97,6 +97,8 @@ export const NAV: NavGroup[] = [
           { href: '/canada-immigration-from-pakistan/pr-card-residency', label: 'Keeping your PR from Pakistan', status: 'live' },
           { href: '/canada-immigration-from-pakistan/mofa-lahore', label: 'MOFA attestation in Lahore', status: 'live' },
           { href: '/canada-immigration-from-pakistan/nadra-frc', label: 'NADRA family certificate (FRC)', status: 'live' },
+          { href: '/canada-immigration-from-pakistan/ibcc-attestation', label: 'IBCC offices and attestation', status: 'live' },
+          { href: '/canada-immigration-from-pakistan/hec-degree-attestation', label: 'HEC degree attestation', status: 'live' },
           { href: '/embassies/japan-embassy-islamabad', label: 'Japan embassy, Islamabad', status: 'live' },
           { href: '/embassies/uae-embassy-islamabad', label: 'UAE embassy, Islamabad', status: 'live' },
           { href: '/embassies/saudi-embassy-islamabad', label: 'Saudi embassy, Islamabad', status: 'live' },

@@ -81,6 +81,8 @@ const BY_HREF: Record<string, NavIconName> = {
   '/canada-immigration-from-pakistan/biometrics': 'fingerprint',
   '/canada-immigration-from-pakistan/mofa-lahore': 'doc',
   '/canada-immigration-from-pakistan/nadra-frc': 'doc',
+  '/canada-immigration-from-pakistan/ibcc-attestation': 'doc',
+  '/canada-immigration-from-pakistan/hec-degree-attestation': 'doc',
   '/embassies/japan-embassy-islamabad': 'doc',
   '/embassies/uae-embassy-islamabad': 'doc',
   '/embassies/saudi-embassy-islamabad': 'doc',

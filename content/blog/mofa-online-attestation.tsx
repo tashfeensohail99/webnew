@@ -87,7 +87,11 @@ export default function MofaOnlineAttestation() {
       </p>
       <ul>
         <li>
-          <strong>University degrees</strong> need HEC authentication first. For a Canadian Express
+          <strong>University degrees</strong> need{' '}
+          <Link href="/canada-immigration-from-pakistan/hec-degree-attestation" className="font-semibold">
+            HEC attestation
+          </Link>{' '}
+          first. For a Canadian Express
           Entry credential assessment, most designated organisations work from HEC attestation rather
           than MOFA: see{' '}
           <Link href="/express-entry/credential-assessment" className="font-semibold">
@@ -96,7 +100,10 @@ export default function MofaOnlineAttestation() {
           .
         </li>
         <li>
-          <strong>School and board certificates</strong> (matric, intermediate) need IBCC authentication
+          <strong>School and board certificates</strong> (matric, intermediate) need{' '}
+          <Link href="/canada-immigration-from-pakistan/ibcc-attestation" className="font-semibold">
+            IBCC attestation
+          </Link>{' '}
           first — and IBCC in turn wants the board’s verification before you apply to it.
         </li>
         <li>
