@@ -231,7 +231,7 @@ export default function LmiaExemptWorkPermitCodes() {
         is the general significant-benefit code, also under 205(a). IRCC describes it as flexibility
         for unique or exceptional situations, and tells officers not to use it for convenience. The
         benefit to Canada has to be clear and documented. Our post on the{' '}
-        <Link href="/blog/c10-visa-canada" className={a}>
+        <Link href="/work-permit-canada/c10" className={a}>
           C10 visa
         </Link>{' '}
         compares it with C11.

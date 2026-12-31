@@ -26,6 +26,7 @@ export const ROUTES: Route[] = [
   // Money pages. Ordered by what the business actually sells.
   { path: '/work-permit-canada', reviewed: '2026-10-23', priority: 0.9, changeFrequency: 'monthly' },
   // C11 spokes — the two questions the hub raises and cannot answer in full.
+  { path: '/work-permit-canada/c10', reviewed: '2026-12-16', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/work-permit-canada/business-plan', reviewed: '2026-10-23', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/work-permit-canada/refusals', reviewed: '2026-10-23', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/canada-visa-refused', reviewed: '2026-07-17', priority: 0.9, changeFrequency: 'monthly' },

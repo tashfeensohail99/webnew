@@ -136,6 +136,7 @@ export const NAV: NavGroup[] = [
         heading: 'Without a Canadian employer',
         items: [
           { href: '/work-permit-canada', label: 'C11 work permit', status: 'live', blurb: 'Run your own business — no job offer or LMIA' },
+          { href: '/work-permit-canada/c10', label: 'C10 work permit', status: 'live', blurb: 'A job that brings a significant benefit to Canada' },
           { href: '/work-permit-canada/business-plan', label: 'C11 business plan', status: 'live' },
           { href: '/work-permit-canada/refusals', label: 'C11 refusals', status: 'live' },
           { href: '/work-permits/lmia-exempt', label: 'LMIA-exempt work permits', status: 'live' },

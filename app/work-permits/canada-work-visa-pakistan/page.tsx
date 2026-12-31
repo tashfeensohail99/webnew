@@ -17,7 +17,7 @@ import { SERVICE } from '@/lib/site';
  * Written for the words people type ("canada work visa price in pakistan", "jobs in
  * canada for pakistani", "free work visa"). It introduces the routes and hands over:
  * /work-permits explains open and employer-specific permits, /work-permits/lmia the
- * LMIA, /work-permit-canada C11 and /blog/c10-visa-canada C10.
+ * LMIA, /work-permit-canada C11 and /work-permit-canada/c10 C10.
  *
  * Fees come from lib/official-fees.ts and the waiting time live from IRCC's file.
  * Job Bank's page for foreign candidates (modified 1 December 2026) was read on 28
@@ -177,7 +177,7 @@ export default async function CanadaWorkVisaPage() {
             {
               label: 'Your job would clearly benefit Canada',
               cells: [
-                <Link key="c10" href="/blog/c10-visa-canada" className={a}>
+                <Link key="c10" href="/work-permit-canada/c10" className={a}>
                   C10 work permit
                 </Link>,
                 'Yes, but no LMIA',

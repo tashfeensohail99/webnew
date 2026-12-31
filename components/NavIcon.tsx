@@ -178,6 +178,7 @@ const BY_HREF: Record<string, NavIconName> = {
   '/fees': 'receipt',
   '/updates': 'play',
   '/blog': 'pen',
+  '/work-permit-canada/c10': 'doc',
   '/work-permit-canada/business-plan': 'doc',
   '/work-permit-canada/refusals': 'alert',
   '/no-guarantee-policy': 'shield',

@@ -416,7 +416,7 @@ export default function BusinessImmigrationPage() {
           </p>
           <p>
             If you would work for a Canadian employer and not own the business, one code to look at is the{' '}
-            <Link href="/blog/c10-visa-canada" className="font-semibold text-accent-500 link-underline">
+            <Link href="/work-permit-canada/c10" className="font-semibold text-accent-500 link-underline">
               C10 work permit
             </Link>
             .

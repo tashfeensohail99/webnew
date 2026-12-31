@@ -20,6 +20,8 @@ const LEGACY_REDIRECTS = [
   ['/what-is-c11-entrepreneur-work-permit', '/work-permit-canada'],
   ['/the-canadian-c11-work-permit-everything-you-need-to-know', '/work-permit-canada'],
   ['/what-is-judicial-review', '/refusals/judicial-review'],
+  // The C10 article became the C10 service page on 1 January 2027.
+  ['/blog/c10-visa-canada', '/work-permit-canada/c10'],
   ['/reasons-behind-visa-rejection', '/canada-visa-refused'],
   ['/canada-immigration', '/'],
   ['/canadian-programs', '/'],

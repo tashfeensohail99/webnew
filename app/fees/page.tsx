@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 const FEE_ROWS: [string, number, string][] = [
   ['Visit visa (Canada, UK or USA)', 1000, '/canada-visit-visa'],
   ['Judicial review (Canada refusal)', 2000, '/refusals/judicial-review'],
-  ['C10 work permit (Canada)', 10000, '/blog/c10-visa-canada'],
+  ['C10 work permit (Canada)', 10000, '/work-permit-canada/c10'],
   ['C11 work permit (Canada, own business)', 20000, '/work-permit-canada'],
 ];
 const fee = (n: number) => `CAD ${n.toLocaleString('en-US')}`;

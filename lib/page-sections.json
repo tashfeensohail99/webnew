@@ -2923,6 +2923,44 @@
    "label": "Questions families ask about the super visa"
   }
  ],
+ "/work-permit-canada/c10": [
+  {
+   "id": "what-is-the-c10-work-permit-in-canada",
+   "label": "What is the C10 work permit in Canada?"
+  },
+  {
+   "id": "what-are-the-c10-work-permit-requirements",
+   "label": "What are the C10 work permit requirements?"
+  },
+  {
+   "id": "what-counts-as-a-significant-benefit-to-canada",
+   "label": "What counts as a significant benefit to Canada?"
+  },
+  {
+   "id": "what-evidence-should-a-c10-application-include",
+   "label": "What evidence should a C10 application include?"
+  },
+  {
+   "id": "what-is-the-difference-between-c10-and-c11",
+   "label": "What is the difference between C10 and C11?"
+  },
+  {
+   "id": "how-much-does-a-c10-work-permit-cost-and-how-long-does-it-take",
+   "label": "How much does a C10 work permit cost, and how long does it take?"
+  },
+  {
+   "id": "how-do-you-apply-for-a-c10-work-permit-from-pakistan",
+   "label": "How do you apply for a C10 work permit from Pakistan?"
+  },
+  {
+   "id": "why-is-a-c10-work-permit-refused",
+   "label": "Why is a C10 work permit refused?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-c10-work-permit",
+   "label": "What else do people ask about the C10 work permit?"
+  }
+ ],
  "/work-permit-canada": [
   {
    "id": "what-the-c11-is-in-irccs-own-terms",

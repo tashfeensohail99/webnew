@@ -227,7 +227,7 @@ export default function C11RefusalsPage() {
           </p>
           <p>
             So the employer usually has to help fix a C10 refusal. Our{' '}
-            <Link href="/blog/c10-visa-canada" className="font-semibold text-accent-500 link-underline">
+            <Link href="/work-permit-canada/c10" className="font-semibold text-accent-500 link-underline">
               C10 work permit guide
             </Link>{' '}
             lists what officers check. If you own the business, the right code may be{' '}

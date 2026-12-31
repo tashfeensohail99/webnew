@@ -453,7 +453,7 @@ export default function WorkPermitPage() {
                   overview of Canadian work permits
                 </Link>
                 . If a Canadian employer wants you for a job that brings a clear benefit, read{' '}
-                <Link href="/blog/c10-visa-canada" className="font-semibold text-accent-500 link-underline">
+                <Link href="/work-permit-canada/c10" className="font-semibold text-accent-500 link-underline">
                   how C10 differs from C11
                 </Link>
                 .
