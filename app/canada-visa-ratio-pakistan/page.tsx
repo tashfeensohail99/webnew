@@ -17,11 +17,21 @@ import { SERVICE } from '@/lib/site';
  * own, from its brief to the House of Commons immigration committee of 24 March 2022.
  * The 59% refusal rate for new study permits in 2025 (all countries) is from its brief of
  * 22 April 2026. We found no later rate for Pakistan alone, and say so.
+ *
+ * Batch 57 (31 December 2026): headings and first sentences use the words people search
+ * ("visit visa ratio", "success rate"), and the all-country visitor visa refusal rates
+ * (39%, 54%, 51%) and early 2026 approval rates were added from IRCC's brief of 4 May
+ * 2026. Those cover every nationality. IRCC still gives no visit visa rate for Pakistan,
+ * so never print one. Look for a newer brief when the monthly counts are refreshed.
+ *
+ * 1 January 2027: this page used to say IRCC gives no work permit rate by country. It gave
+ * one: its evaluation of the International Mobility Program (July 2024) has a 47% refusal
+ * rate for new applications from Pakistani citizens, 2014 to 2022. It is old, covers only
+ * permits that need no LMIA, and used a proxy to pick out the refusals. Say all that with it.
  */
 export const metadata: Metadata = {
-  title: 'Canada Visa Ratio for Pakistan: 2026 Figures',
-  description:
-    'Canada’s visa ratio for Pakistanis from IRCC’s own counts: the share approved each year since 2023, visit visas approved, and student visa approval rates.',
+  title: { absolute: 'Canada Visa Ratio from Pakistan 2026: Visit and Student' },
+  description: `Canada visa ratio from Pakistan, from IRCC’s own counts: ${shareOf('Pakistan', LATEST)}% approved from ${SO_FAR}, visit visas approved, and the student visa success rate.`,
   alternates: { canonical: '/canada-visa-ratio-pakistan' },
 };
 
@@ -29,6 +39,10 @@ const COMMITTEE_2022 =
   'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/committees/cimm-mar-24-2022/student-approval-rates.html';
 const COMMITTEE_2026 =
   'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/committees/cimm-apr-22-2026/international-students.html';
+const COMMITTEE_VISITORS =
+  'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/committees/cimm-may-04-2026/management-expired-cancelled-visas.html';
+const IMP_STUDY =
+  'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/reports-statistics/evaluations/evaluation-international-mobility-program.html';
 const a = 'font-semibold text-accent-500 link-underline';
 const Out = ({ href, children }: { href: string; children: ReactNode }) => (
   <a href={href} rel="noopener noreferrer" target="_blank" className={a}>
@@ -50,19 +64,20 @@ export default function VisaRatioPage() {
   const prev = YEARS[i - 1];
   const rank = ranked.findIndex((r) => r.name === 'Pakistan') + 1;
   const yearList = YEARS.map((y) => `${shareOf('Pakistan', y)}% in ${y}`);
+  const months = recentPakistan.map(([, p, ok]) => Math.round((100 * ok) / p));
 
   const faqs = [
     {
-      q: 'What is the Canada visit visa ratio for Pakistan in 2026?',
-      a: `IRCC does not publish a rate for visit visas alone by country. It does say it approved ${n(pk.v[i])} visitor visas for Pakistanis from ${SO_FAR}, against ${n(pk.v[i - 1])} in all of ${prev}. Across visits, study, work and extensions together, ${now}% of decided applications were approved.`,
+      q: 'What is the Canada visit visa success rate from Pakistan in 2026?',
+      a: `There is no official one. IRCC does not publish a rate for visit visas alone by country. It does say it approved ${n(pk.v[i])} visitor visas for Pakistanis from ${SO_FAR}, against ${n(pk.v[i - 1])} in all of ${prev}. Across visits, study, work and extensions together, ${now}% of decided applications were approved.`,
     },
     {
-      q: 'What is the Canada student visa ratio for Pakistan?',
-      a: `The last rates IRCC gave for Pakistan alone were 29% in 2019, 33% in 2020 and 37% in 2021, for new study permits by country of residence. We found no newer official rate for Pakistan. In 2025 IRCC refused 59% of new study permit applications from all countries together.`,
+      q: 'Is there a 2026 Canada student visa success rate for Pakistan?',
+      a: `Not for Pakistan alone. The last yearly rates IRCC gave for Pakistan were 29% in 2019, 33% in 2020 and 37% in 2021, for new study permits by country of residence. In 2025 IRCC refused 59% of new study permit applications from all countries together.`,
     },
     {
       q: 'What is the Canada work visa ratio for Pakistan?',
-      a: 'IRCC does not publish an approval rate for work permits by country. Work permits are part of the combined figures on this page, and cannot be separated from them.',
+      a: 'There is no current official one. An IRCC study from July 2024 looked at 2014 to 2022. It found that 47% of new work permit applications from Pakistanis were refused, against about 13% for all nationalities. It covers only permits that need no labour market test (LMIA). Many Pakistani cases were humanitarian, and IRCC had to estimate which refusals to count. The monthly figures on this page do not show work permits separately.',
     },
     {
       q: 'Why is Pakistan’s ratio lower than other countries’?',
@@ -98,17 +113,22 @@ export default function VisaRatioPage() {
       </PageHero>
       <ShortAnswer question="What is Canada's visa ratio for Pakistan in 2026?">
         Canada approved {now}% of the temporary applications it decided for Pakistanis from {SO_FAR}: {n(pk.a[i])} out of {n(pk.p[i])}. That
-        covers visits, study, work and extensions together. It was {shareOf('Pakistan', prev)}% in {prev}. We worked out the percentages from
-        IRCC’s monthly counts; IRCC publishes the counts, not a ratio.
+        covers visits, study, work and extensions together. It was {shareOf('Pakistan', prev)}% in {prev}. There is no official ratio for visit
+        visas alone. We worked out the percentages from IRCC’s monthly counts.
       </ShortAnswer>
       <OnThisPage path="/canada-visa-ratio-pakistan" />
 
       <Section tone="paper">
         <SectionHeading
           eyebrow="Year by year"
-          title="What share of Pakistani applications does Canada approve?"
+          id="what-share-of-pakistani-applications-does-canada-approve"
+          title="What is the Canada visa success rate for Pakistanis?"
           subtitle="Visitor visas, study permits, work permits and extensions, counted together."
         />
+        <p className="mt-8 max-w-3xl text-ink-600 text-pretty">
+          The Canada visa success rate for Pakistanis was {now}% from {SO_FAR}: {n(pk.a[i])} applications approved out of {n(pk.p[i])} decided. The approval rate
+          for all countries together was {shareOf(ALL, LATEST)}%.
+        </p>
         <div className="mt-10 max-w-3xl">
           <TimeBars
             caption="Share of applications from Pakistanis approved, by year"
@@ -131,7 +151,7 @@ export default function VisaRatioPage() {
           </p>
           <p>
             Two cautions. “Decided” means finalized, which also counts applications people withdrew, so the rest were not all refusals. And the figures
-            include extensions by people already in Canada, so someone applying from Pakistan for the first time may face a lower share. The full list is in our{' '}
+            include extensions by people already in Canada, which are approved more often. So the share among first-time applicants from Pakistan may be lower. The full list is in our{' '}
             <Link href="/tools/visa-approval-rates" className={a}>
               approval rates by country
             </Link>{' '}
@@ -143,9 +163,14 @@ export default function VisaRatioPage() {
       <Section tone="alt">
         <SectionHeading
           eyebrow="Month by month"
-          title="Is the ratio going up or down?"
+          id="is-the-ratio-going-up-or-down"
+          title="Is Canada’s approval rate for Pakistanis going up or down?"
           subtitle="The last twelve months IRCC has published."
         />
+        <p className="mt-8 max-w-3xl text-ink-600 text-pretty">
+          Canada’s approval rate for Pakistanis {now! >= shareOf('Pakistan', prev)! ? 'has gone up' : 'has gone down'}: it was {yearList[i - 2]}, {yearList[i - 1]} and{' '}
+          {now}% from {SO_FAR}. Over the last twelve months it moved between {Math.min(...months)}% and {Math.max(...months)}%.
+        </p>
         <div className="mt-10 max-w-3xl">
           <TimeBars
             caption="Share of applications from Pakistanis approved, last twelve months"
@@ -162,7 +187,15 @@ export default function VisaRatioPage() {
       </Section>
 
       <Section tone="paper">
-        <SectionHeading eyebrow="Visit visas" title="How many visit visas does Canada approve for Pakistanis?" />
+        <SectionHeading
+          eyebrow="Visit visas"
+          id="how-many-visit-visas-does-canada-approve-for-pakistanis"
+          title="What is the Canada visit visa ratio from Pakistan?"
+        />
+        <p className="mt-8 max-w-3xl text-ink-600 text-pretty">
+          There is no official Canada visit visa ratio from Pakistan, because Canada publishes the visit visas it approves for Pakistanis but not the ones it
+          refuses. It approved {n(pk.v[i])} from {SO_FAR}, against {n(pk.v[i - 1])} in all of {prev}.
+        </p>
         <NumberTable
           caption="Visitor visas approved for Pakistanis, by year"
           columns={['Year', 'Visitor visas approved']}
@@ -171,7 +204,15 @@ export default function VisaRatioPage() {
         <Prose>
           <p>
             These are approvals only. IRCC does not publish how many visit visa applications it decided for each country, so a visit visa ratio cannot
-            be worked out. Be careful with anyone who quotes you one.
+            be worked out. Be careful with anyone who quotes you one. For the UK, USA, Europe and Australia, see the{' '}
+            <Link href="/visit-visa-ratio-pakistan" className={a}>
+              visit visa ratio by country
+            </Link>
+            .
+          </p>
+          <p>
+            IRCC does give a rate for <strong>all countries together</strong>. It <Out href={COMMITTEE_VISITORS}>refused 51%</Out> of visitor visa applications in
+            2025, 54% in 2024 and 39% in 2023. In January and February 2026 it approved 54%. Pakistan’s own rate may be higher or lower.
           </p>
           <p>
             What an officer looks for is in our{' '}
@@ -190,9 +231,14 @@ export default function VisaRatioPage() {
       <Section tone="alt">
         <SectionHeading
           eyebrow="Student visas"
-          title="What is the Canada study visa ratio for Pakistani students?"
+          id="what-is-the-canada-study-visa-ratio-for-pakistani-students"
+          title="What is the Canada student visa ratio for Pakistani students?"
           subtitle="IRCC’s own approval rates for new study permits, by country of residence."
         />
+        <p className="mt-8 max-w-3xl text-ink-600 text-pretty">
+          The last full-year Canada student visa ratio that IRCC has given for Pakistan is 37%, for 2021. It approved 2,123 new study permits and refused 3,619
+          that year. No newer official study visa ratio exists for Pakistan alone, as far as we could find.
+        </p>
         <NumberTable
           caption="New study permit applications from residents of Pakistan, 2019 to 2021"
           columns={['Year', 'Approved', 'Refused', 'Pakistan', 'All countries']}
@@ -200,9 +246,9 @@ export default function VisaRatioPage() {
         />
         <Prose>
           <p>
-            These come from <Out href={COMMITTEE_2022}>IRCC’s brief to Parliament</Out> of 24 March 2022. We found no later official rate for Pakistan
-            alone. For all countries, IRCC said in <Out href={COMMITTEE_2026}>April 2026</Out> that it refused 59% of new study permit applications in
-            2025, up from 52% in 2024.
+            These come from <Out href={COMMITTEE_2022}>IRCC’s brief to Parliament</Out> of 24 March 2022, which also gives 26% for January 2022 alone. For
+            all countries, IRCC said in <Out href={COMMITTEE_2026}>April 2026</Out> that it refused 59% of new study permit applications in 2025, up from 52%
+            in 2024. In January and February 2026 it <Out href={COMMITTEE_VISITORS}>approved 38%</Out>.
           </p>
           <p>
             Fewer Pakistanis now get a study decision at all. IRCC finalized {n(pk.s[0])} of their new study permit applications in {YEARS[0]},{' '}
@@ -225,6 +271,7 @@ export default function VisaRatioPage() {
       <Section tone="paper">
         <SectionHeading eyebrow="What you can do" title="How do you avoid ending up on the wrong side of the ratio?" />
         <Prose>
+          <p>You cannot change the Canada visa ratio from Pakistan, but you can remove the doubts in your own file before an officer reads it.</p>
           <ul>
             <li>Make the purpose of the trip specific, and have every document agree with it.</li>
             <li>
@@ -266,6 +313,12 @@ export default function VisaRatioPage() {
             <li>
               IRCC, <Out href={COMMITTEE_2026}>International students</Out>, brief to the immigration committee (22 April 2026)
             </li>
+            <li>
+              IRCC, <Out href={COMMITTEE_VISITORS}>Management of expired and cancelled visas</Out>, brief to the same committee (4 May 2026)
+            </li>
+            <li>
+              IRCC, <Out href={IMP_STUDY}>Evaluation of the International Mobility Program</Out> (July 2024), for the work permit refusal rate from 2014 to 2022
+            </li>
           </ul>
           <p>
             For how many Pakistanis move to Canada each year, see the{' '}
@@ -283,7 +336,7 @@ export default function VisaRatioPage() {
           <FAQ items={faqs} />
         </div>
         <div className="mx-auto mt-10 max-w-3xl">
-          <ReviewedBy updated="16 December 2026" />
+          <ReviewedBy updated="1 January 2027" />
         </div>
       </Section>
 

@@ -30,6 +30,12 @@ import { SERVICE } from '@/lib/site';
  * fees, from lib/official-fees.ts. Source: IRCC's extend-study-permit pages (main
  * page dated 2026-09-17 with the 1 December 2026 restoration fee; the three
  * sub-pages dated 2024-08-09) and guide 5552, all read on 16 December 2026. Re-check monthly.
+ *
+ * The time: IRCC's page and its processing times tool ("Study permit extension in Canada",
+ * "If you apply today") both show 6 weeks, from flpt-by-week-en.json, key current-flpt/SP-EXT,
+ * updated 12 December 2026 and re-read 1 January 2027. It is a forward estimate. The 54 days
+ * under study_extension in data-ptime-non-country-en.json is an older field that neither
+ * page shows any more: do not use it.
  */
 export const metadata: Metadata = {
   title: 'Study Permit Extension Canada: Time, Fee, Steps',
@@ -124,7 +130,7 @@ const FAQS = [
   },
   {
     q: 'How long does a study permit extension take?',
-    a: 'IRCC’s page showed 6 weeks when we checked on 16 December 2026. It changes often and is not a promise, so look at IRCC’s page again before you plan anything. If you applied before your permit expired and stay in Canada, you can keep studying under the same conditions while you wait.',
+    a: 'IRCC’s estimate was 6 weeks for someone who applies now, updated 12 December 2026. IRCC updates the figure every week and it is not a promise, so look again before you plan anything. If you applied before your permit expired and stay in Canada, you can keep studying under the same conditions while you wait.',
   },
   {
     q: 'How much does it cost to extend a study permit?',
@@ -166,7 +172,7 @@ export default function StudyPermitExtensionPage() {
       </PageHero>
       <ShortAnswer question="How do I extend my study permit in Canada?">
         Apply online to IRCC from inside Canada at least 30 days before your permit expires. The fee is
-        C$150, and IRCC’s processing time was 6 weeks on 16 December 2026. If you apply in time and stay
+        C$150, and IRCC’s estimate was 6 weeks on 12 December 2026. If you apply in time and stay
         in Canada, you can keep studying under the same conditions until IRCC decides.
       </ShortAnswer>
       <OnThisPage path="/study-in-canada/study-permit-extension" />
@@ -182,7 +188,7 @@ export default function StudyPermitExtensionPage() {
           caption="IRCC’s processing time, fees and deadlines for extending a study permit"
           columns={['What you want to know', 'IRCC’s answer']}
           rows={[
-            { label: 'Processing time', cells: [<strong key="t" className="text-ink-900">{TIME.studyExtension}</strong>] },
+            { label: 'Processing time', cells: [<span key="t"><strong className="text-ink-900">{TIME.studyExtension}</strong> if you apply now, updated 12 December 2026</span>] },
             { label: 'Extension fee', cells: [<strong key="f" className="text-ink-900">{cad(FEE.studyPermit)}</strong>] },
             { label: 'When to apply', cells: ['At least 30 days before the permit expires'] },
             { label: 'If the permit has already expired', cells: [`C$${FEE.restoreStudent.toFixed(2)}, which restores your status and pays for a new permit`] },
@@ -191,7 +197,7 @@ export default function StudyPermitExtensionPage() {
         />
         <Prose>
           <p>
-            Times move, so look at <Out href={`${IRCC_EXTEND}.html`}>IRCC’s page</Out> again on the day you apply.
+            IRCC updates the time every week, so look at <Out href={`${IRCC_EXTEND}.html`}>its page</Out> again on the day you apply.
             Check your passport first: a permit cannot be extended past the date your passport expires.
           </p>
         </Prose>
@@ -609,7 +615,7 @@ export default function StudyPermitExtensionPage() {
           <FAQ items={FAQS} />
         </div>
         <div className="mx-auto mt-10 max-w-3xl">
-          <ReviewedBy updated="16 December 2026" />
+          <ReviewedBy updated="1 January 2027" />
         </div>
       </Section>
 

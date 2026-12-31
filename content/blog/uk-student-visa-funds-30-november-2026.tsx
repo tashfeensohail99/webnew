@@ -17,6 +17,7 @@ import Link from 'next/link';
  * the rupee rate, and not to rush an incomplete application to beat the date.
  * No visa fee or Immigration Health Surcharge is printed. After 30 November,
  * check that GOV.UK's Money page shows £1,570 and £1,203, and move `updated`.
+ * Checked on 1 January 2027: it does, and so does ST 12.3.
  */
 const a = 'font-semibold';
 
@@ -137,12 +138,11 @@ export default function UkStudentVisaFunds30November2026() {
         of it, in Greater London.
       </p>
       <p>
-        On 18 November 2026, GOV.UK’s{' '}
+        GOV.UK’s{' '}
         <a href={MONEY} rel="noopener noreferrer" target="_blank" className={a}>
           Money you need page
         </a>{' '}
-        still showed the old amounts. The memorandum explains that guidance is updated only when a rules
-        change takes effect.
+        showed the new amounts when we checked again on 1 January 2027.
       </p>
 
       <h2>Which amount applies to your application?</h2>
@@ -231,6 +231,13 @@ export default function UkStudentVisaFunds30November2026() {
         <li>Hold that total, with a margin, for 28 days in a row, then get a statement that covers all 28 days.</li>
         <li>Pay the visa fee within 31 days of that statement’s date, and keep the money in place until the decision.</li>
       </ol>
+      <p>
+        To see how many applications from Pakistan are approved, by year and by quarter, read our page on the{' '}
+        <Link href="/study-visa-ratio-pakistan/uk" className={a}>
+          UK study visa ratio for Pakistan
+        </Link>
+        .
+      </p>
       <p>
         If your course ends in 2027 or later, see how{' '}
         <Link href="/blog/uk-graduate-visa-18-months-2027" className={a}>

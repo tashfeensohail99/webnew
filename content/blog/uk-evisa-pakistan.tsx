@@ -17,8 +17,12 @@ import Link from 'next/link';
  * share code lasts, how long an eVisa takes to appear, UKVI's target for fixing errors, the
  * visitor decision time and the fee for a form for accompanying an eVisa. GOV.UK gives two
  * periods for using an expired BRP (24 months on the BRP and eVisa pages, 18 months on the
- * right-to-work and right-to-rent pages); the post prints only the 31 December 2026 end
- * date, which both readings meet.
+ * right-to-work and right-to-rent pages); both ended by 31 December 2026.
+ *
+ * Changed on 1 January 2027: the BRP row and section, because GOV.UK's BRP page now says an
+ * expired BRP cannot be used to extend a stay or as proof; the settlement line, because HC
+ * 791 (10 December 2026) made the 10-year rule law from 27 January 2027; and a link to the
+ * UK visa tracking page.
  *
  * Our own suggestions, not GOV.UK's: use a phone number and email you will keep; check the
  * eVisa as soon as you can see it; book the ticket in exactly the name on the linked
@@ -54,7 +58,7 @@ const TASKS: [string, string, string, string][] = [
   ['Prove your right to work or rent', 'Give the employer or landlord a share code and your date of birth.', 'Prove your right to work', RTW],
   ['Your eVisa shows wrong details', 'Report an error online. A new name, passport, phone, email or photo is an account update instead.', 'Report an error with your eVisa', ERROR],
   ['An old sticker in an expired passport', 'Carry both passports, or use your eVisa with the new passport added.', 'Replace a physical visa', REPLACE],
-  ['You still hold a BRP', 'It has expired, but may still work for signing in, creating an account or extending, until 31 December 2026 at the latest.', 'Biometric residence permits', BRP],
+  ['You still hold a BRP', 'It has expired. It no longer proves your status, but its number may still open your UKVI account.', 'Biometric residence permits', BRP],
 ];
 
 export default function UkEvisaPakistan() {
@@ -154,7 +158,11 @@ export default function UkEvisaPakistan() {
 
       <h2>How do you set up your UKVI account?</h2>
       <p>
-        Your decision email or letter tells you what to do next. If you used the UK Immigration: ID Check
+        Your decision email or letter tells you what to do next. Still waiting for it? Our page on{' '}
+        <Link href="/uk/visa-tracking-pakistan" className={a}>
+          UK visa tracking from Pakistan
+        </Link>{' '}
+        shows how to count the days. If you used the UK Immigration: ID Check
         app or made an account when applying, you already have one. Sign in to it; GOV.UK says not to
         create a second.
       </p>
@@ -296,13 +304,14 @@ export default function UkEvisaPakistan() {
         says all BRPs have now expired and have been replaced by eVisas.
       </p>
       <p>
-        An expired BRP may still work until 31 December 2026 at the latest. It is only for signing in to
-        see your eVisa or get a share code, creating a UKVI account, or extending your stay. A lost or
-        stolen expired BRP must still be reported.
+        When we read that page again on 1 January 2027, it said you cannot use an expired BRP to extend
+        your stay or to prove your identity or status. If you opened your UKVI account with a BRP, you can
+        still sign in with its number.
       </p>
       <p>
-        Our suggestion: if you sign in with an expired BRP, add your passport to the account before then.
-        For the visas themselves, from Skilled Worker to the planned settlement changes, see our{' '}
+        Our suggestion: if you sign in with an expired BRP, add your passport to the account now. For
+        the visas themselves, and the rule that Skilled Workers normally need 10 years to settle from 27
+        January 2027, see our{' '}
         <Link href="/uk" className={a}>
           UK visas guide
         </Link>

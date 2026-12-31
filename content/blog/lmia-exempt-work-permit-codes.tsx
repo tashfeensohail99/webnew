@@ -236,6 +236,13 @@ export default function LmiaExemptWorkPermitCodes() {
         </Link>{' '}
         compares it with C11.
       </p>
+      <p>
+        IRCC gives one waiting time for all these codes, by the country you apply from. Our page on the{' '}
+        <Link href="/work-permit-canada/processing-time" className={a}>
+          C11 and C10 processing time
+        </Link>{' '}
+        shows today’s figure for Pakistan.
+      </p>
 
       <h2>Which codes depend on your citizenship?</h2>
       <p>

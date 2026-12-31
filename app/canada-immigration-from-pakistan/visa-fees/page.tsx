@@ -18,7 +18,9 @@ import { FEE, TIME, OFFICIAL, FEES_CHECKED, FEES_PAGE_DATE, TIMES_UPDATED, PR_TI
  *
  * Our own arithmetic, not IRCC's: the totals (fee plus biometrics) and the rupee
  * amounts, converted at the rate implied by VFS Global's price list. The advice
- * on questioning a quote is ours too. The firm's own charges are deliberately
+ * on questioning a quote is ours too. Refund rules read 1 January 2027: IRCC's refund
+ * page and Help Centre answer 1031 (14 December 2026). The fee list says the right of
+ * permanent residence fee is the only one refunded; the refund page lists more. The firm's own charges are deliberately
  * not repeated here.
  */
 export const metadata: Metadata = {
@@ -29,6 +31,8 @@ export const metadata: Metadata = {
 };
 
 const a = 'font-semibold text-accent-500 link-underline';
+const REFUND = 'https://ircc.canada.ca/english/information/fees/refund.asp';
+const COMPLIANCE_REFUND = 'https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1031&top=17';
 
 function Out({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -55,6 +59,10 @@ const VISIT_GROUPS: [string, number][] = [
 
 const FAQS = [
   {
+    q: 'Canada ka visa kitne ka hai?',
+    a: `Canada ke visit visa ki sarkari fee aik shakhs ke liye ${cad(FEE.visitorVisa + FEE.biometrics)} hai, yani taqreeban ${pkr(FEE.visitorVisa + FEE.biometrics).replace('about ', '')}. Is mein ${cad(FEE.visitorVisa)} visa ke aur ${cad(FEE.biometrics)} biometrics ke hain. Visa centre aur agent ke charges alag hain.`,
+  },
+  {
     q: 'How much is a Canada visit visa from Pakistan?',
     a: 'The government cost for one person is C$185: C$100 for the visitor visa and C$85 for biometrics, on IRCC’s fee list dated 16 December 2026. That is about PKR 38,000. Anything else you are quoted is a service charge, courier or agent’s fee, not the visa price.',
   },
@@ -64,7 +72,7 @@ const FAQS = [
   },
   {
     q: 'Do I get the fee back if my visa is refused?',
-    a: 'Generally no. IRCC’s fee list says the right of permanent residence fee is the only fee it can refund once it has started processing an application. The visa centre’s own charges are non-refundable too.',
+    a: `Not for a visit visa or a study permit: IRCC keeps the application and biometrics fees once it starts processing. If a work permit is refused, the ${cad(FEE.employerCompliance)} employer compliance fee goes back to the employer, but the ${cad(FEE.workPermit)} permit fee does not. If permanent residence is refused, IRCC returns the ${cad(FEE.prRight)} right of permanent residence fee. The visa centre’s own charges are non-refundable.`,
   },
   {
     q: 'How long does a Canada visit visa take from Pakistan?',
@@ -377,12 +385,16 @@ export default function VisaFeesPage() {
         <SectionHeading
           eyebrow="Read it at the source"
           title="What do the official sources say?"
-          subtitle={`We read each of these on ${FEES_CHECKED}. If one has changed since, follow the source, not us.`}
+          subtitle={`We read these on ${FEES_CHECKED}, unless another date is shown. If one has changed since, follow the source, not us.`}
         />
         <Prose>
           <ul>
             <li>
               IRCC, <Out href={OFFICIAL.fees}>Fee list</Out> ({FEES_PAGE_DATE})
+            </li>
+            <li>
+              IRCC, <Out href={REFUND}>How to get a refund</Out> and the Help Centre answer on the{' '}
+              <Out href={COMPLIANCE_REFUND}>employer compliance fee</Out> (both read on 1 January 2027)
             </li>
             <li>
               IRCC, <Out href={OFFICIAL.times}>Check our current processing times</Out> (temporary applications
@@ -404,7 +416,7 @@ export default function VisaFeesPage() {
           <FAQ items={FAQS} />
         </div>
         <div className="mx-auto mt-10 max-w-3xl">
-          <ReviewedBy updated="16 December 2026" />
+          <ReviewedBy updated="1 January 2027" />
         </div>
       </Section>
 

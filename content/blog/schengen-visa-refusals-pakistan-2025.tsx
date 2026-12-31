@@ -23,6 +23,10 @@ import Link from 'next/link';
  * the highest and lowest rates, and the advice to keep documents consistent.
  * The note says the data are disseminated in May: re-check for 2026 figures in
  * May 2027, and add a new post rather than rewriting this one.
+ *
+ * Added 1 January 2027: the Dutch, French and Belgian deadlines in the appeal section,
+ * read that day on ind.nl, service-public.gouv.fr and the Belgian embassy in the UAE's
+ * page. Each country guide links its source; re-check them together.
  */
 const a = 'font-semibold';
 
@@ -184,7 +188,11 @@ export default function SchengenVisaRefusalsPakistan2025() {
         By rate, Denmark, Austria, Romania, Poland and Hungary did not issue a visa in more than two-thirds
         of their decisions. By number, the Netherlands (6,914), Spain (5,600) and Germany (4,597) had the
         most cases without a visa. Germany received the most applications, 18,792, and had the lowest rate
-        of any state with over 1,000.
+        of any state with over 1,000. To see the same figures from the other side, our page on the{' '}
+        <Link href="/europe/easiest-schengen-visa-pakistan" className={a}>
+          easiest Schengen visa from Pakistan
+        </Link>{' '}
+        ranks all 17 by the share approved.
       </p>
       <p>
         What Denmark’s own rules say about applicants from Pakistan, and how to appeal a Danish refusal,
@@ -287,7 +295,23 @@ export default function SchengenVisaRefusalsPakistan2025() {
       </p>
       <p>
         That state must tell you the procedure to follow. Because each state’s law sets the procedure,
-        read your refusal form closely: the ground it gives is the one to answer. Our{' '}
+        read your refusal form closely: the ground it gives is the one to answer. Deadlines are short and
+        they differ. You have four weeks to object to a refusal by{' '}
+        <Link href="/europe/netherlands-visa-pakistan" className={a}>
+          the Netherlands
+        </Link>
+        , and 30 days to appeal one by{' '}
+        <Link href="/europe/france-visa-pakistan" className={a}>
+          France
+        </Link>{' '}
+        or{' '}
+        <Link href="/europe/belgium-visa-pakistan" className={a}>
+          Belgium
+        </Link>
+        .
+      </p>
+      <p>
+        Our{' '}
         <Link href="/europe" className={a}>
           Europe guide
         </Link>{' '}

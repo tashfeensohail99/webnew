@@ -355,7 +355,12 @@ export default function DenmarkVisitVisaPage() {
             The European Commission’s <Out href={SRC.stats}>visa statistics</Out> show that in 2025
             Denmark’s consulate in Islamabad received 5,539 short-stay applications. It issued 1,173 visas
             and did not issue one in 4,325 cases: 78.7% of decisions. The rate was 78.6% in 2024, and 45.9%
-            across all Schengen consulates in Pakistan in 2025.
+            across all Schengen consulates in Pakistan in 2025. Denmark approved the smallest share of the 17
+            countries that decide visas here. All of them are on our{' '}
+            <Link href="/europe/easiest-schengen-visa-pakistan" className={a}>
+              easiest Schengen visa page
+            </Link>
+            .
           </p>
           <p>
             <Link href="/blog/schengen-visa-refusals-pakistan-2025" className={a}>

@@ -366,6 +366,13 @@ export default function NadraFrcPage() {
             .
           </p>
           <p>
+            A work visa or an immigration file often needs a police paper too. Our guide to the{' '}
+            <Link href="/canada-immigration-from-pakistan/police-certificate" className={a}>
+              police character certificate
+            </Link>{' '}
+            says where to apply in each province.
+          </p>
+          <p>
             For Canada, follow the document checklist IRCC gives you. Do not pay for an FRC, a translation or
             an attestation that your own checklist does not ask for.
           </p>

@@ -66,8 +66,12 @@ export default function Eb2NiwPakistan() {
         Embassy in Islamabad’s visa page no longer carries a pause notice.
       </p>
       <p>
-        It can change. Court-ordered changes can be appealed and reversed, and the end of the pause
-        does not mean interview scheduling has simply returned to normal. Before you pay for anything
+        It can change. The US government has appealed, and the end of the pause does not mean interview
+        scheduling has simply returned to normal. If you were refused only because of the pause, our{' '}
+        <Link href="/blog/us-visa-rules-pakistan-2026" className={a}>
+          75 countries visa pause update
+        </Link>{' '}
+        explains what the court ordered in December 2026. Before you pay for anything
         that ends at a consulate, read the{' '}
         <a href={OFFICIAL.ivNotice} rel="noopener noreferrer" target="_blank" className={a}>
           State Department’s notice

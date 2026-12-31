@@ -11,7 +11,10 @@ import {
   CTASection,
   Prose,
   Icon,
+  ShortAnswer,
 } from '@/components/ui';
+import { CompareTable } from '@/components/CompareTable';
+import { Out, textLink as a } from '@/components/Out';
 import { ReviewedBy } from '@/components/ReviewedBy';
 import { SERVICE } from '@/lib/site';
 
@@ -23,15 +26,42 @@ import { SERVICE } from '@/lib/site';
  * the same answer and adds a second refusal to the record. The page has to be willing
  * to say "not yet" and to explain the disclosure duty before someone quietly omits
  * the refusal from the next form.
+ *
+ * Added 31 December 2026 (batch 57): the short answer, the section on a second or third
+ * refusal and the table of waiting rules. Every rule in the table is from the official
+ * page linked under it, read that day; where a government states none, the table says so.
+ * The 40% is IRCC's figure (report of 2 October 2024, section 4.2): "approximately 40% of
+ * clients who reapplied within 12 months of being refused were subsequently approved", for
+ * temporary resident visas, all countries, 1 January 2018 to 31 December 2023. Footnote 28
+ * says the pandemic, a temporary public policy and Ukraine "may skew the data". Never print
+ * it without those limits.
+ * Checked again 1 January 2027: Australia's criterion 4020 (compilation of 16 December
+ * 2026) also counts refusals of family members and does not reach people who were under 18.
+ * Ours: the five checks before a new application. Re-check the table yearly.
  */
 export const metadata: Metadata = {
   title: 'Re-applying After a Canadian Visa Refusal',
   description:
-    'Applying again with the same facts usually brings the same answer. What counts as a genuine change, what does not, and why every refusal must be disclosed.',
+    'You can apply for a Canada visa again at any time after a refusal, unless your letter says no. What must change first, and the rules in the UK, USA and Japan.',
   alternates: { canonical: '/refusals/re-applying' },
 };
 
 const PAGE = 'refusals-re-applying';
+
+const S = {
+  wait: 'https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=023',
+  again: 'https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1485',
+  report:
+    'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/report-on-super-visa-income-requirement-appeal-process-special-circumstances-temp-resident-visas.html',
+  refusals:
+    'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/temporary-residents/visitors/refusals-overview.html',
+  uk: 'https://www.gov.uk/guidance/immigration-rules/immigration-rules-part-suitability',
+  usa: 'https://fam.state.gov/fam/09FAM/09FAM040310.html',
+  usaFalse: 'https://fam.state.gov/fam/09FAM/09FAM030201.html',
+  eu: 'https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02009R0810-20240628',
+  australia: 'https://www.legislation.gov.au/F1996B03551/latest/text',
+  japan: 'https://www.pk.emb-japan.go.jp/itpr_ja/VisaInfo.html',
+} as const;
 
 const BEFORE_YOU_REFILE = [
   {
@@ -161,6 +191,11 @@ export default function ReApplyingPage() {
           <span aria-hidden="true">→</span>
         </Link>
       </PageHero>
+      <ShortAnswer question="How soon can you apply again after a Canada visa refusal?">
+        You can apply for a Canada visa again at any time after a refusal, unless your decision letter says you cannot. IRCC states no limit on the number of tries. The
+        exception is a finding of misrepresentation, which bars you for five years. Apply again only with something new that answers the reason, because the same papers
+        will likely bring the same decision.
+      </ShortAnswer>
       <OnThisPage path="/refusals/re-applying" />
 
       {/* ===================== THE CORE POINT ===================== */}
@@ -197,6 +232,90 @@ export default function ReApplyingPage() {
             materially different now? If the honest answer is nothing, the correct next step is not a
             better application. It is to wait until there is something different, or to accept that
             this route does not currently fit.
+          </p>
+        </Prose>
+      </Section>
+
+      {/* ===================== REFUSED MORE THAN ONCE ===================== */}
+      <Section tone="alt">
+        <SectionHeading eyebrow="A second or third refusal" title="Refused two or three times: can you apply again?" />
+        <Prose>
+          <p>
+            Yes. IRCC’s guidance sets no limit on how many times a Pakistani can apply for a Canada visa after a refusal. There is no waiting time either,{' '}
+            <Out href={S.wait}>unless your decision letter says you cannot apply</Out>.
+          </p>
+          <p>
+            The exception is misrepresentation. IRCC says a person refused for it is <Out href={S.refusals}>banned from Canada for five years</Out> from the date of that
+            letter. They are also <Out href={S.report}>barred from applying again</Out> in that time.
+          </p>
+          <p>
+            Do later applications ever succeed? Some do. IRCC <Out href={S.report}>told Parliament</Out> in October 2024 that “approximately 40%” of people who applied
+            again within 12 months of a refusal were later approved, from 2018 to 2023. It said they were able to answer the earlier reasons.
+          </p>
+          <p>
+            Read that number with care. More than half were not approved. It covers temporary resident visas, such as visitor visas, from all countries, with no figure for
+            Pakistan. IRCC warns that the pandemic, a temporary visa policy and the war in Ukraine may skew it. It describes past applicants, not your chances.
+          </p>
+          <p>Before a third or fourth application, we suggest five checks:</p>
+          <ol>
+            <li>Put every refusal letter and officer’s note side by side.</li>
+            <li>
+              Mark the reason that appears each time. Our page on{' '}
+              <Link href="/refusals/visitor-visa-appeal" className={a}>
+                visitor visa refusals
+              </Link>{' '}
+              shows what usually answers each one.
+            </li>
+            <li>
+              Write one line on what is new about that reason. IRCC’s <Out href={S.again}>own examples</Out> are a changed purpose, job or financial situation.
+            </li>
+            <li>If you cannot write that line, do not pay the fee again yet.</li>
+            <li>List every earlier refusal on the new form.</li>
+          </ol>
+        </Prose>
+      </Section>
+
+      {/* ===================== WAITING RULES BY COUNTRY ===================== */}
+      <Section tone="paper">
+        <SectionHeading
+          eyebrow="Waiting rules"
+          title="How long after a visa refusal can you reapply, country by country?"
+          subtitle="From each government’s own page or law, read on 31 December 2026."
+        />
+        <Prose>
+          <p>
+            Canada, the UK and the USA set no waiting time after an ordinary refusal on the official pages we read. Japan is different: its embassy in Islamabad accepts
+            a new application only after six months.
+          </p>
+        </Prose>
+        <CompareTable
+          caption="How long you must wait after a visa refusal, by country, after an ordinary refusal and after false papers"
+          columns={['Country', 'After an ordinary refusal', 'After false papers or false information']}
+          rows={[
+            { label: 'Canada', cells: ['Any time, unless your decision letter says you cannot', '5 years'] },
+            { label: 'UK', cells: ['None in the Immigration Rules’ list of refusal periods', '10 years from the refusal, if you used deception'] },
+            { label: 'USA', cells: ['Any time after a 214(b) refusal, with a new form, fee and interview', 'Permanent, unless the US agrees to a waiver'] },
+            { label: 'Schengen countries', cells: ['None in the EU Visa Code. An old refusal does not mean an automatic no', 'No fixed period in the Visa Code'] },
+            { label: 'Australia', cells: ['We found no official rule', '3 years, or 10 if you did not prove your identity. A refusal of your husband, wife or dependent child can count too'] },
+            { label: 'Japan', cells: ['6 months', 'The embassy’s page does not say'] },
+          ]}
+        />
+        <Prose>
+          <p>
+            Sources: <Out href={S.wait}>IRCC</Out>, the <Out href={S.uk}>UK Immigration Rules</Out> (SUI 12.1), the US Foreign Affairs Manual (<Out href={S.usa}>9 FAM
+            403.10</Out> and <Out href={S.usaFalse}>9 FAM 302.1</Out>), the <Out href={S.eu}>EU Visa Code</Out> (article 21), <Out href={S.australia}>Australia’s Migration Regulations</Out> (criterion 4020) and the{' '}
+            <Out href={S.japan}>Embassy of Japan in Islamabad</Out>. Overstaying has its own periods, from 12 months to 10 years in the UK.
+          </p>
+          <p>
+            “Any time” is a rule, not advice. You pay the fee again, and the officer asks the same question. For the USA, see our guide to a{' '}
+            <Link href="/usa/214b-refusal" className={a}>
+              214(b) refusal
+            </Link>
+            . For Europe, see{' '}
+            <Link href="/blog/schengen-visa-refusals-pakistan-2025" className={a}>
+              Schengen refusals
+            </Link>
+            .
           </p>
         </Prose>
       </Section>
@@ -523,7 +642,7 @@ export default function ReApplyingPage() {
           <FAQ items={FAQS} />
         </div>
         <div className="mx-auto mt-10 max-w-3xl">
-          <ReviewedBy updated="July 2026" />
+          <ReviewedBy updated="31 December 2026" />
         </div>
       </Section>
 

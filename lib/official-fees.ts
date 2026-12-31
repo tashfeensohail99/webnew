@@ -5,7 +5,8 @@
  * Every number was read that day:
  * - fees: IRCC fee list, page dated 2026-12-01; re-read 17 December 2026, when the page was dated 2026-12-16 and no fee had changed;
  * - times for people applying from Pakistan and in-Canada extensions: the data
- *   behind IRCC's processing times tool, updated 9 December 2026;
+ *   behind IRCC's processing times tool, updated 9 December 2026. The study permit
+ *   extension time is in a separate file, flpt-by-week-en.json (SP-EXT, 12 December 2026);
  * - permanent residence times: the same tool, updated 7 December 2026 (monthly);
  * - centre charges: VFS Global's Canada page for Pakistan, effective 1 November 2026;
  * - extending a study permit, and restoring status: IRCC's extend-study-permit page.

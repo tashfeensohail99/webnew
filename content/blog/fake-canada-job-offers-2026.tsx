@@ -386,7 +386,12 @@ export default function FakeCanadaJobOffers2026() {
           <a href={FIA_AHS} rel="noopener noreferrer" target="_blank" className={a}>
             Anti Human Trafficking and Smuggling Wing
           </a>{' '}
-          handles immigration, human trafficking and migrant smuggling crimes.
+          handles immigration, human trafficking and migrant smuggling crimes. The FIA and cyber crime
+          helplines are in our guide to{' '}
+          <Link href="/free-visa-pakistan" className={a}>
+            free visa scams in Pakistan
+          </Link>
+          .
         </li>
       </ul>
       <p>

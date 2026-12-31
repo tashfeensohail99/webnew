@@ -25,6 +25,12 @@ import Link from 'next/link';
  * 22 CFR 42.81(e) and 42.83; the nonimmigrant one-year point is from the FAM
  * and the State Department page, as the topic brief allows.
  *
+ * Updated 1 January 2027: the embassy's two upload forms (pk.usembassy.gov/mts/ and /mrn/)
+ * now return 404, so the table and the paragraph above it were rewritten from the appointment
+ * service's 221(g) pages, read that day in a browser: 221g, submitting-your-documents,
+ * drop-off-locations, 221g-iv and submitting-your-documents-iv. The last one still spoke of
+ * a "current pause" on immigrant visas. Re-check it with /blog/us-visa-rules-pakistan-2026.
+ *
  * Our own suggestions: counting a 221(g) when a later form asks about past
  * refusals (from the FAM's statement that it is legally a refusal), keeping a
  * copy of the letter and noting its date, and planning without a fixed date.
@@ -45,35 +51,37 @@ const CFR_4281 =
   'https://www.govinfo.gov/content/pkg/CFR-2025-title22-vol1/pdf/CFR-2025-title22-vol1-sec42-81.pdf';
 const CFR_4283 =
   'https://www.govinfo.gov/content/pkg/CFR-2025-title22-vol1/pdf/CFR-2025-title22-vol1-sec42-83.pdf';
-const DOCS_FORM = 'https://pk.usembassy.gov/mts/';
-const QUESTIONNAIRE = 'https://pk.usembassy.gov/mrn/';
+const UTD_221G = 'https://www.ustraveldocs.com/pk/en/221g';
+const UTD_SUBMIT = 'https://www.ustraveldocs.com/pk/en/submitting-your-documents';
+const UTD_SUBMIT_IV = 'https://www.ustraveldocs.com/pk/en/submitting-your-documents-iv';
+const UTD_OFFICES = 'https://www.ustraveldocs.com/pk/en/drop-off-locations';
 const EMBASSY_IV = 'https://pk.usembassy.gov/immigrant-visas/';
 const UTD_FAQ = 'https://www.ustraveldocs.com/pk/en/general-information';
 
 const ASKS: [string, string, string, string][] = [
   [
-    'Documents such as a CV, a list of publications, references, recommendation letters, a sponsor’s letter of support, or a description of your planned work',
-    'Upload only the documents your letter asks for, through the embassy’s Supplemental Document Submission Form. Choose the post that interviewed you (Islamabad or Karachi) and give your case number.',
-    'US Embassy in Pakistan, supplemental documents',
-    DOCS_FORM,
-  ],
-  [
-    'Answers to supplemental questions',
-    'Download the embassy’s supplemental questions, answer them in a Word document, and upload it through the Supplemental Questionnaire form.',
-    'US Embassy in Pakistan, supplemental questionnaire',
-    QUESTIONNAIRE,
+    'Documents or information for a visit, study or work visa',
+    'Print two copies of the appointment service’s submission letter. Take them to a document office, with your 221(g) letter and everything it asks for. The office acknowledges one copy: keep it.',
+    'Appointment service, submitting 221(g) documents',
+    UTD_SUBMIT,
   ],
   [
     'A missing document for an immigrant visa, such as a birth certificate',
-    'Send it as your letter instructs, within one year of the refusal. After that year, the Foreign Affairs Manual says you need a new DS-260 and a new fee.',
-    '22 CFR 42.81(e)',
-    CFR_4281,
+    'Register your delivery address with the appointment service first. Then hand the document in the same way, within one year of the refusal. After that year, the Foreign Affairs Manual says you need a new DS-260 and a new fee.',
+    'Appointment service, immigrant visa 221(g) documents',
+    UTD_SUBMIT_IV,
+  ],
+  [
+    'Your passport, for an immigrant visa',
+    'Send it only when a consular officer tells you to. On 1 January 2027 the appointment service said Islamabad was not taking passports from most immigrant visa applicants refused under 221(g).',
+    'Appointment service, immigrant visa 221(g) documents',
+    UTD_SUBMIT_IV,
   ],
   [
     'Nothing more from you: administrative processing',
-    'Wait for the officer to finish. Check your status online, and tell the consular section if you face a unique hardship.',
-    'State Department, administrative processing',
-    ADMIN,
+    'Wait for the officer to finish, and check your status online. The appointment service says to wait at least 180 days before you ask about it, except for emergency travel.',
+    'Appointment service, 221(g)',
+    UTD_221G,
   ],
 ];
 
@@ -117,7 +125,11 @@ export default function UsVisa221gIslamabad() {
         been refused a visa, answer yes and include it.
       </p>
       <p>
-        A 214(b) refusal is different. The{' '}
+        A{' '}
+        <Link href="/usa/214b-refusal" className={a}>
+          214(b) refusal
+        </Link>{' '}
+        is different. The{' '}
         <a href={UTD_FAQ} rel="noopener noreferrer" target="_blank" className={a}>
           official appointment service for Pakistan
         </a>{' '}
@@ -156,15 +168,24 @@ export default function UsVisa221gIslamabad() {
 
       <h2>What does the slip ask for, and what should you do?</h2>
       <p>
-        The embassy runs two online forms for applicants in this position. Both tell you to follow the
-        instructions in your 221(g) letter and to send what is asked as soon as possible. Here is what
-        the official pages say, request by request.
+        Send only what your 221(g) letter from Islamabad or Karachi asks for, in the way it says. The
+        appointment service says you must hand papers in at one of its{' '}
+        <a href={UTD_OFFICES} rel="noopener noreferrer" target="_blank" className={a}>
+          document offices
+        </a>
+        , which pass them to the embassy or consulate. They are in Islamabad and Karachi. Lahore, Multan and
+        Sialkot have paid counters, at PKR 2,300 for each document or passport.
       </p>
-      <div role="region" aria-label="What a 221(g) letter from the US Embassy in Islamabad may ask for, and what to do, as of 23 November 2026" tabIndex={0} className="not-prose overflow-x-auto rounded-2xl border border-rule bg-paper">
+      <p>
+        The embassy used to have two online upload forms for this. Both links were dead when we checked on 1
+        January 2027. If your letter names an online form that does not open, ask the embassy before you send
+        papers anywhere else. Here is what the official pages say now, request by request.
+      </p>
+      <div role="region" aria-label="What a 221(g) letter from the US Embassy in Islamabad may ask for, and what to do, as of 1 January 2027" tabIndex={0} className="not-prose overflow-x-auto rounded-2xl border border-rule bg-paper">
         <table className="w-full text-left text-sm">
           <caption className="sr-only">
-            What a 221(g) letter from the US Embassy in Islamabad may ask for, and what to do, as of 23
-            November 2026
+            What a 221(g) letter from the US Embassy in Islamabad may ask for, and what to do, as of 1
+            January 2027
           </caption>
           <thead className="border-b border-rule text-xs uppercase tracking-[0.12em] text-ink-500">
             <tr>

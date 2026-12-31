@@ -12,7 +12,7 @@
  *   fee payment to interview in the month before; "next" is the next open date;
  * - reciprocity schedule for Pakistan (B1/B2: no issuance fee, multiple entries,
  *   60 months): Wayback copy of 2 July 2026;
- * - rupees: HMRC monthly rates for December 2026, 363.6878 PKR and 1.3158 USD to
+ * - rupees: HMRC monthly rates for January 2027, 352.4211 PKR and 1.2757 USD to
  *   the pound. Our conversion, for scale only.
  *
  * travel.state.gov shows a human check, so a person should open its live pages.
@@ -48,7 +48,7 @@ export const US_WAIT = {
   reciprocityDate: '2 July 2026',
 } as const;
 
-export const PKR_PER_USD = 363.6878 / 1.3158;
+export const PKR_PER_USD = 352.4211 / 1.2757;
 export const usd = (n: number) => `$${n}`;
 /** Rounded to the nearest 500 rupees, because the rate moves. */
 export const usdInPkr = (n: number) => `about PKR ${(Math.round((n * PKR_PER_USD) / 500) * 500).toLocaleString('en-GB')}`;

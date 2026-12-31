@@ -208,6 +208,18 @@ export default function DenmarkJobSeekerVisaGreenCard() {
         </Link>
         .
       </p>
+      <p>
+        If you want to look for a job after you arrive, Sweden does have a permit for that, but only for
+        people with a master’s, professional or doctoral degree. The conditions are in our{' '}
+        <Link href="/europe/sweden-visa-pakistan" className={a}>
+          Sweden visa guide
+        </Link>
+        . Portugal’s embassy in Islamabad says its job seeker visa has been discontinued, so check our{' '}
+        <Link href="/europe/portugal-visa-pakistan" className={a}>
+          Portugal visa guide
+        </Link>{' '}
+        before you pay anyone for one.
+      </p>
 
       <h2>Can studying in Denmark lead to work?</h2>
       <p>

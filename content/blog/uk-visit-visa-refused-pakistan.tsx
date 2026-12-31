@@ -264,6 +264,13 @@ export default function UkVisitVisaRefusedPakistan() {
         , funds do not count if the Home Office cannot check them satisfactorily with the bank. The same
         applies if the bank is unregulated or keeps no electronic records.
       </p>
+      <p>
+        Applied again and waiting? Our page on{' '}
+        <Link href="/uk/visa-tracking-pakistan" className={a}>
+          UK visa tracking from Pakistan
+        </Link>{' '}
+        explains the usual 3 weeks from biometrics, and when UKVI will answer you.
+      </p>
 
       <h2>How many Pakistani visitors are refused?</h2>
       <p>

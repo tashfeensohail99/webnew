@@ -292,6 +292,13 @@ export default function C11RefusalsPage() {
           ]}
         />
         <p className="mx-auto mt-10 max-w-3xl text-center text-ink-600 text-pretty">
+          Applying again means waiting again. See{' '}
+          <Link href="/work-permit-canada/processing-time" className="font-semibold text-accent-500 link-underline">
+            how long a C11 or C10 takes now
+          </Link>
+          , what it costs, and the official refusal figures that exist.
+        </p>
+        <p className="mx-auto mt-4 max-w-3xl text-center text-ink-600 text-pretty">
           If your real goal is to settle in Canada, see{' '}
           <Link href="/business-immigration" className="font-semibold text-accent-500 link-underline">
             which business routes are still open

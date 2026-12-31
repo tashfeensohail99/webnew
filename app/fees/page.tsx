@@ -115,7 +115,12 @@ export default function FeesPage() {
           <FeatureCard icon={<Icon name="scale" />} kicker="Paid to a government" title="Government fees">
             <p>
               Paid to IRCC, the Home Office, a consulate — not to us. These are published by those
-              governments and you can look them up yourself. We pass them through at cost.
+              governments and you can look them up yourself. We pass them through at cost. For visits, our
+              list of{' '}
+              <Link href="/visit-visa" className="font-semibold text-accent-500 link-underline">
+                official visa prices from Pakistan
+              </Link>{' '}
+              shows each country’s fee in rupees.
             </p>
           </FeatureCard>
         </div>

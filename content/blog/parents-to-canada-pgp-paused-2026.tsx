@@ -53,7 +53,7 @@ const SV_APPLY =
 const SV_INCOME =
   'https://www.canada.ca/en/immigration-refugees-citizenship/news/notices/changes-parents-grandparents-super-visa-income-requirement-calculated.html';
 const SV_MI =
-  'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/other-goals/super-visa-2026.html';
+  'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/other-goals/mi91-super-visa-2026.html';
 const VISITOR = 'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eligibility.html';
 const PR_STATUS =
   'https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/pr-card/understand-pr-status.html';
@@ -249,7 +249,11 @@ export default function ParentsToCanadaPgpPaused2026() {
         <a href={SV_INCOME} rel="noopener noreferrer" target="_blank" className={a}>
           add the visiting parents’ income
         </a>
-        , once the host alone reaches a minimum share that IRCC sets.
+        , once the host alone reaches a minimum share that IRCC sets. Our{' '}
+        <Link href="/visitor-visa/super-visa#what-is-the-super-visa-income-requirement-lico" className={a}>
+          super visa income table
+        </Link>{' '}
+        has the amounts for each family size.
       </p>
       <p>
         Your parents also need private health insurance and a medical exam, and must satisfy the officer

@@ -50,16 +50,16 @@ export const FACTS: Record<string, Fact> = {
   usImmigrantVisaPause: {
     id: 'us.iv.pause',
     claim:
-      'From 21 January 2026 Pakistan was one of 75 countries under a US immigrant visa pause. A federal court order ended it on 21 August 2026, and the State Department says it is no longer in effect. It can change — check the State Department notice and the US Embassy in Pakistan visa page.',
+      'From 21 January 2026 Pakistan was one of 75 countries under a US immigrant visa pause. A federal court order ended it on 21 August 2026. The government appealed: on 19 October 2026 the pause stayed struck down, but the cancelling of old refusals was put on hold. On 9 December 2026 the court ordered refused cases to be decided again by 19 March 2027, a date the government is contesting.',
     provenance: 'secondary',
     source:
       'State Department notice of 28 Aug 2026 (travel.state.gov blocks automated fetching; wording read via a search-engine copy); pk.usembassy.gov pause notice now 404 and visas page carries none; CLINIC v. Rubio (S.D.N.Y. No. 26-CV-00858), vacatur 21 Aug 2026, as reported',
     sourceUrl:
       'https://travel.state.gov/en/newsroom/visas/2026/immigrant-visa-processing-updates-for-nationalities-at-high-risk-of-public-benefits-usage.html',
-    checked: '2026-10-24',
+    checked: '2027-01-01',
     needsLawyer: true,
     note:
-      'Published on /usa and /blog/eb2-niw-pakistan on 24 Oct 2026 on the firm owner’s instruction, in wording that stays true either way the litigation goes (states the record, sends readers to the official pages). Still worth a lawyer’s confirmation. Reported but NOT officially confirmed: a government appeal, and a post-ruling pause on immigrant-visa interview appointments for officer training — hence "interview scheduling has not simply snapped back". Adjustment of status is discretionary per USCIS PM-602-0199 (21 May 2026). Re-check monthly.',
+      'Printed on /usa, the rules post and the NIW post from the court papers (CLINIC v. Rubio, S.D.N.Y. 1:26-cv-00858, documents 150 and 168; 2d Cir. 26-2573). Re-check weekly until 19 March 2027.',
   },
   usNoTravelBan: {
     id: 'us.no.travelban',
@@ -76,7 +76,7 @@ export const FACTS: Record<string, Fact> = {
   ukSkilledWorkerSalary: {
     id: 'uk.skilledworker.salary',
     claim:
-      'The UK Skilled Worker general salary threshold is £41,700, or the going rate for the occupation — whichever is higher. The immigration salary list rate is £33,400.',
+      'The UK Skilled Worker general salary threshold is £41,700, or the going rate for the occupation — whichever is higher. The immigration salary list, with its £33,400 rate, closed for certificates issued from 1 January 2027.',
     provenance: 'primary',
     source: 'gov.uk Skilled Worker visa guidance',
     sourceUrl: 'https://www.gov.uk/skilled-worker-visa',
@@ -85,7 +85,7 @@ export const FACTS: Record<string, Fact> = {
   ukRqf6: {
     id: 'uk.rqf6',
     claim:
-      'Since 22 July 2025 the UK Skilled Worker route requires a job at RQF Level 6 (degree level); around 180 occupation codes were removed.',
+      'Since 22 July 2025 the UK Skilled Worker route normally requires a job at RQF Level 6 (degree level); around 180 occupation codes were removed. The Temporary Shortage List (to 31 July 2028) allows some below that level.',
     provenance: 'primary',
     source: 'gov.uk / UK Immigration Rules change 22 July 2025',
     checked: '2026-07-17',
@@ -111,12 +111,12 @@ export const FACTS: Record<string, Fact> = {
   ukTenYearIlrConfirmed: {
     id: 'uk.10yearilr.response',
     claim:
-      'The UK government response of 2 November 2026 says the starting point for settlement (ILR) will rise from 5 to 10 years, with faster and slower routes. It is policy, not yet in the Immigration Rules; technical guidance and a full impact assessment come first.',
+      'From 27 January 2027 UK Skilled Workers normally need 10 years for settlement (ILR), under Statement of Changes HC 791. Five years stays possible for all five years in listed jobs (SW 21.2, 21.3) or at £50,271 when applying (SW 23A.2); care workers need £25,000 earned over 12 months (SW 23A.5). Every 5-year route except Table 3 jobs can be tried once (SW 19.2(e)).',
     provenance: 'primary',
-    source: 'GOV.UK, Earned settlement consultation outcome, updated 2 November 2026',
-    sourceUrl: 'https://www.gov.uk/government/consultations/earned-settlement',
-    checked: '2026-11-08',
-    note: 'Timing is secondary: Lewis Silkin (3 Nov 2026) reports rule changes from December 2026 and implementation during 2027. Re-check when the rules are laid.',
+    source: 'GOV.UK, Statement of Changes HC 791 and its explanatory memorandum, 10 December 2026',
+    sourceUrl: 'https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026/statement-of-changes-to-the-immigration-rules-hc-791-10-december-2026-accessible',
+    checked: '2027-01-01',
+    note: 'Printed on /uk. Re-read after 27 January 2027, when GOV.UK updates its guides.',
   },
 
   // ── CANADA: AFTER A REFUSAL (re-check monthly) ─────────────────────────────
@@ -473,12 +473,12 @@ export const FACTS: Record<string, Fact> = {
   caStartUpVisaClosed: {
     id: 'ca.suv.closed',
     claim:
-      'IRCC stopped accepting new Start-Up Visa applications on 31 December 2025, except from applicants holding a 2025 commitment who had not yet applied.',
+      'IRCC stopped accepting new Start-Up Visa applications on 31 December 2025. Applicants holding a 2025 commitment had until 30 June 2026.',
     provenance: 'primary',
     source: 'IRCC notice on immigration measures for entrepreneurs',
     sourceUrl:
       'https://www.canada.ca/en/immigration-refugees-citizenship/news/notices/immigration-measures-entrepreneurs.html',
-    checked: '2026-11-08',
+    checked: '2027-01-01',
   },
   caOntarioSingleStream: {
     id: 'ca.on.single-stream',
@@ -627,10 +627,10 @@ export const FACTS: Record<string, Fact> = {
   canadaTrvGlobalApproval: {
     id: 'ca.trv.global',
     claim:
-      'Canada’s global visitor visa (TRV) approval rate was 49% as of 30 September 2025, down from 51% in 2024.',
+      'IRCC refused 51% of visitor visa applications worldwide in 2025 and 54% in 2024 (all nationalities).',
     provenance: 'primary',
-    source: 'IRCC published figures (global, all nationalities)',
-    checked: '2026-07-17',
+    source: 'IRCC committee notes, 2026 (global, all nationalities); figures corrected on 1 January 2027',
+    checked: '2026-12-31',
     note:
       'GLOBAL, not Pakistan-specific. IRCC does not publish per-country visitor approval rates on its site; every Pakistan-specific figure in circulation (35–50%) is unsourced and must not be repeated. The per-country data does exist in IRCC open data (open.canada.ca dataset 9b34e712-513f-44e9-babf-9df4f7256550) — computing it ourselves and showing the working would be the most linkable asset on the site.',
   },
@@ -1939,7 +1939,7 @@ export const FACTS: Record<string, Fact> = {
     source: 'State Department notice of 15 January 2026 as reposted by the US Embassy in Albania (75 countries counted, Pakistan included); US Embassy Islamabad visas page archived 2 July 2026 (pause notice naming Pakistan) and live page (dateModified 2026-11-16, no pause notice)',
     sourceUrl: 'https://pk.usembassy.gov/visas/',
     checked: '2026-11-18',
-    note: 'Does not restate the court order or the 21 August 2026 end date: the State Department notice that says so (travel.state.gov) could not be opened. Nothing read contradicts us.iv.pause. The embassy\'s immigrant-visas page \'processing immigrant visas across all categories\' notice was also present in June 2026, during the pause, so it is not evidence either way and is not used for that.',
+    note: 'Superseded for the court history by us.iv.pause. The embassy page history here is still right.',
   },
   usIvBacklog: {
     id: 'us.iv.backlog',
@@ -4466,7 +4466,7 @@ export const FACTS: Record<string, Fact> = {
       'The super visa host must be the applicant’s child or grandchild, aged at least 18, living in Canada, and a Canadian citizen, permanent resident or registered Indian; the host signs a letter of invitation promising financial support and listing everyone counted for the income test.',
     provenance: 'primary',
     source: 'IRCC, Ministerial Instructions regarding the Parent and Grandparent Super Visa (2026), in effect 31 March 2026',
-    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/other-goals/super-visa-2026.html',
+    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/other-goals/mi91-super-visa-2026.html',
     checked: '2026-11-23',
   },
   superVisaIncomeTwoYears: {
@@ -4475,7 +4475,7 @@ export const FACTS: Record<string, Fact> = {
       'Since 31 March 2026 the host can meet the income minimum in either of the two tax years before applying.',
     provenance: 'primary',
     source: 'IRCC, Ministerial Instructions regarding the Parent and Grandparent Super Visa (2026)',
-    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/other-goals/super-visa-2026.html',
+    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/other-goals/mi91-super-visa-2026.html',
     checked: '2026-11-23',
   },
   superVisaAddParentsIncome: {
@@ -4532,7 +4532,7 @@ export const FACTS: Record<string, Fact> = {
       'The Instructions say an officer “should consider” issuing a super visa.',
     provenance: 'primary',
     source: 'IRCC, Ministerial Instructions regarding the Parent and Grandparent Super Visa (2026), s. 2(1)',
-    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/other-goals/super-visa-2026.html',
+    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/other-goals/mi91-super-visa-2026.html',
     checked: '2026-11-23',
   },
   superVisaGenuineVisitor: {
@@ -9168,21 +9168,12 @@ export const FACTS: Record<string, Fact> = {
   ukBrpExpiredUse: {
     id: 'uk.brp.expired-use',
     claim:
-      'An expired BRP may still work until 31 December 2026 at the latest. It is only for signing in to see your eVisa or get a share code, creating a UKVI account, or extending your stay.',
+      'An expired BRP cannot be used to extend a stay or as evidence of identity or status. If a UKVI account was opened with a BRP, its number can still be used to sign in.',
     provenance: 'primary',
     source: 'GOV.UK, Biometric residence permits (BRPs)',
     sourceUrl: 'https://www.gov.uk/biometric-residence-permits',
-    checked: '2026-11-23',
-    note: 'GOV.UK: “for 24 months after the expiry date printed on the card, or until 31 December 2026 - whichever comes first.” The right-to-work and right-to-rent pages say 18 months after expiry for share codes. The post prints only the 31 December 2026 end date, which both readings meet.',
-  },
-  ukBrpLostReport: {
-    id: 'uk.brp.lost-report',
-    claim:
-      'A lost or stolen expired BRP must still be reported.',
-    provenance: 'primary',
-    source: 'GOV.UK, Biometric residence permits (BRPs)',
-    sourceUrl: 'https://www.gov.uk/biometric-residence-permits',
-    checked: '2026-11-23',
+    checked: '2027-01-01',
+    note: 'Re-read on 1 January 2027, after the 31 December 2026 end date.',
   },
   ukVisaBrakePakistanNotListed: {
     id: 'uk.visabrake.pakistan',
@@ -9451,45 +9442,6 @@ export const FACTS: Record<string, Fact> = {
     source: 'USTravelDocs Pakistan, FAQs: ‘What may delay a decision on my application?’',
     sourceUrl: 'https://www.ustraveldocs.com/pk/en/general-information',
     checked: '2026-11-23',
-  },
-  embassySlipColour: {
-    id: 'us.221g.slip-colour',
-    claim:
-      'None of the US Embassy in Pakistan’s visa pages we read on 23 November 2026 gives a meaning to the colour of the slip.',
-    provenance: 'primary',
-    source: 'US Embassy in Pakistan: Visas, Nonimmigrant Visas, Immigrant Visas, Supplemental Document Submissions, Supplemental Questionnaire and Courier Services pages',
-    sourceUrl: 'https://pk.usembassy.gov/mts/',
-    checked: '2026-11-23',
-    note: 'Negative finding. The two visa navigators are embedded Google Forms and were not read.',
-  },
-  embassyFormsFollowLetter: {
-    id: 'us.221g.embassy-forms',
-    claim:
-      'The embassy runs two online forms for applicants in this position. Both tell you to follow the instructions in your 221(g) letter and to send what is asked as soon as possible.',
-    provenance: 'primary',
-    source: 'US Embassy in Pakistan, Supplemental Document Submissions for Visa Applicants (updated 18 November 2026) and Supplemental Questionnaire for Visa Applicants',
-    sourceUrl: 'https://pk.usembassy.gov/mts/',
-    checked: '2026-11-23',
-  },
-  embassyDocsForm: {
-    id: 'us.221g.docs-form',
-    claim:
-      'Documents such as a CV, a list of publications, references, recommendation letters, a sponsor’s letter of support, or a description of your planned work: upload only the documents your letter asks for, through the embassy’s Supplemental Document Submission Form. Choose Islamabad as your interview location and give your case number.',
-    provenance: 'primary',
-    source: 'US Embassy in Pakistan, Supplemental Document Submissions for Visa Applicants (updated 18 November 2026)',
-    sourceUrl: 'https://pk.usembassy.gov/mts/',
-    checked: '2026-11-23',
-    note: 'The form says ‘Please only attach the documents requested here’ and lists these six. It also states file types and a maximum file size, not printed.',
-  },
-  embassyQuestionnaire: {
-    id: 'us.221g.questionnaire',
-    claim:
-      'Answers to supplemental questions: download the embassy’s supplemental questions, answer them in a Word document, and upload it through the Supplemental Questionnaire form.',
-    provenance: 'primary',
-    source: 'US Embassy in Pakistan, Supplemental Questionnaire for Visa Applicants',
-    sourceUrl: 'https://pk.usembassy.gov/mrn/',
-    checked: '2026-11-23',
-    note: 'The page asks applicants to complete the questions ‘if a visa officer has requested it’; the upload field accepts Word files only.',
   },
   ivMissingDocOneYear: {
     id: 'us.221g.iv-missing-doc',
@@ -10718,6 +10670,46 @@ export const FACTS: Record<string, Fact> = {
     sourceUrl: 'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en',
     checked: '2026-12-16',
   },
+  ukSettlementEnglishB2: {
+    id: 'uk.settlement.english-b2',
+    claim:
+      'Settlement as a UK Skilled Worker applied for on or after 26 March 2027 needs English at B2 in speaking and listening (SW 22A.1).',
+    provenance: 'primary',
+    source: 'GOV.UK, Appendix Skilled Worker',
+    sourceUrl: 'https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-skilled-worker',
+    checked: '2027-01-01',
+    note: 'Printed on /uk.',
+  },
+  ukTslNoDependants: {
+    id: 'uk.tsl.no-dependants',
+    claim:
+      'New workers from abroad in Temporary Shortage List jobs cannot bring a partner or children (SW 29.1A).',
+    provenance: 'primary',
+    source: 'GOV.UK, Skilled Worker visa: your partner and children',
+    sourceUrl: 'https://www.gov.uk/skilled-worker-visa/your-partner-and-children',
+    checked: '2027-01-01',
+    note: 'Printed on /uk.',
+  },
+  caImpRefusalPakistan: {
+    id: 'ca.imp.refusal.pakistan-2014-2022',
+    claim:
+      '47% of new International Mobility Program work permit applications from Pakistani citizens were refused in 2014 to 2022, against about 13% for all citizens.',
+    provenance: 'primary',
+    source: 'IRCC, Evaluation of the International Mobility Program (July 2024)',
+    sourceUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/reports-statistics/evaluations/evaluation-international-mobility-program.html',
+    checked: '2027-01-01',
+    note: 'Printed on /canada-visa-ratio-pakistan and /work-permit-canada/processing-time.',
+  },
+  trProcessingMonth: {
+    id: 'tr.visa.processing-2027-01',
+    claim:
+      'Turkey’s visa centre in Pakistan says processing generally takes at least about a month in working days, that travel must be within 90 days of applying, and that a multiple-entry visa is only for people who have entered Turkey before.',
+    provenance: 'primary',
+    source: 'Anatolia Travel Services, important information',
+    sourceUrl: 'https://www.anatoliatravelservices.com/en/turkiye-important-information.html',
+    checked: '2027-01-01',
+    note: 'Its questions page also says travel must be at least 15 days away.',
+  },
   schengenRepresentation: {
     id: 'eu.schengen.representation-pakistan-2026-12',
     claim:
@@ -10725,8 +10717,8 @@ export const FACTS: Record<string, Fact> = {
     provenance: 'primary',
     source: 'Finland abroad: Pakistan (26 May 2026); Latvian MFA list (25 June 2026); Belgian, Czech and Danish embassy visa pages',
     sourceUrl: 'https://finlandabroad.fi/web/pak/current-affairs/-/asset_publisher/h5w4iTUJhNne/content/suomen-islamabadin-suurlahetysto-sulkeutuu-16.6.2026/384951',
-    checked: '2026-12-16',
-    note: 'Not confirmed: Lithuania, Estonia, Norway, Malta, Slovenia, Croatia, Liechtenstein.',
+    checked: '2027-01-01',
+    note: 'From the EU list of visa offices of 10 December 2026: Lithuania and Estonia = Hungary, Malta = Italy, Slovenia = Germany, Liechtenstein = Switzerland, Norway through visa centres with Abu Dhabi deciding, Croatia no visa office.',
   },
   italyVisaFees: {
     id: 'it.fees.pakistan-2026-q4',
@@ -10926,12 +10918,12 @@ export const FACTS: Record<string, Fact> = {
   ukVfsPakistan: {
     id: 'uk.vac.pakistan-2026-12',
     claim:
-      'UK visa application centres in Pakistan (VFS Global): Islamabad, Park Road, Chattha Bakhtawar, Chak Shahzad; Lahore, Ground Floor, MCT Madina Corporate Tower, 8 Queens Road; Karachi, Bahria Complex IV, Ground Floor, Chaudhary Khaliq-uz-Zaman Road, Gizri, Clifton. Monday to Friday 08:00 to 17:00, submissions until 15:00. Mirpur is a premium centre, Monday to Wednesday.',
+      'UK visa application centres in Pakistan (VFS Global): Islamabad, Park Road, Chattha Bakhtawar, Chak Shahzad; Lahore, Ground Floor, MCT Madina Corporate Tower, 8 Queens Road; Karachi, Bahria Complex IV, Ground Floor, Chaudhary Khaliq-uz-Zaman Road, Gizri, Clifton. Monday to Friday 08:00 to 17:00, submissions until 15:00. Mirpur is a premium centre, Monday to Wednesday: Hanif Plaza, Sector D-4, New Mirpur City, with a GBP 158 premium charge for each appointment.',
     provenance: 'primary',
     source: 'VFS Global, UK in Pakistan: attend a centre',
     sourceUrl: 'https://visa.vfsglobal.com/pak/en/gbr/attend-centre',
-    checked: '2026-12-20',
-    note: 'The Mirpur page returned an error, so its address is not printed. VFS blocks scripts; read it in a browser.',
+    checked: '2027-01-01',
+    note: 'VFS blocks scripts; read it in a browser. Mirpur: visa.vfsglobal.com/pak/en/gbr/attend-centre/mirpur.',
   },
   ukVfsMissedAppointment: {
     id: 'uk.vac.missed-appointment-2026-10',
@@ -11041,7 +11033,7 @@ export const FACTS: Record<string, Fact> = {
   esVisitFees: {
     id: 'es.visit.fees-2026-12',
     claim:
-      'Spain tourist visa in Pakistan: PKR 29,578 (adult), 14,789 (child 6 to 11), service charge 5,554. The centre announced a fee change for the end of December 2026.',
+      'Spain tourist visa in Pakistan: PKR 26,448 (adult), 13,224 (child 6 to 11), service charge 4,966, after the change at the end of December 2026.',
     provenance: 'primary',
     source: 'Spain Visa Application Centre, Intiana (thespainvisa.com)',
     sourceUrl: 'https://thespainvisa.com/short-term-visa-tourist.php',

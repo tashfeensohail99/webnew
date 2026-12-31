@@ -28,6 +28,10 @@ const PAGE = 'switzerland-visit-visa';
 
 const FAQS = [
   {
+    q: 'Switzerland ka visa kitne ka hai?',
+    a: `Switzerland ke visit visa ki sarkari fee €${SCHENGEN_FEE.adult} hai, yani taqreeban ${eurInPkr(SCHENGEN_FEE.adult).replace('about ', '')}. 6 se 11 saal ke bachon ke liye €${SCHENGEN_FEE.child} hai, yani taqreeban ${eurInPkr(SCHENGEN_FEE.child).replace('about ', '')}. Rupay mein asal raqam embassy tay karti hai, aur visa centre ke charges alag hain.`,
+  },
+  {
     q: 'What is the Switzerland visa price in Pakistan?',
     a: `€${SCHENGEN_FEE.adult} for an adult and €${SCHENGEN_FEE.child} for a child from 6 to 11, ${eurInPkr(SCHENGEN_FEE.adult)} and ${eurInPkr(SCHENGEN_FEE.child)} at our rate. The embassy sets its own rupee amount, and the visa centre adds a service charge. Neither comes back after a refusal.`,
   },
@@ -90,7 +94,7 @@ export default function SwitzerlandVisitVisaPage() {
         />
         <Prose>
           <p>
-            The rupee column is our own conversion at the December 2026 rate. The embassy sets the amount you really pay and can change it at any time, so expect a little
+            The rupee column is our own conversion at the January 2027 rate. The embassy sets the amount you really pay and can change it at any time, so expect a little
             more. Its <Out href={S.chFees}>fees page</Out> has the current sheet. The visa centre charges for its service on top.
           </p>
         </Prose>
@@ -156,9 +160,9 @@ export default function SwitzerlandVisitVisaPage() {
         />
         <Prose>
           <p>
-            That is a large fall in one year. The figures do not say why. They do mean that a file that would have passed before may not pass now. Compare every country on our{' '}
-            <Link href="/europe/schengen-visa-pakistan" className={a}>
-              Schengen visa page
+            That is a large fall in one year. The figures do not say why. They do mean that a file that would have passed before may not pass now. Compare every country on our page about the{' '}
+            <Link href="/europe/easiest-schengen-visa-pakistan" className={a}>
+              easiest Schengen visa from Pakistan
             </Link>
             .
           </p>

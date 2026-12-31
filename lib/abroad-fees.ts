@@ -9,7 +9,7 @@
  * - Schengen: European Commission, Applying for a Schengen visa;
  * - Italy: Consulate General in Karachi, fees for October to December 2026. The
  *   Islamabad embassy's page stopped at September 2026 and showed the same amounts.
- * - rupees per pound: HMRC's monthly rate for December 2026.
+ * - rupees per pound: HMRC's monthly rate for January 2027.
  *
  * RE-CHECK MONTHLY with lib/official-fees.ts. Italy changes its rupee amounts every
  * three months (next: January 2027). When a number changes, update it here, then the
@@ -24,12 +24,12 @@ export const UK_SRC = {
   fees: 'https://www.gov.uk/government/publications/visa-regulations-revised-table/home-office-immigration-and-nationality-fees-8-october-2026',
   surcharge: 'https://www.gov.uk/healthcare-immigration-application/how-much-pay',
   times: 'https://www.gov.uk/guidance/visa-processing-times-applications-outside-the-uk',
-  faster: 'https://www.gov.uk/faster-decision-visa-settlement/applying-outside-uk',
+  faster: 'https://www.gov.uk/faster-decision-visa-settlement/applying-from-outside-the-uk',
   tb: 'https://www.gov.uk/government/publications/tuberculosis-test-for-a-uk-visa-clinics-in-pakistan/tuberculosis-testing-in-pakistan',
   family: 'https://www.gov.uk/uk-family-visa',
   visitor: 'https://www.gov.uk/standard-visitor/apply-standard-visitor-visa',
   student: 'https://www.gov.uk/student-visa',
-  rate: 'https://www.trade-tariff.service.gov.uk/exchange_rates/view/2026-12',
+  rate: 'https://www.trade-tariff.service.gov.uk/exchange_rates/view/2027-1',
 } as const;
 
 /** Pounds, one person, applying from outside the UK. */
@@ -51,7 +51,8 @@ export const UK_FEE = {
   surchargeAdult: 1035,
 } as const;
 
-export const PKR_PER_GBP = 363.6878;
+/** HMRC's monthly rate for January 2027 (December 2026 was 363.6878). Update with the pages that name the month: search "January 2027 rate". */
+export const PKR_PER_GBP = 352.4211;
 export const gbp = (n: number) => `£${n.toLocaleString('en-GB')}`;
 /** Rounded to the nearest 500 rupees, because the rate moves. */
 export const gbpInPkr = (n: number) => `about PKR ${(Math.round((n * PKR_PER_GBP) / 500) * 500).toLocaleString('en-GB')}`;

@@ -275,6 +275,13 @@ export default function VisitorVisaBankStatementPage() {
             six months of business bank statements.
           </p>
           <p>
+            No payslip or tax return? Our visit visa guide shows{' '}
+            <Link href="/canada-visit-visa#can-you-apply-for-a-canada-visit-visa-without-a-payslip-or-tax-return" className={a}>
+              what housewives, freelancers and retired people can send
+            </Link>{' '}
+            instead.
+          </p>
+          <p>
             Tax records are a check on consistency. The Federal Board of Revenue uses an individual’s CNIC
             as the National Tax Number, and returns are filed online through{' '}
             <Out href={SRC.fbrRegister}>Iris</Out>. An online return includes a{' '}

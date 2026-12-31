@@ -16,6 +16,11 @@ import Link from 'next/link';
  * paragraphs 8 to 11). Sponsor compliance: Student sponsor compliance guidance,
  * paragraphs 2.12 to 2.55 and 2.87 to 2.88 (updated 6 November 2026).
  *
+ * Re-read on 1 January 2027: ST 3.3, SW 3.3 and the visa brake page are the same, and
+ * HC 791 (10 December 2026) does not touch the brake. The compliance page is now stamped
+ * 31 December 2026, but that day's change was to two other sponsor guides: its text is
+ * still version 06/2026 and every paragraph used here reads the same.
+ *
  * Not printed, because they are neither law nor official statistics: the impact
  * assessment's threshold numbers and its 18-month initial review period, the
  * press release's asylum percentages, and the Basic Compliance Assessment
@@ -160,6 +165,10 @@ export default function UkVisaBrakePakistan() {
         also named only these four countries.
       </p>
       <p>
+        We read both rules again on 1 January 2027, and nothing had changed. The latest Statement of
+        Changes, HC 791 of 10 December 2026, does not touch the brake either.
+      </p>
+      <p>
         So an application made on a Pakistani passport is, in GOV.UK’s words, processed as normal. The
         usual requirements and refusal grounds still apply.
       </p>
@@ -212,7 +221,7 @@ export default function UkVisaBrakePakistan() {
       <p>These apply to every nationality, Pakistanis included:</p>
       <ul>
         <li>
-          <strong>Student funds.</strong> The living-cost amount you must show rises for applications made
+          <strong>Student funds.</strong> The living-cost amount you must show rose for applications made
           from 30 November 2026. See{' '}
           <Link href="/blog/uk-student-visa-funds-30-november-2026" className={a}>
             the funds you must show from 30 November 2026
@@ -251,6 +260,14 @@ export default function UkVisaBrakePakistan() {
       <p>
         A refused visa counts against the sponsor that issued the CAS. That gives universities a reason
         to check applicants carefully before issuing one.
+      </p>
+      <p>
+        Pakistan is not on the list, but a smaller share of its students’ applications now succeeds. The{' '}
+        <Link href="/study-visa-ratio-pakistan/uk" className={a}>
+          UK visa ratio for Pakistani students
+        </Link>{' '}
+        was 89% in 2025 and 72% from January to September 2026. We worked out both from the Home Office’s
+        own counts, leaving out withdrawn applications.
       </p>
 
       <h2>How can you check the list yourself?</h2>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
+import { NumberTable } from '@/components/NumberTable';
 import { OnThisPage } from '@/components/OnThisPage';
 import { ReviewedBy } from '@/components/ReviewedBy';
 import { PageHero, Section, SectionHeading, Callout, FAQ, CTASection, Prose, ShortAnswer } from '@/components/ui';
@@ -12,6 +13,13 @@ import { site, SERVICE } from '@/lib/site';
  * Share of Canadian temporary-residence applications approved, by nationality.
  * Counts are IRCC's; the division is ours (lib/ircc-approvals.ts has the limits).
  * Refresh monthly with scripts/ircc-approvals.py. Read 16 December 2026.
+ *
+ * Batch 57 (31 December 2026) added the Bangladesh and India sections, from the same counts
+ * and with the same limits. Read that day and typed here: IRCC's own approval rates for new
+ * study permits by country of residence, 2022, 2023 and January 2024 (brief of 28 February
+ * 2024); the visitor visa refusal rates for all countries (brief of 4 May 2026); and India's
+ * 81% for December 2024 (minister's transition binder, March 2025). IRCC gives no yearly
+ * visitor visa rate for either country, so never print one.
  */
 export const metadata: Metadata = {
   title: 'Canada Visa Approval Rate by Country',
@@ -21,6 +29,10 @@ export const metadata: Metadata = {
 };
 
 const PATH = '/tools/visa-approval-rates';
+const COMMITTEES = 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/committees';
+const STUDENTS_2024 = `${COMMITTEES}/cimm-feb-28-2024/intake-output-issued.html`;
+const VISITORS_2026 = `${COMMITTEES}/cimm-may-04-2026/management-expired-cancelled-visas.html`;
+const BINDER_2025 = 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/transition-binders/minister-2025-03/visa-integrity.html';
 const a = 'font-semibold text-accent-500 link-underline';
 const Out = ({ href, children }: { href: string; children: ReactNode }) => (
   <a href={href} rel="noopener noreferrer" target="_blank" className={a}>
@@ -28,11 +40,30 @@ const Out = ({ href, children }: { href: string; children: ReactNode }) => (
   </a>
 );
 
+/** One nationality, year by year, from the same counts as the tool. */
+function CountryTable({ name, people }: { name: string; people: string }) {
+  const r = countries[name];
+  return (
+    <NumberTable
+      caption={`Applications from ${people} decided and approved by IRCC, by year`}
+      columns={['Year', 'Decided', 'Approved', 'Share', 'Visit visas approved']}
+      rows={YEARS.map((y, i) => ({
+        label: yearLabel(y),
+        cells: [n(r.p[i]), n(r.a[i]), <strong key="s" className="text-ink-900">{shareOf(name, y)}%</strong>, n(r.v[i])],
+      }))}
+    />
+  );
+}
+
 export default function ApprovalRatesPage() {
   const rows: ApprovalRow[] = Object.entries(countries).map(([k, r]) => [k, YEARS.map((_, i) => [r.p[i], r.a[i], r.v[i]])]);
   const pct = (c: string) => `${shareOf(c, LATEST)}%`;
   const top = ranked.slice(0, 5);
   const low = ranked.slice(-5).reverse();
+  const last = YEARS.length - 1;
+  const prev = YEARS[last - 1];
+  const bd = countries.Bangladesh;
+  const india = countries.India;
 
   const faqs = [
     {
@@ -41,11 +72,11 @@ export default function ApprovalRatesPage() {
     },
     {
       q: 'Does IRCC publish an approval rate by country?',
-      a: 'Not as a rate. IRCC publishes two monthly tables by country: applications finalized, and applications approved. This page divides one by the other. The counts are IRCC’s and the percentages are ours.',
+      a: 'Not in its monthly data. IRCC publishes two monthly tables by country: applications finalized, and applications approved. This page divides one by the other. The counts are IRCC’s and the percentages are ours. Now and then IRCC gives Parliament a rate for one type of permit, such as new study permits.',
     },
     {
       q: 'Is this the approval rate for visit visas?',
-      a: 'No. The figures combine visitor visas, study permits, work permits and extensions, because IRCC does not split the approved table by type. IRCC does publish how many visitor visas it approved for each country, and the tool shows that count too.',
+      a: 'No. The figures combine visitor visas, study permits, work permits and extensions, because IRCC does not split the approved table by type. IRCC does publish how many visitor visas it approved for each country, and the tool shows that count too. For all countries together, IRCC says it refused 51% of visitor visa applications in 2025, 54% in 2024 and 39% in 2023.',
     },
     {
       q: 'Does a low rate mean my visa will be refused?',
@@ -167,6 +198,55 @@ export default function ApprovalRatesPage() {
       </Section>
 
       <Section tone="alt">
+        <SectionHeading eyebrow="Bangladesh" id="bangladesh" title="What is the Canada visa ratio from Bangladesh?" subtitle="Visits, study, work and extensions, counted together." />
+        <p className="mt-8 max-w-3xl text-ink-600 text-pretty">
+          The Canada visa ratio from Bangladesh was {pct('Bangladesh')} from {SO_FAR}: Canada approved {n(bd.a[last])} of the {n(bd.p[last])} applications it decided
+          for Bangladeshis. It was {shareOf('Bangladesh', prev)}% in {prev}.
+        </p>
+        <CountryTable name="Bangladesh" people="Bangladeshis" />
+        <Prose>
+          <p>
+            <strong>Visit visas.</strong> There is no official Canada visit visa ratio from Bangladesh. IRCC approved {n(bd.v[last])} visitor visas for Bangladeshis
+            from {SO_FAR}, but it does not say how many it refused.
+          </p>
+          <p>
+            <strong>Students.</strong> The last official Canada visa ratio for Bangladeshi students is 39%, for 2023: IRCC approved 5,452 new study permits and refused
+            8,450. It was 50% in 2022, and 18% in January 2024 alone. These are <Out href={STUDENTS_2024}>IRCC’s own rates</Out>, by country of residence. We found
+            nothing newer.
+          </p>
+          <p>
+            The yearly share counts withdrawn applications as decided, and it includes extensions by people already in Canada, which are approved more often. So the share among
+            first-time applicants from Bangladesh may be lower.
+          </p>
+        </Prose>
+      </Section>
+
+      <Section tone="paper">
+        <SectionHeading eyebrow="India" id="india" title="What is the Canada visa success rate for Indians?" subtitle="Visits, study, work and extensions, counted together." />
+        <p className="mt-8 max-w-3xl text-ink-600 text-pretty">
+          The Canada visa success rate for Indians was {pct('India')} from {SO_FAR}: Canada approved {n(india.a[last])} of the {n(india.p[last])} applications it
+          decided. It was {shareOf('India', prev)}% in {prev}.
+        </p>
+        <CountryTable name="India" people="Indians" />
+        <Prose>
+          <p>
+            <strong>Visitor visas.</strong> IRCC publishes no yearly visitor visa success rate for India. It approved {n(india.v[last])} visitor visas for Indians from{' '}
+            {SO_FAR}. A <Out href={BINDER_2025}>briefing for its minister</Out> gave one month only: an 81% visa refusal rate for India in December 2024. For all
+            countries together, IRCC <Out href={VISITORS_2026}>refused 51%</Out> of visitor visa applications in 2025.
+          </p>
+          <p>
+            <strong>Students.</strong> The last official yearly study visa success rate for India is 73%, for 2023: IRCC approved 218,764 new study permits and refused
+            80,640. It was 54% in 2022. These are <Out href={STUDENTS_2024}>IRCC’s own rates</Out>, by country of residence, from before the student cap of 2024. For all
+            countries, IRCC refused 59% of new study permit applications in 2025.
+          </p>
+          <p>
+            The yearly share counts withdrawn applications as decided, and it includes extensions by people already in Canada, which are approved more often. So the share among
+            first-time applicants from India may be much lower.
+          </p>
+        </Prose>
+      </Section>
+
+      <Section tone="alt">
         <SectionHeading eyebrow="Read this before you quote it" title="What do these approval rates leave out?" />
         <Prose>
           <ul>
@@ -212,6 +292,11 @@ export default function ApprovalRatesPage() {
             temporary resident applications finalized, the same applications approved, and visitor visas approved.
           </p>
           <p>
+            The student rates for Bangladesh and India are from IRCC’s <Out href={STUDENTS_2024}>brief of 28 February 2024</Out>. The visitor visa refusal rates for
+            all countries are from its <Out href={VISITORS_2026}>brief of 4 May 2026</Out>. India’s 81% for December 2024 is from a{' '}
+            <Out href={BINDER_2025}>briefing for the minister</Out> of March 2025. We read all three on 31 December 2026.
+          </p>
+          <p>
             Contains information licensed under the{' '}
             <Out href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</Out>. Journalists and other
             websites may reuse our percentages with a link to this page.
@@ -220,6 +305,10 @@ export default function ApprovalRatesPage() {
             More on one country: our page on the{' '}
             <Link href="/canada-visa-ratio-pakistan" className={a}>
               Canada visa ratio for Pakistanis
+            </Link>
+            . For other destinations, see the{' '}
+            <Link href="/visit-visa-ratio-pakistan" className={a}>
+              visit visa ratio from Pakistan by country
             </Link>
             . For waiting times, use the{' '}
             <Link href="/tools/processing-times" className={a}>
@@ -236,7 +325,7 @@ export default function ApprovalRatesPage() {
           <FAQ items={faqs} />
         </div>
         <div className="mx-auto mt-10 max-w-3xl">
-          <ReviewedBy updated="16 December 2026" />
+          <ReviewedBy updated="1 January 2027" />
         </div>
       </Section>
 

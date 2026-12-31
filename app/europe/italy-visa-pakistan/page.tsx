@@ -55,8 +55,12 @@ const price = (f: { eur: number; pkr: string }) => (
 
 const FAQS = [
   {
+    q: 'Italy ka visa kitne ka hai?',
+    a: `Italy ke visit visa ki sarkari fee €${ITALY_FEE.shortStay.eur} hai, yani PKR ${ITALY_FEE.shortStay.pkr} (October se December 2026 tak). University ke study visa ki fee €${ITALY_FEE.study.eur} (PKR ${ITALY_FEE.study.pkr}) aur work visa ki €${ITALY_FEE.longStay.eur} (PKR ${ITALY_FEE.longStay.pkr}) hai. Rupay ki raqam har teen mahine baad badalti hai, aur visa centre ke charges alag hain.`,
+  },
+  {
     q: 'What is the Italy visa price in Pakistan?',
-    a: 'From October to December 2026, Italy’s consulate in Karachi charges PKR 29,240 (€90) for a short-stay visa, PKR 16,250 (€50) for a university study visa and PKR 37,690 (€116) for other long-stay visas, including work. Italy resets the rupee amounts every three months.',
+    a: 'For October to December 2026, Italy’s consulate in Karachi listed PKR 29,240 (€90) for a short-stay visa, PKR 16,250 (€50) for a university study visa and PKR 37,690 (€116) for other long-stay visas, including work. It resets the rupee amounts every three months. On 1 January 2027 its page did not show the new ones yet.',
   },
   {
     q: 'Can I apply for an Italy work visa myself from Pakistan?',
@@ -115,7 +119,7 @@ export default function ItalyVisaPakistanPage() {
         <SectionHeading
           eyebrow="Types and price"
           title="Which Italy visa do you need, and what is the price in Pakistan?"
-          subtitle="Official consular fees for October to December 2026. The visa centre may add its own service charge."
+          subtitle="Official consular fees for October to December 2026, still the latest on the consulate’s page on 1 January 2027. The visa centre may add its own service charge."
         />
         <CompareTable
           caption="Italian visa types for applicants in Pakistan, the fee, and who has to start the process"
@@ -166,6 +170,13 @@ export default function ItalyVisaPakistanPage() {
           <p>
             There is a <Out href={SRC.booking}>waiting list</Out> for work and family visas. The embassy says
             everyone on it will get an appointment. For study visas, the centre contacts you.
+          </p>
+          <p>
+            Italy also decides visit visas for Malta, which has no embassy here. See{' '}
+            <Link href="/embassies/european-embassies-in-pakistan" className={a}>
+              European countries with no embassy in Pakistan
+            </Link>
+            .
           </p>
         </Prose>
         <div className="mx-auto max-w-3xl">
@@ -335,11 +346,15 @@ export default function ItalyVisaPakistanPage() {
           <p>
             In 2025, 10,809 people applied and 6,439 visas were issued. Across all Schengen countries in
             Pakistan, 54.1% of decisions were approvals. The figures come from the{' '}
-            <Out href={SCHENGEN_SRC.stats}>Commission’s yearly file</Out>, and our{' '}
+            <Out href={SCHENGEN_SRC.stats}>Commission’s yearly file</Out>. Our page on the{' '}
+            <Link href="/europe/easiest-schengen-visa-pakistan" className={a}>
+              easiest Schengen visa from Pakistan
+            </Link>{' '}
+            compares every country, and the{' '}
             <Link href="/europe/schengen-visa-pakistan" className={a}>
               Schengen visa guide
             </Link>{' '}
-            compares every country.
+            has the rules they share.
           </p>
           <p>
             These shares are for visits only. For students, see what is officially known on our{' '}

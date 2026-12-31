@@ -292,6 +292,22 @@ export default function EuropePage() {
           ))}
         </div>
 
+        <p className="mt-10 max-w-3xl text-ink-600 text-pretty">
+          Going for a visit? Read the guide for the country where you will spend the most days:{' '}
+          <Link href="/europe/germany-visa-pakistan" className="font-semibold text-accent-500 link-underline">Germany</Link>,{' '}
+          <Link href="/europe/france-visa-pakistan" className="font-semibold text-accent-500 link-underline">France</Link>,{' '}
+          <Link href="/europe/netherlands-visa-pakistan" className="font-semibold text-accent-500 link-underline">the Netherlands</Link>,{' '}
+          <Link href="/europe/belgium-visa-pakistan" className="font-semibold text-accent-500 link-underline">Belgium and Luxembourg</Link>,{' '}
+          <Link href="/europe/portugal-visa-pakistan" className="font-semibold text-accent-500 link-underline">Portugal</Link>,{' '}
+          <Link href="/europe/greece-visa-pakistan" className="font-semibold text-accent-500 link-underline">Greece</Link>,{' '}
+          <Link href="/europe/sweden-visa-pakistan" className="font-semibold text-accent-500 link-underline">Sweden</Link>,{' '}
+          <Link href="/europe/finland-visa-pakistan" className="font-semibold text-accent-500 link-underline">Finland</Link> or{' '}
+          <Link href="/europe/latvia-visa-pakistan" className="font-semibold text-accent-500 link-underline">Latvia</Link>. You can also compare the{' '}
+          <Link href="/europe/easiest-schengen-visa-pakistan" className="font-semibold text-accent-500 link-underline">official Schengen approval figures for Pakistan</Link>. If that country has no
+          embassy here, see{' '}
+          <Link href="/embassies/european-embassies-in-pakistan" className="font-semibold text-accent-500 link-underline">which embassy in Pakistan takes your visa</Link>.
+        </p>
+
         <div className="mt-10">
           <ReviewedBy updated="July 2026" />
         </div>

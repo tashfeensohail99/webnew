@@ -7,7 +7,7 @@ import { Out, textLink as a } from '@/components/Out';
 import { OtherVisits, VisitButtons, VisitCta, VisitHelp, VisitSources } from '@/components/VisitGuide';
 import { PageHero, Section, SectionHeading, Callout, FAQ, Prose, ShortAnswer } from '@/components/ui';
 import { SCHENGEN_FEE } from '@/lib/abroad-fees';
-import { SCHENGEN_RESULT, SPAIN_FEE as F, VISIT_CHECKED, VISIT_SRC as S, rs } from '@/lib/visit-fees';
+import { SCHENGEN_RESULT, SPAIN_CHECKED, SPAIN_FEE as F, VISIT_CHECKED, VISIT_SRC as S, rs } from '@/lib/visit-fees';
 
 const R = SCHENGEN_RESULT.spain;
 
@@ -28,8 +28,12 @@ const PAGE = 'spain-visit-visa';
 
 const FAQS = [
   {
+    q: 'Spain ka visa kitne ka hai?',
+    a: `Spain ke visit visa ki sarkari fee €${SCHENGEN_FEE.adult} hai. Visa centre is ke ${rs(F.adult)} leta hai, aur apni service ke ${rs(F.service)} alag. Dono cash mein dene hote hain. Rate badalta rehta hai, is liye jaane se pehle centre ki website dekh lein.`,
+  },
+  {
     q: 'What is the Spain visit visa price in Pakistan?',
-    a: `On ${VISIT_CHECKED} the visa centre’s page showed ${rs(F.adult)} for the visa and ${rs(F.service)} for its service: ${rs(F.adult + F.service)} for an adult. The centre also said the embassy had announced new fees, so check its page on the day.`,
+    a: `On ${SPAIN_CHECKED} the visa centre’s page showed ${rs(F.adult)} for the visa and ${rs(F.service)} for its service: ${rs(F.adult + F.service)} for an adult. The rupee fee went down at the end of December 2026 and can change again, so check the centre’s page on the day.`,
   },
   {
     q: 'What is the official website for a Spain visa in Pakistan?',
@@ -81,7 +85,7 @@ export default function SpainVisitVisaPage() {
         <SectionHeading
           eyebrow="Price"
           title="What is the Spain visa price in Pakistan?"
-          subtitle={`Rupee amounts on the visa centre’s page on ${VISIT_CHECKED}.`}
+          subtitle={`Rupee amounts on the visa centre’s page on ${SPAIN_CHECKED}.`}
         />
         <CompareTable
           caption="Spain visit visa fee and service charge in Pakistan"
@@ -93,10 +97,10 @@ export default function SpainVisitVisaPage() {
           ]}
         />
         <div className="mx-auto mt-10 max-w-3xl">
-          <Callout title="The fee is changing at the end of December 2026">
+          <Callout title="Spain’s rupee fee changed at the end of December 2026">
             <p>
-              The centre says the embassy has announced a change in visa fees, and it has moved appointments of 29 to 31 December to new dates. Check the{' '}
-              <Out href={S.esTourist}>fee on its page</Out> before you go, and look for an email if you had booked those days.
+              On {SPAIN_CHECKED} the centre’s page showed {rs(F.adult)} for an adult, less than before. Check the <Out href={S.esTourist}>fee on its page</Out> before you go,
+              and look for an email if you had booked 29 to 31 December, because the centre moved those appointments.
             </p>
           </Callout>
         </div>
@@ -179,9 +183,9 @@ export default function SpainVisitVisaPage() {
         />
         <Prose>
           <p>
-            Spain had {R.applied} applications in Pakistan in 2025, the third most after Germany and the Netherlands. Every country’s figure, and the source, is on our{' '}
-            <Link href="/europe/schengen-visa-pakistan" className={a}>
-              Schengen visa page
+            Spain had {R.applied} applications in Pakistan in 2025, the third most after Germany and the Netherlands. Every country’s figure, and the source, is on our page about the{' '}
+            <Link href="/europe/easiest-schengen-visa-pakistan" className={a}>
+              easiest Schengen visa from Pakistan
             </Link>
             . Do not choose a country by its ratio: you must apply to the one where you will really spend the most time.
           </p>

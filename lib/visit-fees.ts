@@ -15,12 +15,13 @@
  *   follow its older checklist (copy of December 2024) and the EU list for Pakistan;
  * - Australia: Home Affairs price list (subclass 600, tourist stream, overseas);
  * - Schengen results: European Commission 2025 file, as on /europe/schengen-visa-pakistan;
- * - rupees: HMRC monthly rates for December 2026 (363.6878 PKR, 1.9556 AUD, 1.2003 EUR
+ * - rupees: HMRC monthly rates for January 2027 (352.4211 PKR, 1.9653 AUD, 1.1944 EUR
  *   to the pound). Our conversion, for scale only.
  *
  * Japan's fee is NOT here: no official page we could open showed it, and agents
  * disagree. RE-CHECK MONTHLY with lib/official-fees.ts.
  */
+import { PKR_PER_GBP } from '@/lib/abroad-fees';
 export const VISIT_CHECKED = '28 December 2026';
 
 export const VISIT_SRC = {
@@ -82,15 +83,15 @@ export const GERMANY_RESULT = {
 
 /** Rupees, before GST. */
 export const TURKEY_FEE = { single3: 52_200, single6: 58_000, single12: 63_800, multi12: 98_600 } as const;
-/** Rupees charged by Spain's centre, before the change announced in late December 2026. */
-export const SPAIN_FEE = { adult: 29_578, child: 14_789, service: 5_554 } as const;
+/** Rupees charged by Spain's centre, re-read on 31 December 2026 and 1 January 2027 after its fee change (it was 29,578, 14,789 and 5,554 on 28 December). */
+export const SPAIN_CHECKED = '1 January 2027';
+export const SPAIN_FEE = { adult: 26_448, child: 13_224, service: 4_966 } as const;
 export const AUSTRALIA_FEE = 250;
 
 export const rs = (n: number) => `PKR ${n.toLocaleString('en-GB')}`;
-const PKR_PER_GBP = 363.6878;
 const about = (n: number) => `about PKR ${(Math.round(n / 500) * 500).toLocaleString('en-GB')}`;
-export const audInPkr = (n: number) => about((n * PKR_PER_GBP) / 1.9556);
-export const eurInPkr = (n: number) => about((n * PKR_PER_GBP) / 1.2003);
+export const audInPkr = (n: number) => about((n * PKR_PER_GBP) / 1.9653);
+export const eurInPkr = (n: number) => about((n * PKR_PER_GBP) / 1.1944);
 
 /** Share of decisions that were approvals at the country's offices in Pakistan. */
 export const SCHENGEN_RESULT = {

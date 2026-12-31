@@ -50,7 +50,7 @@ const FAQS = [
   },
   {
     q: 'How long does a Turkey visa take from Pakistan?',
-    a: 'There is no fixed time. Apply between 15 days and 3 months before you travel. The centre says every application now also needs approval from Türkiye, that times get longer in busy seasons, and that nobody can sell you a faster service.',
+    a: 'Generally at least about a month, in working days, says the visa centre. You must travel within 90 days of applying, so aim to apply two to three months before your trip. The centre’s questions page also says your travel date must be at least 15 days away. Every application now needs approval from Türkiye, and nobody can sell you a faster service.',
   },
   {
     q: 'How can I check my Turkey visa status in Pakistan?',
@@ -81,8 +81,8 @@ export default function TurkeyVisitVisaPage() {
         <VisitButtons page={PAGE} country="Turkey" />
       </PageHero>
       <ShortAnswer question="How do you get a Turkey visit visa from Pakistan?">
-        Fill in the online form and get a PNR code first: it is required from 1 January 2027. Then apply in person at an Anatolia visa centre, 15 days to 3 months before
-        you travel. A single-entry visa costs {rs(F.single3)} plus GST, in cash. The e-visa is only for holders of a valid Schengen, US, UK or Irish visa or permit.
+        Fill in the online form and get a PNR code first: it is required from 1 January 2027. Then apply in person at an Anatolia visa centre, no more than 90 days before
+        you travel. Allow at least a month. A single-entry visa costs {rs(F.single3)} plus GST, in cash. The e-visa is only for holders of a valid Schengen, US, UK or Irish visa or permit.
       </ShortAnswer>
       <OnThisPage path="/visit-visa/turkey" />
 
@@ -124,6 +124,10 @@ export default function TurkeyVisitVisaPage() {
           <p>
             The prices are on the <Out href={S.trFees}>centre’s fee page</Out>. Pay in rupees, in cash, and only against a computer-printed receipt. Nothing is returned if
             you are refused.
+          </p>
+          <p>
+            The multiple-entry visa is only for people who have already entered Turkey at least once. The <Out href={S.trRules}>centre’s rule</Out> dates from 25 November 2025
+            and asks for proof, such as entry and exit stamps. If one family member applying with you has it, the others may also apply.
           </p>
           <p>
             Travel insurance of at least $60,000 is also required. Only the policy sold through the visa centre is accepted, so do not buy one elsewhere. Ask at the

@@ -470,6 +470,11 @@ export default function CanadaFromPakistanPage() {
               Before you pay anyone, including us,{' '}
               <Link href="/canadian-immigration-lawyer-pakistan" className="font-semibold text-accent-500 link-underline">check that they are authorised to represent you</Link>.
             </p>
+            <p className="mt-3">
+              Seen an advert for a free visa or a visa lottery? Read{' '}
+              <Link href="/free-visa-pakistan" className="font-semibold text-accent-500 link-underline">how free visa scams work in Pakistan</Link>{' '}
+              first.
+            </p>
           </Callout>
         </div>
       </Section>

@@ -360,15 +360,15 @@ export default function QuebecImmigrationPage() {
           </p>
           <p>
             <strong>Business immigration.</strong> Quebec runs its own business categories, distinct
-            from the federal ones described on our{' '}
+            from the federal ones. They open and close on Quebec’s timetable. Its Investor Program and
+            Entrepreneur Program were taking applications on 1 January 2027, and both ask for spoken
+            French. The money, the fee and the stay the Investor Program needs are in our answer to{' '}
             <Link
-              href="/business-immigration"
+              href="/business-immigration#is-there-a-canada-investor-visa"
               className="font-semibold text-accent-500 link-underline"
             >
-              business immigration
-            </Link>{' '}
-            page. They open and close on Quebec’s timetable and carry their own French and residency
-            expectations.
+              “Is there a Canada investor visa?”
+            </Link>
           </p>
         </Prose>
       </Section>

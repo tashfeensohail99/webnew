@@ -56,8 +56,16 @@ const OTHERS: [string, string][] = [
   ['/visit-visa/japan', 'Japan'],
   ['/europe/schengen-visa-pakistan', 'Schengen countries'],
   ['/europe/germany-visa-pakistan', 'Germany'],
+  ['/europe/italy-visa-pakistan', 'Italy'],
+  ['/europe/france-visa-pakistan', 'France'],
+  ['/europe/netherlands-visa-pakistan', 'Netherlands'],
   ['/europe/spain-visit-visa-pakistan', 'Spain'],
   ['/europe/switzerland-visit-visa-pakistan', 'Switzerland'],
+  ['/europe/portugal-visa-pakistan', 'Portugal'],
+  ['/europe/greece-visa-pakistan', 'Greece'],
+  ['/europe/sweden-visa-pakistan', 'Sweden'],
+  ['/europe/finland-visa-pakistan', 'Finland'],
+  ['/europe/latvia-visa-pakistan', 'Latvia'],
 ];
 
 export function OtherVisits({ path }: { path: string }) {

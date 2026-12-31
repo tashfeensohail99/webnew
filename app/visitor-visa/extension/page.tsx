@@ -11,8 +11,12 @@ import {
   CTASection,
   Prose,
   Icon,
+  ShortAnswer,
 } from '@/components/ui';
+import { CompareTable } from '@/components/CompareTable';
+import { Out } from '@/components/Out';
 import { ReviewedBy } from '@/components/ReviewedBy';
+import { FEE, OFFICIAL, cad, pkr } from '@/lib/official-fees';
 import { SERVICE } from '@/lib/site';
 
 /**
@@ -23,15 +27,46 @@ import { SERVICE } from '@/lib/site';
  * and the visitor record (a status document that governs how long you may
  * remain once you are inside). Almost every avoidable overstay we see traces
  * back to someone reading the expiry date on the wrong one.
+ *
+ * Batch 57 (31 December 2026) added the fee, IRCC's current time, the 30-day and 90-day
+ * limits and the approval rates, all read that day on the pages in SRC. The restoration
+ * fee is from the fee list dated 16 December 2026, whose row says "Visa fee not needed".
+ *
+ * Checked 1 January 2027: IRCC's tool still shows this figure for "Visitor extension
+ * (Visitor record)". Guide 5551 says a stay cannot run past the passport's expiry date, and
+ * that an application rejected as incomplete counts as never sent.
+ *
+ * EXTENSION_TIME is typed by hand. It is "visitor_extension" in IRCC's file for
+ * applications made inside Canada (data-ptime-non-country-en.json), which lib/ircc-times.ts
+ * does not load. It changes often: RE-CHECK MONTHLY, or load it live.
  */
 export const metadata: Metadata = {
-  title: 'Extend Your Stay in Canada — Visitor Record Guide',
+  title: 'Visitor Record Canada: Fee, Time, How to Extend',
   description:
-    'Visitor visa versus visitor record, how to extend before your status expires, what maintained status allows, and what restoration means if it has lapsed.',
+    'Visitor record in Canada: the C$100 fee, IRCC’s current processing time, how to extend your stay before it expires, and restoration of status if it lapsed.',
   alternates: { canonical: '/visitor-visa/extension' },
 };
 
 const PAGE = 'visitor-visa-extension';
+const CHECKED = '31 December 2026';
+const EXTENSION_TIME = '248 days';
+const EXTENSION_MONTHS = 'about eight months';
+const EXTENSION_TIME_ON = '9 December 2026';
+/** Fee list row "Restore your status as a visitor". Printed as text because cad() would drop the last zero. */
+const RESTORE = 250.5;
+const RESTORE_TEXT = 'C$250.50';
+
+const IRCC = 'https://www.canada.ca/en/immigration-refugees-citizenship';
+const SRC = {
+  about: `${IRCC}/services/visit-canada/extend-stay/about.html`,
+  who: `${IRCC}/services/visit-canada/extend-stay/eligibility.html`,
+  apply: `${IRCC}/services/visit-canada/extend-stay/apply.html`,
+  after: `${IRCC}/services/visit-canada/extend-stay/after-apply.html`,
+  guide: `${IRCC}/services/application/application-forms-guides/guide-5551-applying-change-conditions-extend-your-stay-canada.html`,
+  biometrics: `${IRCC}/services/biometrics/who-needs-to-give.html`,
+  restore: 'https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1250',
+  approvals: `${IRCC}/corporate/transparency/committees/cimm-may-04-2026/comprehensive-data-package.html`,
+} as const;
 
 const TWO_DOCUMENTS = [
   {
@@ -63,11 +98,11 @@ const TWO_DOCUMENTS = [
 const STEPS = [
   {
     title: 'Work out your real expiry date',
-    body: 'Not the visa expiry. Look for the date on your visitor record, or the stamp in your passport. If you were admitted without either, the default authorised period applies from the date you entered — IRCC explains how to work it out.',
+    body: 'Not the visa expiry. Look for the date on your visitor record, or the stamp in your passport. If you have neither, IRCC says your stay ends six months from the day you entered, or when your passport expires, whichever comes first.',
   },
   {
     title: 'Apply well before that date',
-    body: 'The application must be submitted while you still hold status. Leave room for gathering documents, medicals if they apply to you, and payment problems. Applying on the final day is a risk with no upside.',
+    body: 'The application must be submitted while you still hold status, and IRCC says to apply at least 30 days before it ends. Check your passport too, because IRCC cannot extend your stay past its expiry date. Renew it early, but do not miss your status date waiting for it. Applying on the final day is a risk with no upside.',
   },
   {
     title: 'Explain why you are staying longer',
@@ -106,7 +141,7 @@ const FAQS = [
   },
   {
     q: 'My status has already expired. What now?',
-    a: 'There is a restoration mechanism in the Immigration and Refugee Protection Regulations for temporary residents who lose status, subject to a time limit set by the regulations that runs from the day status was lost. It is not automatic, IRCC charges a restoration fee on top of the extension fee, and it is refusable. Throughout that period you are out of status in Canada — restoration, if granted, gives you status going forward but does not erase the gap. Check the current time limit and fees on IRCC’s own pages before relying on either.',
+    a: `You may be able to apply to restore it, if less than 90 days have passed since your visitor status expired. The fee is ${RESTORE_TEXT}, against ${cad(FEE.visitorExtension)} for an extension made in time. It is not automatic and it can be refused. Throughout that period you are out of status in Canada. Restoration, if granted, gives you status going forward but does not erase the gap.`,
   },
   {
     q: 'Is overstaying a small administrative matter?',
@@ -117,8 +152,12 @@ const FAQS = [
     a: 'No. A visitor record is issued to people inside Canada. If you have already left, the question is a fresh visit application from abroad, not an extension.',
   },
   {
-    q: 'How much does it cost and how long does it take?',
-    a: 'IRCC publishes the current fees and current processing times on its own site, and both change. We deliberately do not print them here. Check them at the source on the day you apply.',
+    q: 'How long does a visitor visa extension take in Canada?',
+    a: `IRCC’s figure was ${EXTENSION_TIME} on ${EXTENSION_TIME_ON}, which is ${EXTENSION_MONTHS}. It is not a maximum or a promise, and it changes often, so check IRCC’s tool on the day you apply. If you applied before your status ended and you stay in Canada, you may remain while you wait.`,
+  },
+  {
+    q: 'How often does IRCC approve visitor records?',
+    a: 'IRCC approved 76% of the visitor record extensions it decided in January and February 2026, against 90% in the same months of 2025. That covers people of every nationality. It describes past files, not your chances.',
   },
   {
     q: 'Will an extension improve my chances of staying permanently?',
@@ -150,15 +189,25 @@ export default function VisitorExtensionPage() {
           <span aria-hidden="true">→</span>
         </Link>
       </PageHero>
+      <ShortAnswer question="What is a visitor record in Canada, and how long does it take?">
+        A visitor record is the document that lets you stay in Canada longer as a visitor. It costs {cad(FEE.visitorExtension)} per person, and IRCC, the immigration department, showed a
+        processing time of {EXTENSION_TIME} on {EXTENSION_TIME_ON}. Apply online at least 30 days before your status expires. If it has already expired, you may be able
+        to restore it within 90 days, for {RESTORE_TEXT}.
+      </ShortAnswer>
       <OnThisPage path="/visitor-visa/extension" />
 
       {/* ===================== VISA VS RECORD ===================== */}
       <Section tone="paper">
         <SectionHeading
           eyebrow="The distinction that matters most"
-          title="Two different documents, two different jobs"
+          id="two-different-documents-two-different-jobs"
+          title="What is a visitor record in Canada, and how is it different from a visa?"
         />
         <Prose>
+          <p>
+            <Out href={SRC.about}>A visitor record</Out> is a document that lets you stay in Canada longer, and it gives the new
+            date by which you must leave. It is not a visa, and it does not bring you back in if you travel.
+          </p>
           <p>
             Canada separates the right to travel from the right to remain. The visitor visa in your
             passport is issued abroad and does one thing: it lets you board a flight and present
@@ -190,9 +239,9 @@ export default function VisitorExtensionPage() {
           <Callout title="Check your date now, not later">
             <p>
               If you are already in Canada, find your visitor record or your entry stamp and read the
-              date on it. If there is neither, do not assume you have an open-ended stay — IRCC
-              explains the default authorised period and how it is counted from the day you entered.
-              Everything on this page depends on knowing that one date accurately.
+              date on it. If there is neither, you do not have an open-ended stay.{' '}
+              <Out href={SRC.about}>IRCC says</Out> it ends six months from the day you entered, or when your
+              passport expires, whichever comes first. Everything on this page depends on that one date.
             </p>
           </Callout>
         </div>
@@ -202,9 +251,15 @@ export default function VisitorExtensionPage() {
       <Section tone="alt">
         <SectionHeading
           eyebrow="The sequence"
-          title="Applying before your status expires"
+          id="applying-before-your-status-expires"
+          title="How do you apply for a visitor record or visitor visa extension?"
           subtitle="An extension is a fresh assessment of whether you are still a genuine temporary visitor. It is not a formality."
         />
+        <p className="mt-8 max-w-3xl text-ink-600 text-pretty">
+          You <Out href={SRC.apply}>apply for a visitor record online</Out>, from inside Canada, at least{' '}
+          <Out href={SRC.who}>30 days before your current status expires</Out>. People call this a visitor visa extension, but it is your stay that is extended, not
+          the visa.
+        </p>
         <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {STEPS.map((s, i) => (
             <li key={s.title} className="card flex flex-col p-7">
@@ -224,7 +279,8 @@ export default function VisitorExtensionPage() {
           <div>
             <SectionHeading
               eyebrow="While you wait"
-              title="Maintained status"
+              id="maintained-status"
+              title="What is maintained status while you wait?"
             />
             <Prose>
               <p>
@@ -275,10 +331,16 @@ export default function VisitorExtensionPage() {
       <Section tone="alt">
         <SectionHeading
           eyebrow="If the date has already passed"
-          title="Restoration of status"
+          id="restoration-of-status"
+          title="How does restoration of status in Canada work for a visitor?"
           subtitle="A narrower, harder and more expensive route than extending on time — and one with a deadline of its own."
         />
         <Prose>
+          <p>
+            Restoration of status lets a visitor in Canada whose status has expired ask for it back, if{' '}
+            <Out href={SRC.restore}>less than 90 days have passed</Out>. The fee is {RESTORE_TEXT}, {pkr(RESTORE)}. On form IMM 5708
+            you choose “Restore my status as a visitor” and explain why you stayed longer than allowed.
+          </p>
           <p>
             The Immigration and Refugee Protection Regulations provide a mechanism for a temporary
             resident who has lost status to apply to have it restored, without leaving Canada. It is
@@ -287,24 +349,15 @@ export default function VisitorExtensionPage() {
             common.
           </p>
           <p>
-            Three things about restoration are consistently underestimated. First, it is discretionary
-            and refusable; it is not a form you file to make the problem go away. Second, you are out
+            Three things about restoration are consistently underestimated. First, it can be refused. An
+            officer checks that you still meet the requirements of your stay and broke no other condition. Second, you are out
             of status throughout — restoration does not backdate anything, and there is no maintained
             status while it is pending. Third, the period you were out of status becomes part of your
             record. Restoration lets you carry on lawfully; it does not delete what happened.
           </p>
           <p>
-            The deadline is fixed by regulation and runs from the date status was lost, not from the
-            date you noticed — the current length of that window is published by{' '}
-            <a
-              href="https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/extend-stay/after-apply.html"
-              className="font-semibold text-accent-500 link-underline"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              IRCC
-            </a>
-            . If you think you may have fallen out of status, the useful action is to
+            The 90 days are fixed by regulation and run from the date status was lost, not from the
+            date you noticed. If you think you may have fallen out of status, the useful action is to
             establish the actual date immediately and take advice on the same day, not to wait and see
             whether anyone raises it.
           </p>
@@ -341,12 +394,12 @@ export default function VisitorExtensionPage() {
           </p>
           <p>
             <strong>Assuming no stamp means no limit.</strong> Being admitted without a stamp or a
-            visitor record does not mean the stay is open-ended. A default authorised period applies.
+            visitor record does not mean the stay is open-ended. It ends after six months at the latest.
           </p>
           <p>
-            <strong>Filing on the last day.</strong> A payment failure, a portal problem or a missing
-            document on the final day removes maintained status entirely and pushes you into
-            restoration territory for the sake of a week’s planning.
+            <strong>Filing on the last day.</strong> <Out href={SRC.guide}>IRCC’s guide</Out> says an application rejected as
+            incomplete counts as never sent. If your date has passed by then, you have no maintained status and
+            have to ask for restoration.
           </p>
           <p>
             <strong>Leaving Canada while the extension is pending.</strong> This ends maintained
@@ -418,12 +471,37 @@ export default function VisitorExtensionPage() {
 
       {/* ===================== SOURCES ===================== */}
       <Section tone="paper">
-        <SectionHeading eyebrow="Where the current details live" title="Fees, timelines and deadlines" />
+        <SectionHeading
+          eyebrow="Official figures"
+          id="fees-timelines-and-deadlines"
+          title="What is the visitor record fee and processing time?"
+          subtitle={`Read on ${CHECKED}. They change, so look at the source again on the day you apply.`}
+        />
+        <p className="mt-8 max-w-3xl text-ink-600 text-pretty">
+          A visitor record costs {cad(FEE.visitorExtension)} per person, and IRCC’s processing time for extending a visitor’s stay was{' '}
+          <strong className="text-ink-900">{EXTENSION_TIME}</strong> on {EXTENSION_TIME_ON}. That is {EXTENSION_MONTHS}, longer than the six months most visitors
+          are given.
+        </p>
+        <CompareTable
+          caption="IRCC fees for extending or restoring a visitor’s stay in Canada"
+          columns={['What you apply for', 'IRCC fee, each person', 'Rupee guide']}
+          rows={[
+            { label: 'Visitor record, before your status expires', cells: [cad(FEE.visitorExtension), pkr(FEE.visitorExtension)] },
+            { label: 'Fingerprints and a photo, if your earlier set no longer counts', cells: [cad(FEE.biometrics), pkr(FEE.biometrics)] },
+            { label: 'Restoring your status, within 90 days after it expired', cells: [RESTORE_TEXT, pkr(RESTORE)] },
+          ]}
+        />
         <Prose>
           <p>
-            Fees, processing times and application channels change. We do not print those figures here,
-            because a number that is correct today becomes a liability on a page you might read next
-            year. Read them at the source, on the day you apply.
+            The fees are on <Out href={OFFICIAL.fees}>IRCC’s list</Out> of 16 December 2026, and the time is in <Out href={OFFICIAL.times}>its processing times tool</Out>.
+            Citizens of Pakistan <Out href={SRC.biometrics}>give fingerprints for a visitor record</Out>, unless an earlier set is still valid. After an approval, the
+            paper comes by post, <Out href={SRC.after}>within six weeks</Out> of the decision letter.
+          </p>
+          <p>
+            Do not pay the extension fee once your status has ended. <Out href={SRC.guide}>IRCC’s guide</Out> says you will then be asked for the restoration fee too.
+          </p>
+          <p>
+            How often IRCC approves visitor records, in the questions below, is from its <Out href={SRC.approvals}>data package of 4 May 2026</Out>.
           </p>
           <p>
             IRCC publishes the current requirements for{' '}
@@ -467,7 +545,7 @@ export default function VisitorExtensionPage() {
           <FAQ items={FAQS} />
         </div>
         <div className="mx-auto mt-10 max-w-3xl">
-          <ReviewedBy updated="July 2026" />
+          <ReviewedBy updated={CHECKED} />
         </div>
       </Section>
 

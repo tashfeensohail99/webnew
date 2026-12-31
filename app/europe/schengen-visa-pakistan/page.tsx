@@ -24,10 +24,17 @@ import { ABROAD_CHECKED, ITALY_FEE, SCHENGEN_FEE, SCHENGEN_SRC } from '@/lib/abr
  *   embassies' own visa pages. The fingerprint rules are Visa Code Article 13, as
  *   already cited on /europe/denmark-visit-visa.
  *
- * Not confirmed on an official page we could open, so said to be unconfirmed: Lithuania,
- * Estonia, Norway, Malta, Slovenia, Croatia, Liechtenstein. Refusal grounds and appeals
+ * Countries with no office here are covered by /embassies/european-embassies-in-pakistan. Refusal grounds and appeals
  * belong to the refusals article; do not repeat them here. Re-check monthly, and the
  * statistics when the 2026 file appears (May 2027).
+ *
+ * Batch 57 (31 December 2026) added insurance, flight reservations, the country list and
+ * ETIAS. Read that day: Visa Code Articles 15 and 32 (consolidated text of 28 June 2024),
+ * the EU list for Pakistan (points 1.2 and 1.3), the German embassy's tourist list and
+ * insurer list, the Commission's Schengen area page, the official ETIAS site (both read
+ * again on 1 January 2027), and
+ * COM(2026) 682 of 1 December 2026, footnote 25 (ETIAS planned for the second quarter of
+ * 2027; eu-LISA said "2027" on 4 December). RE-CHECK the ETIAS date and Cyprus monthly.
  */
 export const metadata: Metadata = {
   title: 'Schengen Visa from Pakistan: Price, Where to Apply',
@@ -47,7 +54,18 @@ const SRC = {
     'https://pakistan.diplomatie.belgium.be/en/travel-belgium/visa-belgium-and-grand-duchy-luxembourg/general-information-schengen-visas',
   czech: 'https://mzv.gov.cz/islamabad/en/visa_1/index.html',
   denmark: 'https://um.dk/pakistan/en/travel-and-residence/visa/',
+  visaCode: 'https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02009R0810-20240628',
+  insurers: 'https://pakistan.diplo.de/pk-en/service/6-health-insurances-seite-1673134',
+  germanyTourist: 'https://pakistan.diplo.de/pk-en/service/3-tourist-visa-seite-1673122',
+  area: 'https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en',
+  visaRequired: 'https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02018R1806-20251230',
+  etias: 'https://travel-europe.europa.eu/en/etias',
+  etiasPlan:
+    'https://home-affairs.ec.europa.eu/document/download/d918b3e6-038f-4746-994a-c01d8a9ee818_en?filename=Communication+on+the+verification+of+the+full+application+of+the+Schengen+acquis+by+Cyprus.pdf',
 } as const;
+
+/** The day the country list and ETIAS were last read. */
+const ADDED = '1 January 2027';
 
 /** Country, applications 2025, share approved 2025 and 2024. Consulates located in Pakistan. */
 const RESULTS: [string, string, string, string][] = [
@@ -72,8 +90,12 @@ const RESULTS: [string, string, string, string][] = [
 
 const FAQS = [
   {
+    q: 'Europe ka visa kitne ka hai?',
+    a: `Europe ke sab 29 Schengen mulkon ke visit visa ki sarkari fee aik hi hai: €${SCHENGEN_FEE.adult}. Karachi mein Italy ke consulate ne October se December 2026 ke liye is ki fee PKR ${ITALY_FEE.shortStay.pkr} likhi thi. 6 se 11 saal ke bachon ki fee aam taur par €${SCHENGEN_FEE.child} hai.`,
+  },
+  {
     q: 'How much is a Schengen visa from Pakistan?',
-    a: 'The fee is €90 for an adult and €45 for a child aged 6 to 11, the same for every Schengen country. Younger children pay nothing. Italy’s consulate in Karachi charges PKR 29,240 for €90 from October to December 2026. The visa centre’s service charge is extra.',
+    a: 'The fee is €90 for an adult, the same for every Schengen country. A child aged 6 to 11 normally pays €45, though Greece’s visa centre lists no fee under 12. Younger children pay nothing. Italy’s consulate in Karachi charges PKR 29,240 for €90 from October to December 2026. The visa centre’s service charge is extra.',
   },
   {
     q: 'Which Schengen country is easiest to get a visa for from Pakistan?',
@@ -85,7 +107,7 @@ const FAQS = [
   },
   {
     q: 'How do I apply for a Finland visa from Pakistan now?',
-    a: 'For a short visit, through the Dutch embassy. Finland closed its embassy in Islamabad on 16 June 2026 and says the Netherlands represents it for Schengen visas. For residence permits, which students need, it sends people to the Finnish embassy in Doha.',
+    a: 'For a short visit, through the Dutch embassy. Finland closed its embassy in Islamabad on 16 June 2026 and says the Netherlands represents it for Schengen visas. For residence permits, which students need, it sends people to the VFS Global centre in Doha.',
   },
   {
     q: 'How do I apply for a Latvia visa from Pakistan?',
@@ -122,7 +144,7 @@ export default function SchengenVisaPakistanPage() {
       </PageHero>
       <ShortAnswer question="How do I get a Schengen visa from Pakistan?">
         Apply to the country where you will spend the most time, between six months and 15 days before you
-        travel. The fee is €90, about PKR 29,000, plus the visa centre’s charge. A decision normally takes 15
+        travel. The fee is €90, roughly PKR 26,000 to 30,000 depending on the embassy, plus the visa centre’s charge. A decision normally takes 15
         days and can take 45. In 2025, 54.1% of decisions in Pakistan were approvals.
       </ShortAnswer>
       <OnThisPage path="/europe/schengen-visa-pakistan" />
@@ -224,8 +246,11 @@ export default function SchengenVisaPakistanPage() {
         />
         <Prose>
           <p>
-            We could not confirm the current arrangement for Lithuania, Estonia, Norway, Malta, Slovenia, Croatia
-            or Liechtenstein on an official page. Ask that country’s foreign ministry before you pay anyone.
+            Lithuania and Estonia go through Hungary, Malta through Italy and Slovenia through Germany. Our list of{' '}
+            <Link href="/embassies/european-embassies-in-pakistan" className={a}>
+              European countries with no embassy in Pakistan
+            </Link>{' '}
+            has every one, with the official page that says so.
           </p>
           <p>
             Do not apply to a country you will not really visit because its figures look better. Officers check
@@ -271,6 +296,58 @@ export default function SchengenVisaPakistanPage() {
         </Prose>
       </Section>
 
+      {/* ===================== INSURANCE ===================== */}
+      <Section tone="alt">
+        <SectionHeading eyebrow="Insurance" title="Do you need travel insurance for a Schengen visa from Pakistan?" />
+        <Prose>
+          <p>
+            Yes. Travel insurance for a Schengen visa from Pakistan must cover at least €30,000 and be valid in every Schengen country for your whole stay. Without it, the
+            law says the visa must be refused.
+          </p>
+          <ul>
+            <li>It must pay for urgent medical care, emergency hospital treatment, and bringing you home for medical reasons or after a death.</li>
+            <li>For a multiple-entry visa, show cover for your first trip. You sign that you know you need it for later trips.</li>
+            <li>Buy it in Pakistan if you can. Someone else may buy it in your name.</li>
+          </ul>
+          <p>
+            These are the rules in <Out href={SRC.visaCode}>Article 15 of the Visa Code</Out>. The German embassy publishes a{' '}
+            <Out href={SRC.insurers}>list of insurance companies in Pakistan</Out> that meet them. That list is from March 2022, so ask the company to confirm. We found no official
+            price for a policy. Each company sets its own.
+          </p>
+        </Prose>
+      </Section>
+
+      {/* ===================== DUMMY TICKET ===================== */}
+      <Section tone="paper">
+        <SectionHeading eyebrow="Flight reservation" title="Can you use a dummy ticket for a Schengen visa?" />
+        <Prose>
+          <p>
+            Never use a fake “dummy ticket” for a Schengen visa from Pakistan; a real reservation is enough for the EU’s list. That list asks for a flight reservation, return or
+            round trip. It does not ask for a paid ticket.
+          </p>
+        </Prose>
+        <CompareTable
+          caption="Which flight papers you can use for a Schengen visa application in Pakistan"
+          columns={['Paper', 'Can you use it?']}
+          rows={[
+            { label: 'A real reservation from an airline or travel agency, in your name', cells: ['Yes. This is what the EU’s list for Pakistan asks for'] },
+            { label: 'A paid ticket', cells: ['The EU’s list does not ask for one, and you could lose the money if you are refused'] },
+            { label: 'A made-up or edited “dummy ticket”', cells: ['Never. If the officer has good reason to doubt that a paper is real, the law says the visa must be refused'] },
+          ]}
+        />
+        <Prose>
+          <p>
+            Check the booking code on the airline’s own website before you apply. If it does not open there, do not use it. Ask how long the booking stays open, because it can lapse
+            before the officer looks. That is our advice, not a rule. Some embassies ask for more than the EU does. Germany’s list wants{' '}
+            <Out href={SRC.germanyTourist}>“confirmed round trip tickets”</Out>, so read the list of your embassy.
+          </p>
+          <p>
+            The same goes for hotels. You need a real reservation for the whole stay, or proof from your host. The refusal rule is <Out href={SRC.visaCode}>Article 32 of the Visa
+            Code</Out>.
+          </p>
+        </Prose>
+      </Section>
+
       {/* ===================== TIME ===================== */}
       <Section tone="alt">
         <SectionHeading
@@ -300,8 +377,17 @@ export default function SchengenVisaPakistanPage() {
       <Section tone="paper">
         <SectionHeading
           eyebrow="Official figures"
-          title="What is the Schengen visa ratio from Pakistan?"
-          subtitle="The share of decisions that were approvals at each country’s offices in Pakistan."
+          id="what-is-the-schengen-visa-ratio-from-pakistan"
+          title="How did each Schengen country decide in 2025?"
+          subtitle={
+            <>
+              Schengen offices in Pakistan approved 54.1% of the visit visas they decided in 2025. For the ratios in order, and what changed since 2024, start with our page on the{' '}
+              <Link href="/europe/easiest-schengen-visa-pakistan" className={a}>
+                easiest Schengen visa from Pakistan
+              </Link>
+              .
+            </>
+          }
         />
         <NumberTable
           caption="Schengen short-stay visa applications and approval shares in Pakistan by country"
@@ -328,11 +414,64 @@ export default function SchengenVisaPakistanPage() {
             <Link href="/blog/schengen-visa-refusals-pakistan-2025" className={a}>
               article on Schengen refusals
             </Link>{' '}
-            covers the legal reasons and how to appeal. For degree courses, see our{' '}
+            covers the legal reasons and how to appeal. For the UK, Canada, the USA and others, see the{' '}
+            <Link href="/visit-visa-ratio-pakistan" className={a}>
+              visit visa ratio by country
+            </Link>
+            . For degree courses, see our{' '}
             <Link href="/study-visa-ratio-pakistan" className={a}>
               study visa ratio page
             </Link>
             .
+          </p>
+        </Prose>
+      </Section>
+
+      {/* ===================== COUNTRY LIST ===================== */}
+      <Section tone="alt">
+        <SectionHeading eyebrow="The 29 countries" title="Which countries are in the Schengen country list?" />
+        <Prose>
+          <p>
+            The Schengen country list has 29 countries in January 2027: 25 from the EU, plus Iceland, Liechtenstein, Norway and Switzerland. One Schengen visa from Pakistan is
+            normally valid in all of them.
+          </p>
+        </Prose>
+        <CompareTable
+          caption="The Schengen country list, and European countries that are not in it"
+          columns={['Group', 'Countries']}
+          rows={[
+            {
+              label: 'EU countries in Schengen (25)',
+              cells: [
+                'Austria, Belgium, Bulgaria, Croatia, Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Italy, Latvia, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain and Sweden',
+              ],
+            },
+            { label: 'In Schengen but not in the EU (4)', cells: ['Iceland, Liechtenstein, Norway and Switzerland'] },
+            { label: 'Not in Schengen', cells: ['The UK and Ireland have their own visas. Cyprus is in the EU, but it has not fully joined Schengen yet'] },
+          ]}
+        />
+        <Prose>
+          <p>
+            The list is from the <Out href={SRC.area}>European Commission</Out>, read on {ADDED}. Bulgaria and Romania were the last to join fully, on 1 January 2025.
+          </p>
+        </Prose>
+      </Section>
+
+      {/* ===================== ETIAS ===================== */}
+      <Section tone="paper">
+        <SectionHeading eyebrow="ETIAS" title="Do Pakistanis need ETIAS to travel to Europe?" />
+        <Prose>
+          <p>
+            No. Pakistanis need a Schengen visa, not ETIAS. ETIAS is a travel permit for people who can visit Europe without a visa, and Pakistan is on the EU’s list of
+            countries that <Out href={SRC.visaRequired}>need a visa</Out>.
+          </p>
+          <p>
+            ETIAS has not started. On {ADDED} the <Out href={SRC.etias}>official ETIAS website</Out> said it takes no applications, and that the EU will announce the date several
+            months before. A <Out href={SRC.etiasPlan}>European Commission paper of 1 December 2026</Out> says the start is planned for the second quarter of 2027.
+          </p>
+          <p>
+            If you have a visa, you will not need ETIAS as well. If you also hold a passport from a visa-free country, such as the UK, Canada or the USA, you will need it for that
+            passport once it starts. Do not pay anyone for an ETIAS now.
           </p>
         </Prose>
       </Section>
@@ -363,6 +502,54 @@ export default function SchengenVisaPakistanPage() {
                 Switzerland
               </Link>
               : the price, the centres and the 30-day appeal
+            </li>
+            <li>
+              <Link href="/europe/france-visa-pakistan" className={a}>
+                France
+              </Link>
+              : the new appointment system, the price and the money per day
+            </li>
+            <li>
+              <Link href="/europe/netherlands-visa-pakistan" className={a}>
+                Netherlands
+              </Link>
+              : the centres in three cities, the price and the bank balance
+            </li>
+            <li>
+              <Link href="/europe/portugal-visa-pakistan" className={a}>
+                Portugal
+              </Link>
+              : the appointment email, the rupee price and the closed job seeker visa
+            </li>
+            <li>
+              <Link href="/europe/greece-visa-pakistan" className={a}>
+                Greece
+              </Link>
+              : the visa centre that opened in June 2026, and the price
+            </li>
+            <li>
+              <Link href="/europe/belgium-visa-pakistan" className={a}>
+                Belgium and Luxembourg
+              </Link>
+              : one embassy for both, the service fee and the documents
+            </li>
+            <li>
+              <Link href="/europe/sweden-visa-pakistan" className={a}>
+                Sweden
+              </Link>
+              : the centre in Islamabad and the money to show for each day
+            </li>
+            <li>
+              <Link href="/europe/finland-visa-pakistan" className={a}>
+                Finland
+              </Link>
+              : how to apply through the Dutch centre now that the embassy is closed
+            </li>
+            <li>
+              <Link href="/europe/latvia-visa-pakistan" className={a}>
+                Latvia
+              </Link>
+              : which German office takes your file, by province
             </li>
             <li>
               <Link href="/europe/denmark-visit-visa" className={a}>

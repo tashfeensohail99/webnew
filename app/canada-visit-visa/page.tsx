@@ -22,18 +22,29 @@ import { SERVICE } from '@/lib/site';
  * documents, money, fee, waiting time, steps, approvals and refusals. Before that
  * it explained the officer's thinking and linked out for everything else.
  *
- * Sources, all read 17 December 2026: the Islamabad visa office checklist IMM 5869
- * (04-2026), which is what IRCC's apply page gives when you choose Pakistan; IRCC's
- * "How to apply" (page dated 2026-11-16), eligibility and after-you-apply pages; the
- * biometrics "who needs to give" page; the page on applying for a work permit from
- * inside Canada and the notice of 28 August 2024. Each is in lib/facts.ts as
- * ca.visit.*. The Abu Dhabi checklist (IMM 5853) is for the Gulf, not for Pakistan.
+ * Batch 57 (31 December 2026) added the family, housewife, freelancer and no-payslip
+ * answers, the age limit, Umrah and the Roman Urdu FAQ.
+ *
+ * Sources, all re-read 31 December 2026: the Islamabad visa office checklist IMM 5869
+ * (04-2026), which is what IRCC's apply page gives when you choose Pakistan, and the
+ * general checklist IMM 5484 (05-2026); IRCC's "How to apply" (page dated 2026-12-31),
+ * eligibility (2026-08-28) and after-you-apply (2026-12-23) pages; the biometrics "who
+ * needs to give" page (2026-11-19); minor children travelling (2025-01-23); Help Centre
+ * answers on families, CAN+ and children (2026-12-14); the page on applying for a work
+ * permit from inside Canada and the notice of 28 August 2024. The Regulations were last
+ * read on 17 December 2026: Justice Canada's site showed a security check on 31 December.
+ * Most are in lib/facts.ts as ca.visit.*. The Abu Dhabi checklist (IMM 5853) is for the
+ * Gulf, not for Pakistan. RE-CHECK MONTHLY.
+ *
+ * Checked again on 1 January 2027 against the same IRCC pages (not the Regulations) and guide
+ * 5256 (2026-03-31), which says a parent or guardian signs for anyone under 18.
  *
  * Live or shared figures, never typed here: the waiting time (lib/ircc-times.ts),
  * fees and rupees (lib/official-fees.ts), approvals (lib/ircc-approvals.ts).
  *
  * Our own words, not IRCC's: the five refusal patterns, the advice to send 12 months
- * of statements, the totals for families, and the advice on bookings.
+ * of statements, the totals for families, the advice on bookings, and the "what can
+ * fill the gap" column. IRCC's pages do not name housewives, freelancers or Umrah.
  *
  * Never print an approval rate for visit visas alone: IRCC does not publish one by
  * country. No court time limit is printed, because that fact awaits a lawyer.
@@ -44,21 +55,26 @@ export const revalidate = 21600;
 
 export const metadata: Metadata = {
   title: { absolute: 'Canada Visit Visa from Pakistan: Documents, Fee, Time' },
-  description:
-    'Canada visit visa from Pakistan: the documents on Canada’s own checklist, the official fee in rupees, the current waiting time, each step, and refusals.',
+  description: `Canada visit visa requirements from Pakistan: the official documents checklist, the ${cad(FEE.visitorVisa + FEE.biometrics)} fee in rupees, the current waiting time, each step, and refusals.`,
   alternates: { canonical: '/canada-visit-visa' },
 };
 
 const PAGE = 'canada-visit-visa';
-const CHECKED = '17 December 2026';
+const CHECKED = '31 December 2026';
+const LAW_CHECKED = '17 December 2026';
 const IRCC = 'https://www.canada.ca/en/immigration-refugees-citizenship';
 const SRC = {
   checklist: 'https://ircc.canada.ca/english/pdf/kits/forms/imm5869e.pdf',
+  general: `${IRCC}/services/application/application-forms-guides/imm5484.html`,
+  help: 'https://ircc.canada.ca/english/helpcentre/questions-answers-by-topic.asp?top=16',
+  familyHelp: 'https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=196',
+  minors: `${IRCC}/services/visit-canada/minor-children-travelling-canada.html`,
   apply: `${IRCC}/services/visit-canada/apply-visitor-visa.html`,
   eligibility: `${IRCC}/services/visit-canada/eligibility.html`,
   after: `${IRCC}/services/visit-canada/after-apply-next-steps.html`,
   biometrics: `${IRCC}/services/biometrics/who-needs-to-give.html`,
   workInside: `${IRCC}/services/work-canada/permit-inside/eligibility.html`,
+  approvals: `${IRCC}/corporate/transparency/committees/cimm-may-04-2026/management-expired-cancelled-visas.html`,
   workEnded: `${IRCC}/news/notices/ends-tpp-allowing-visitors-apply-work-permits-within-country.html`,
   family: `${IRCC}/services/application/application-forms-guides/imm5645.html`,
   r179: 'https://laws-lois.justice.gc.ca/eng/regulations/SOR-2002-227/section-179.html',
@@ -76,14 +92,14 @@ const WA = {
 const EVERYONE: { label: ReactNode; cells: ReactNode[] }[] = [
   {
     label: 'Passport',
-    cells: ['Valid for at least six months from your travel date. Include every old or cancelled passport, and colour copies of any pages with visas or stamps.'],
+    cells: ['Valid for at least six months from your travel date, with one completely blank page besides the last page. Include every old or cancelled passport, and colour copies of any pages with visas or stamps.'],
   },
   { label: 'CNIC', cells: ['A copy of your national identity card.'] },
   {
     label: 'Family Information form',
     cells: [
       <>
-        Form <Out href={SRC.family}>IMM 5645</Out>, completed, dated and signed.
+        Form <Out href={SRC.family}>IMM 5645</Out>, completed, dated and signed by each person aged 18 or over.
       </>,
     ],
   },
@@ -95,7 +111,7 @@ const EVERYONE: { label: ReactNode; cells: ReactNode[] }[] = [
 ];
 
 const IF_IT_FITS: { label: ReactNode; cells: ReactNode[] }[] = [
-  { label: 'You have a job', cells: ['A letter from your employer that grants your leave. It must give your name, position and salary, and the employer’s address and phone number.'] },
+  { label: 'You have a job', cells: ['A letter from your employer that grants your leave, dated within three months of applying. It must give your name, position and salary, and the employer’s address and phone number.'] },
   {
     label: 'You own a business',
     cells: ['Commercial registration, a tax certificate, at least six months of business bank statements, and proof that the business is active.'],
@@ -118,6 +134,39 @@ const IF_IT_FITS: { label: ReactNode; cells: ReactNode[] }[] = [
     cells: ['Proof of how the trip is funded, such as your parents’ bank statements, or your host’s job letter, pay slips and bank statements.'],
   },
   { label: 'A child under 18 is travelling', cells: ['A letter that allows the child to travel, where one is needed. It depends on who travels with them.'] },
+];
+
+/** Left: what IMM 5869 says. Right: our advice, labelled as ours on the page. */
+const NO_PAPERS: { label: string; cells: string[] }[] = [
+  {
+    label: 'Housewife',
+    cells: [
+      'If someone else pays, say who, and prove it. A spouse’s employment is one of its examples.',
+      'Your husband’s job letter and 12 months of his statements, your marriage certificate, and proof of the family and home you return to.',
+    ],
+  },
+  {
+    label: 'Freelancer or self-employed',
+    cells: [
+      'Evidence of your business: registration, licence and financial documents.',
+      'Client contracts, invoices and payment records that match the credits in your bank statements.',
+    ],
+  },
+  {
+    label: 'Job, but no payslip',
+    cells: [
+      'Payslips are only listed as extra proof. The employer’s letter with your position and salary is the paper it requires.',
+      'A signed letter on company letterhead. If you are paid in cash, say so in your covering letter.',
+    ],
+  },
+  {
+    label: 'No tax return',
+    cells: [
+      'A tax certificate is asked for only from people who own a company or business.',
+      'If you file, add the return. If you do not, let the statements and letters show your income.',
+    ],
+  },
+  { label: 'Retired', cells: ['Proof of pension is on its list of extra papers.', 'Pension credits in your statements, savings and property papers.'] },
 ];
 
 const REFUSALS = [
@@ -214,8 +263,16 @@ const FAQ_ITEMS = [
     a: 'IRCC does not list it as a requirement. It recommends sending visas and stamps from the last 10 years, because they show you have been given visas before. If you have none, your job, money and family ties have to do more of the work.',
   },
   {
-    q: 'Do children have to give fingerprints?',
-    a: 'Not if they are 13 or younger on the day you apply. People aged 80 or older are exempt too. Most other applicants must give fingerprints and a photo, unless an earlier set still counts.',
+    q: 'Is there an age limit for a Canada visit visa?',
+    a: 'No. IRCC’s eligibility page gives no minimum or maximum age. Every child needs their own application, and a parent or guardian signs it if the child is under 18. People aged 13 or younger, or 80 or older, on the day they apply do not give fingerprints. Most others must, unless an earlier set still counts.',
+  },
+  {
+    q: 'Does Umrah count as travel history for a Canada visa?',
+    a: 'We would include it, because it is travel outside Pakistan. IRCC recommends sending old passports, visas and entry and exit stamps from the last 10 years. It does not name Umrah, or say how much any trip counts. A past trip does not prove by itself that you will return from Canada.',
+  },
+  {
+    q: 'Canada ka visit visa kitne ka hai?',
+    a: `Canada ke visit visa ki sarkari fee ${cad(FEE.visitorVisa)} hai, aur fingerprints ke ${cad(FEE.biometrics)} alag hain. Aik shakhs ke liye kul ${cad(FEE.visitorVisa + FEE.biometrics)}, yani taqreeban ${pkr(FEE.visitorVisa + FEE.biometrics).replace('about ', '')} bante hain. Visa na lage to yeh fee wapas nahi milti.`,
   },
   {
     q: 'Should I book my flight before I apply?',
@@ -275,9 +332,14 @@ export default async function VisitVisaPage() {
       <Section tone="paper">
         <SectionHeading
           eyebrow="The checklist"
-          title="Which documents do you need for a Canada visit visa from Pakistan?"
+          id="which-documents-do-you-need-for-a-canada-visit-visa-from-pakistan"
+          title="Canada visit visa requirements and documents checklist (Pakistan)"
           subtitle={`From Canada’s Islamabad visa office checklist and its online application page, read on ${CHECKED}.`}
         />
+        <p className="mt-8 max-w-3xl text-ink-600 text-pretty">
+          A Canada visit visa from Pakistan needs a passport, a CNIC copy, a family information form, 12 months of bank statements and a travel plan. The second table
+          shows what to add for your own situation.
+        </p>
         <h3 className="mt-10 font-serif text-2xl text-ink-900">Everyone sends these</h3>
         <CompareTable
           caption="Documents every applicant from Pakistan sends for a Canada visitor visa"
@@ -292,8 +354,8 @@ export default async function VisitVisaPage() {
         />
         <div className="mt-8 max-w-3xl space-y-4 text-ink-600 text-pretty">
           <p>
-            The official checklist is <Out href={SRC.checklist}>IMM 5869 (PDF)</Out>, and it goes in with your application. When you apply online, IRCC also
-            gives you a personal checklist. If it asks for more, follow it.
+            The official checklist is <Out href={SRC.checklist}>IMM 5869 (PDF)</Out>, and it goes in with your application. It works together with IRCC’s{' '}
+            <Out href={SRC.general}>general list, IMM 5484</Out>. When you apply online, IRCC also gives you a personal checklist. If it asks for more, follow it.
           </p>
           <p>
             Anything not in English or French needs a certified translation. Missing papers can delay your application, and IRCC says an incomplete one may
@@ -323,8 +385,9 @@ export default async function VisitVisaPage() {
         <SectionHeading eyebrow="Proof of funds" title="How much bank balance do you need for a Canada visit visa?" />
         <div className="mt-8 max-w-3xl space-y-4 text-ink-600 text-pretty">
           <p>
-            <strong className="text-ink-900">Canada publishes no minimum balance.</strong> Its <Out href={SRC.eligibility}>eligibility page</Out> says the
-            amount depends on how long you stay, and whether you stay in a hotel or with family or friends.
+            <strong className="text-ink-900">Canada publishes no minimum bank balance for a visit visa from Pakistan.</strong> Its{' '}
+            <Out href={SRC.eligibility}>eligibility page</Out> says the amount depends on how long you stay, and whether you stay in a hotel or with family or
+            friends.
           </p>
           <p>
             The money has to fit the trip and have a history. A modest balance that clearly came from your salary is stronger than a large one that arrived
@@ -340,6 +403,77 @@ export default async function VisitVisaPage() {
         </div>
       </Section>
 
+      {/* ===================== NO PAYSLIP, NO TAX RETURN ===================== */}
+      <Section tone="paper">
+        <SectionHeading eyebrow="Housewives, freelancers, retired people" title="Can you apply for a Canada visit visa without a payslip or tax return?" />
+        <div className="mt-8 max-w-3xl space-y-4 text-ink-600 text-pretty">
+          <p>
+            Yes. A housewife, freelancer or retired person in Pakistan can apply for a Canada visit visa without payslips or a personal tax return. The{' '}
+            <Out href={SRC.checklist}>Islamabad checklist</Out> requires neither. It does require 12 months of bank statements, and proof of who is paying if it is
+            not you.
+          </p>
+        </div>
+        <CompareTable
+          caption="What to send for a Canada visit visa from Pakistan if you have no payslip, tax return or job"
+          columns={['Your situation', 'What the checklist says', 'What can fill the gap (our advice)']}
+          rows={NO_PAPERS}
+        />
+        <div className="mt-8 max-w-3xl space-y-4 text-ink-600 text-pretty">
+          <p>
+            <strong className="text-ink-900">Never buy a payslip, a job letter or a tax return.</strong> The checklist says false statements or fraudulent papers mean an
+            immediate refusal and a possible ban of five years.
+          </p>
+        </div>
+      </Section>
+
+      {/* ===================== HUSBAND, WIFE, CHILDREN ===================== */}
+      <Section tone="alt">
+        <SectionHeading eyebrow="Family visits" title="How do you visit your husband, wife or children in Canada from Pakistan?" />
+        <Prose>
+          <p>
+            From Pakistan, you apply for the same Canada visit visa as any tourist, and add an invitation letter and proof of the relationship. IRCC says a{' '}
+            <Out href={SRC.familyHelp}>husband, wife or dependent child can visit</Out> family in Canada if they meet the normal visitor rules.
+          </p>
+          <ul>
+            <li>
+              <strong>Proof of the relationship:</strong> a marriage certificate or a birth certificate. Our guides cover the{' '}
+              <Link href="/blog/nadra-marriage-certificate-canada-spouse" className={textLink}>
+                NADRA marriage certificate
+              </Link>{' '}
+              and the{' '}
+              <Link href="/canada-immigration-from-pakistan/nadra-frc" className={textLink}>
+                family registration certificate
+              </Link>
+              .
+            </li>
+            <li>
+              <strong>Your relative’s papers:</strong> the{' '}
+              <Link href="/visitor-visa/invitation-letter" className={textLink}>
+                invitation letter
+              </Link>
+              , their status in Canada, and their job letter, pay slips and bank statements if they are paying.
+            </li>
+            <li>
+              <strong>Your spouse has already sponsored you:</strong> you can still ask to visit. Once your sponsor has the acknowledgement of receipt,{' '}
+              <Out href={SRC.apply}>IRCC says</Out> your visit visa may be processed faster, without you asking for it. You must still meet every visitor rule.
+            </li>
+            <li>
+              <strong>A child travelling with one parent:</strong> a birth certificate, a letter signed by the parent who stays behind, and a copy of that
+              parent’s signed passport or CNIC. A child travelling alone needs a letter from both parents. This is on{' '}
+              <Out href={SRC.minors}>IRCC’s page for children</Out>.
+            </li>
+          </ul>
+          <p>
+            Say openly that you have a spouse or a sponsorship file in Canada. The officer still has to be satisfied that you will leave when this visit ends.
+            Parents and grandparents have a longer choice, the{' '}
+            <Link href="/visitor-visa/super-visa" className={textLink}>
+              super visa
+            </Link>
+            .
+          </p>
+        </Prose>
+      </Section>
+
       {/* ===================== FEE ===================== */}
       <Section tone="paper">
         <SectionHeading
@@ -347,6 +481,10 @@ export default async function VisitVisaPage() {
           title="What does a Canada visit visa cost in Pakistan?"
           subtitle={`From IRCC’s fee list dated ${FEES_PAGE_DATE}. The rupee amounts are our conversion and will move with your bank’s rate.`}
         />
+        <p className="mt-8 max-w-3xl text-ink-600 text-pretty">
+          A Canada visit visa from Pakistan costs {cad(one)} for one person, {pkr(one)}. That is {cad(FEE.visitorVisa)} for the visa and {cad(FEE.biometrics)}{' '}
+          for fingerprints and a photo.
+        </p>
         <CompareTable
           caption="Government fees for Canada visit visas from Pakistan, by number of people applying together"
           columns={['Who is applying', 'Visa', 'Fingerprints and photo', 'Total']}
@@ -391,10 +529,14 @@ export default async function VisitVisaPage() {
           </div>
           <div className="max-w-2xl space-y-4 text-ink-600 text-pretty">
             <p>
-              This figure comes straight from <Out href={OFFICIAL.times}>IRCC’s own tool</Out> and changes here when IRCC changes it. IRCC says it is not a
-              maximum or a guarantee.
+              A Canada visit visa from Pakistan showed a waiting time of {t.v} on {t.on}. The figure comes straight from{' '}
+              <Out href={OFFICIAL.times}>IRCC’s own tool</Out> and changes here when IRCC changes it. IRCC says it is not a maximum or a guarantee.
             </p>
             <p>It leaves out the time you need to give fingerprints. A medical exam or a missing paper can add weeks.</p>
+            <p>
+              If you had a Canadian visa in the last 10 years, or hold a valid US non-immigrant visa, such as a visitor or student visa, your file may be processed faster under{' '}
+              <Out href={SRC.help}>a programme IRCC calls CAN+</Out>. You do not ask for it. Send a copy of the US visa.
+            </p>
             <p>
               Nobody can pay to make it faster. See{' '}
               <Link href="/canada-visit-visa/processing-time" className={textLink}>
@@ -414,6 +556,10 @@ export default async function VisitVisaPage() {
       <Section tone="paper">
         <SectionHeading eyebrow="Step by step" title="How do you apply for a Canada visit visa from Pakistan?" />
         <Prose>
+          <p>
+            You apply for a Canada visit visa from Pakistan online, on IRCC’s own website, then give fingerprints in Islamabad, Lahore or Karachi. These are the
+            seven steps.
+          </p>
           <ol>
             <li>
               <strong>Collect your documents</strong> from the checklist above, and scan them clearly.
@@ -460,7 +606,8 @@ export default async function VisitVisaPage() {
             <strong className="text-ink-900">
               Canada approved {n(pk.v[last])} visitor visas for Pakistanis from {SO_FAR}.
             </strong>{' '}
-            It does not publish how many visitor visa applications it decided, so nobody has a true approval rate for visit visas.
+            It does not publish how many visitor visa applications it decided for each country, so nobody has a true approval rate for visit visas from Pakistan.
+            For all countries together, IRCC says it <Out href={SRC.approvals}>refused 51%</Out> of them in 2025.
           </p>
           <p>
             The nearest official figure counts visits, study, work and extensions together. On that count, Canada approved {shareOf('Pakistan', LATEST)}% of the
@@ -479,9 +626,9 @@ export default async function VisitVisaPage() {
         <SectionHeading eyebrow="Before you apply" title="Why are Canada visit visas from Pakistan refused?" />
         <div className="mt-8 max-w-3xl space-y-4 text-ink-600 text-pretty">
           <p>
-            One question sits under the whole application: <strong className="text-ink-900">will you leave Canada when your visit ends?</strong> The{' '}
-            <Out href={SRC.r179}>Regulations</Out> say the officer must be satisfied that you will. They do not have to prove you would stay. You have to show
-            that you will go home.
+            An officer refuses a Canada visit visa from Pakistan when they are not satisfied that{' '}
+            <strong className="text-ink-900">you will leave Canada when your visit ends</strong>. That test is in the <Out href={SRC.r179}>Regulations</Out>.
+            They do not have to prove you would stay. You have to show that you will go home.
           </p>
           <p>These are the five patterns we look for first.</p>
         </div>
@@ -507,19 +654,19 @@ export default async function VisitVisaPage() {
         <div className="card mt-10 border-l-[3px] border-l-gold-500 p-8 sm:p-10">
           <div className="max-w-2xl space-y-4 text-ink-600 text-pretty">
             <p>
-              Do not send the same file again. Read everything IRCC sent you first. Refusals since July 2025 usually come with a note from the officer that gives
-              the real reason.
-            </p>
-            <p>
-              There is{' '}
-              <Link href="/refusals/visitor-visa-appeal" className={textLink}>
-                no ordinary appeal for a visit visa
-              </Link>
-              . You can apply again with a stronger file, or{' '}
+              If Canada refused your visit visa, you can apply again with a stronger file, or{' '}
               <Link href="/refusals/judicial-review" className={textLink}>
                 ask the Federal Court to review the decision
               </Link>
+              . There is{' '}
+              <Link href="/refusals/visitor-visa-appeal" className={textLink}>
+                no ordinary appeal for a visit visa
+              </Link>
               . The court route has a short time limit, so check the date on your letter today.
+            </p>
+            <p>
+              Do not send the same file again. Read everything IRCC sent you first. Refusals since July 2025 usually come with a note from the officer that gives
+              the real reason.
             </p>
           </div>
           <div className="mt-6 flex flex-wrap items-center gap-4">
@@ -535,7 +682,11 @@ export default async function VisitVisaPage() {
 
       {/* ===================== WHICH ROUTE ===================== */}
       <Section tone="paper">
-        <SectionHeading eyebrow="Check the route" title="Is a visit visa the right application for you?" />
+        <SectionHeading eyebrow="Check the route" id="is-a-visit-visa-the-right-application-for-you" title="Which Canada visa from Pakistan do you need?" />
+        <p className="mt-8 max-w-3xl text-ink-600 text-pretty">
+          For tourism, family and other short trips, the Canada visa from Pakistan you need is the visitor visa, which most people call a visit visa. Work, study
+          and long stays by parents each have their own application.
+        </p>
         <div className="mt-10 grid gap-6 sm:grid-cols-2">
           {WAYS.map((w) => (
             <FeatureCard key={w.title} icon={<Icon name={w.icon} />} kicker={w.kicker} title={w.title} href={w.href} cta={w.cta}>
@@ -565,15 +716,15 @@ export default async function VisitVisaPage() {
             <SectionHeading eyebrow="In Canada" title="How long can you stay, and can you extend?" />
             <div className="mt-6 space-y-4 text-ink-600 text-pretty">
               <p>
-                A visitor may stay <Out href={SRC.r183}>six months</Out>, unless the officer at the border sets another date. The expiry date on the visa is not
-                how long you may stay.
+                A visitor from Pakistan may stay in Canada for <Out href={SRC.r183}>six months</Out>, unless the officer at the border sets another date. The
+                expiry date on the visa is not how long you may stay.
               </p>
               <p>
-                To stay longer, apply from inside Canada before that date. Our guide to{' '}
+                To stay longer, apply for a visitor record from inside Canada before that date. Our guide to{' '}
                 <Link href="/visitor-visa/extension" className={textLink}>
                   extending your stay
                 </Link>{' '}
-                covers it.
+                has the fee and the waiting time.
               </p>
             </div>
           </div>
@@ -581,8 +732,8 @@ export default async function VisitVisaPage() {
             <SectionHeading eyebrow="Pakistanis abroad" title="Can you apply from the Gulf instead?" />
             <div className="mt-6 space-y-4 text-ink-600 text-pretty">
               <p>
-                Yes. Apply from where you live, and prove your legal status there. The checklist is a different one, and your employer’s letter and bank statements
-                come from that country.
+                Yes. A Pakistani who lives in the Gulf applies for a Canada visit visa from there, with proof of legal status in that country. The checklist is a
+                different one, and your employer’s letter and bank statements come from that country.
               </p>
               <p>
                 We have guides for{' '}
@@ -648,16 +799,21 @@ export default async function VisitVisaPage() {
         <SectionHeading
           eyebrow="Read it at the source"
           title="Where does this information come from?"
-          subtitle={`We read each of these on ${CHECKED}. If one has changed since, follow it, not us.`}
+          subtitle={`We read these on ${CHECKED}, and the Regulations on ${LAW_CHECKED}. If one has changed since, follow it, not us.`}
         />
         <Prose>
           <ul>
             <li>
-              <Out href={SRC.checklist}>Islamabad visa office checklist, IMM 5869</Out> (April 2026)
+              <Out href={SRC.checklist}>Islamabad visa office checklist, IMM 5869</Out> (April 2026) and the <Out href={SRC.general}>general checklist, IMM 5484</Out>{' '}
+              (May 2026)
             </li>
             <li>
               IRCC: <Out href={SRC.apply}>how to apply for a visitor visa</Out>, <Out href={SRC.eligibility}>who can apply</Out> and{' '}
               <Out href={SRC.after}>after you apply</Out>
+            </li>
+            <li>
+              IRCC Help Centre: <Out href={SRC.familyHelp}>family visits</Out> and <Out href={SRC.help}>visitor questions</Out> (14 December 2026), and IRCC’s page on{' '}
+              <Out href={SRC.minors}>children travelling to Canada</Out>
             </li>
             <li>
               IRCC: <Out href={OFFICIAL.fees}>fee list</Out>, <Out href={OFFICIAL.times}>processing times</Out> and{' '}
@@ -672,7 +828,7 @@ export default async function VisitVisaPage() {
           </ul>
         </Prose>
         <div className="mx-auto max-w-3xl">
-          <ReviewedBy updated="December 2026" />
+          <ReviewedBy updated="31 December 2026" />
         </div>
       </Section>
 

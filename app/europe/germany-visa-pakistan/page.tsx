@@ -31,6 +31,10 @@ const PAGE = 'germany-visa';
 
 const FAQS = [
   {
+    q: 'Germany ka visa kitne ka hai?',
+    a: `Germany ke visit visa ki sarkari fee €${F.short} hai, yani taqreeban ${eurInPkr(F.short).replace('about ', '')}. Work, study ya family ke long-stay visa ki fee €${F.long} hai, yani taqreeban ${eurInPkr(F.long).replace('about ', '')}. Yeh fee counter par rupay mein cash di jati hai.`,
+  },
+  {
     q: 'How do I get a Germany visa appointment in Karachi?',
     a: 'Register on the consulate’s online waiting list. You cannot pick a date yourself. The consulate gives out appointments in the order people registered. It is free, and it is for people living in Sindh and Balochistan.',
   },
@@ -104,6 +108,13 @@ export default function GermanyVisaPage() {
             Fill in the travel details carefully. Karachi says it gives an appointment only when they are correct and complete. The Karachi office is at 92-A/7, Block 5,
             Clifton, and its visa section opens Monday to Friday, 8:00 am to 12:30 pm.
           </p>
+          <p>
+            Germany also decides visit visas for Latvia and Slovenia. Our list shows{' '}
+            <Link href="/embassies/european-embassies-in-pakistan" className={a}>
+              which embassy acts for each country with none here
+            </Link>
+            .
+          </p>
         </Prose>
         <div className="mx-auto mt-10 max-w-3xl">
           <Callout title="The waiting list is free">
@@ -129,7 +140,7 @@ export default function GermanyVisaPage() {
         />
         <Prose>
           <p>
-            The rupee column is our own conversion at the December 2026 rate, so expect a slightly different amount at the counter. Insurance, translations and any
+            The rupee column is our own conversion at the January 2027 rate, so expect a slightly different amount at the counter. Insurance, translations and any
             tuition or bank deposit are extra.
           </p>
         </Prose>
@@ -190,6 +201,13 @@ export default function GermanyVisaPage() {
             <li>you may work up to 20 hours a week while you search.</li>
           </ul>
           <p>
+            Portugal had a job seeker visa too, but its embassy in Islamabad now says it is closed. The details are in our{' '}
+            <Link href="/europe/portugal-visa-pakistan" className={a}>
+              Portugal visa guide
+            </Link>
+            .
+          </p>
+          <p>
             There is no “free” Germany work visa to buy. A real employer does not sell a job offer, and the government fee is the €{F.long} above.
           </p>
         </Prose>
@@ -234,9 +252,10 @@ export default function GermanyVisaPage() {
         <Prose>
           <p>
             Germany had {R.all.applied} applications in 2025, the most of any Schengen country in Pakistan, and the best approval share among those with over 1,000. That
-            describes past applicants, not your chances. You must apply to the country where you will spend the most time. Compare them on our{' '}
-            <Link href="/europe/schengen-visa-pakistan" className={a}>
-              Schengen visa page
+            describes past applicants, not your chances. You must apply to the country where you will spend the most time. All 17 are compared on our page about
+            the{' '}
+            <Link href="/europe/easiest-schengen-visa-pakistan" className={a}>
+              easiest Schengen visa from Pakistan
             </Link>
             .
           </p>

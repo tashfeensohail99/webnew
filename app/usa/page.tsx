@@ -101,7 +101,11 @@ const ROUTES = [
         <Link href="/usa/visit-visa-pakistan" className="font-semibold text-accent-500 link-underline">
           USA visit visa guide
         </Link>{' '}
-        has the price in rupees, the documents, the wait and the official refusal rate. Given a 221(g) slip instead? Read{' '}
+        has the price in rupees, the documents, the wait and the official refusal rate. Refused under section 214(b)? See{' '}
+        <Link href="/usa/214b-refusal" className="font-semibold text-accent-500 link-underline">
+          what it means and when to apply again
+        </Link>
+        . Given a 221(g) slip instead? Read{' '}
         <Link href="/blog/us-visa-221g-islamabad" className="font-semibold text-accent-500 link-underline">
           221(g) at the US Embassy Islamabad
         </Link>
@@ -271,10 +275,16 @@ export default function UsaPage() {
             <p className="mt-4 text-ink-600 text-pretty">
               From 21 January 2026, Pakistan was one of 75 countries under a US immigrant visa pause.
               A federal court order ended it on 21 August 2026, and the State Department says it is no
-              longer in effect.
+              longer in effect. On 9 December 2026 the same court told the State Department to take “all
+              reasonable steps” to decide again, by 19 March 2027, the cases it refused only because of
+              the pause. The government is fighting that order. See our{' '}
+              <Link href="/blog/us-visa-rules-pakistan-2026" className="font-semibold text-accent-500 link-underline">
+                visa pause update
+              </Link>
+              .
             </p>
             <p className="mt-4 text-ink-600 text-pretty">
-              <strong className="text-ink-900">It can change.</strong> Court-ordered changes can be
+              <strong className="text-ink-900">It can change.</strong> The US government has
               appealed, and interview scheduling has not simply snapped back. Before you pay for
               anything that ends at the consulate, check the{' '}
               <Official href={OFFICIAL.ivNotice}>State Department’s notice</Official> and the{' '}

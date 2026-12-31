@@ -163,6 +163,14 @@ export default function BusinessVisitorPage() {
             visitor and then doing work is unauthorised work: it can end your stay, and it becomes a
             disclosed fact on every application you ever make afterwards.
           </p>
+          <p>
+            People also say “business visa” when they mean a permit to run a company in Canada, or
+            permanent residence for owners. Our page on{' '}
+            <Link href="/business-immigration" className="font-semibold text-accent-500 link-underline">
+              what a Canada business visa can mean
+            </Link>{' '}
+            compares them and says which are open.
+          </p>
         </Prose>
       </Section>
 

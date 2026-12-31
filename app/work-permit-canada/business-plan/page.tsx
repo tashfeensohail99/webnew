@@ -282,6 +282,13 @@ export default function C11BusinessPlanPage() {
           </Link>
           .
         </p>
+        <p className="mx-auto mt-4 max-w-3xl text-ink-600 text-pretty">
+          Before you put a start date in the plan or sign a lease, check the{' '}
+          <Link href="/work-permit-canada/processing-time" className="font-semibold text-accent-500 link-underline">
+            C11 work permit processing time
+          </Link>
+          .
+        </p>
         <div className="mx-auto mt-10 max-w-3xl">
           <ReviewedBy updated="October 2026" />
         </div>

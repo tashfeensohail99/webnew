@@ -27,9 +27,24 @@ import { US_CHECKED, US_FEE, US_REFUSED, US_SRC, US_WAIT, usd, usdInPkr } from '
  * advice to answer the last refusal first, and the advice to match the DS-160 to
  * your papers. Never print a bank balance: there is no official one.
  *
- * /usa stays the page for every US route; /blog/us-visa-rules-pakistan-2026 for the
- * 2026 rule changes; /blog/us-visa-221g-islamabad for a 221(g) slip. Re-check
- * monthly with lib/us-visas.ts.
+ * Added 31 December 2026 (batch 57): booking the appointment, the photo, the interview
+ * questions and the status check. Read that day: the appointment service's steps 2 to 6,
+ * its FAQs and 221(g) page, the embassy's visa pages, and the Foreign Affairs Manual on
+ * visitors (9 FAM 402.2-2). Photo rules are from Wayback copies of 9 July 2026 (photos)
+ * and 2 July 2026 (digital images), the CEAC form from a copy of 24 December
+ * 2026, and CEAC showing "Refused" for 221(g) from a copy of 13 July 2026.
+ * The interview questions are ours, built from the manual's points: we found no official
+ * list. Do not chase "DS-160 form" searches; link the official form.
+ *
+ * Checked again 1 January 2027: the appointment service's steps 2 to 6 and its collection
+ * pages. Those give the appointment page as a required paper, premium delivery at PKR 2,300
+ * from 5 November 2026 (step 6 still says PKR 1,900), and collection in person only from 16
+ * November 2026. The wait table's own date is 18 June 2026; 9 July is the archive copy.
+ *
+ * /usa stays the page for every US route; /usa/214b-refusal for a 214(b) refusal;
+ * /blog/us-visa-rules-pakistan-2026 for the 2026 rule changes;
+ * /blog/us-visa-221g-islamabad for a 221(g) slip. Re-check monthly with
+ * lib/us-visas.ts.
  */
 export const metadata: Metadata = {
   title: { absolute: 'USA Visit Visa from Pakistan: Price, Documents, Wait' },
@@ -39,6 +54,17 @@ export const metadata: Metadata = {
 };
 
 const PAGE = 'usa-visit-visa';
+const READ = '31 December 2026';
+const BOOK = 'https://www.usvisascheduling.com/';
+const UTD_FORM = 'https://www.ustraveldocs.com/pk/en/step-2';
+const UTD_TRACK = 'https://www.ustraveldocs.com/pk/en/step-6';
+const UTD_FAQ = 'https://www.ustraveldocs.com/pk/en/general-information';
+const UTD_COLLECT = 'https://www.ustraveldocs.com/pk/en/collection-locations';
+const UTD_PICKUP = 'https://www.ustraveldocs.com/pk/en/retrieving-your-documents';
+const CEAC = 'https://ceac.state.gov/CEACStatTracker/Status.aspx?App=NIV';
+const PHOTO = 'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos.html';
+const PHOTO_FILE = 'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html';
+const FAM_VISITOR = 'https://fam.state.gov/fam/09FAM/09FAM040202.html';
 
 const CAN = [
   {
@@ -63,8 +89,8 @@ const CAN = [
 
 const FAQS = [
   {
-    q: 'What is the America visit visa price in Pakistan?',
-    a: `${usd(US_FEE.visitor)} for each person, ${usdInPkr(US_FEE.visitor)}. Children pay the same. You do not get it back if you are refused, and you pay again if you apply again.`,
+    q: 'What is the America visa price in Pakistan in rupees?',
+    a: `An American visit visa costs ${usd(US_FEE.visitor)} for each person, ${usdInPkr(US_FEE.visitor)}. Children pay the same. You do not get it back if you are refused, and you pay again if you apply again.`,
   },
   {
     q: 'How much bank statement is required for a USA visit visa?',
@@ -97,6 +123,10 @@ const FAQS = [
   {
     q: 'Do I need to make my social media public for a US visit visa?',
     a: 'B1/B2 visitor visas are not on the embassy’s list of visas whose applicants must set their accounts to public. Students and exchange visitors are. Keep your profiles honest and in line with your form.',
+  },
+  {
+    q: 'America ka visa kitne ka hai?',
+    a: `America ka visit visa (B1/B2) ${usd(US_FEE.visitor)} ka hai, yani taqreeban ${usdInPkr(US_FEE.visitor).replace('about ', '')} har shakhs ke liye. Bachon ki fee bhi itni hi hai. Visa reject ho jaye to yeh fee wapas nahi milti, aur dobara apply karne par phir se deni hoti hai.`,
   },
 ];
 
@@ -137,7 +167,7 @@ export default function UsaVisitVisaPage() {
         <SectionHeading
           eyebrow="Price"
           title="What is the USA visa price in Pakistan?"
-          subtitle="The fee depends on the visa. Each person pays, children included, and it is not returned after a refusal."
+          subtitle={`An American visit visa costs ${usd(US_FEE.visitor)} for each person applying in Pakistan, ${usdInPkr(US_FEE.visitor)}. Children pay too, and it is not returned after a refusal.`}
         />
         <CompareTable
           caption="US visa application fees for people applying in Pakistan, in dollars with a rupee guide"
@@ -210,7 +240,7 @@ export default function UsaVisitVisaPage() {
         <SectionHeading
           eyebrow="Documents"
           title="Which documents do you need for a US visit visa?"
-          subtitle="Four are required. The rest are your proof, and the officer may or may not look at them."
+          subtitle="Five are required at a US visit visa interview in Pakistan. The rest are your proof, and the officer may or may not look at them."
         />
         <CompareTable
           caption="Documents for a US visit visa interview and what each one is for"
@@ -218,6 +248,7 @@ export default function UsaVisitVisaPage() {
           rows={[
             { label: 'Passport', cells: ['Required', 'Who you are. Valid for at least six months beyond your stay'] },
             { label: 'DS-160 confirmation page', cells: ['Required', 'That your online form was submitted'] },
+            { label: 'Appointment confirmation page', cells: ['Required', 'That you have an interview that day'] },
             { label: 'Fee receipt', cells: ['Required', 'That you paid'] },
             { label: 'Photo', cells: ['Required', 'Uploaded with the form. Bring a printed one if the upload fails'] },
             { label: 'Job letter or business papers', cells: ['Your choice', 'Work to come back to, and leave for these dates'] },
@@ -242,8 +273,36 @@ export default function UsaVisitVisaPage() {
         </div>
       </Section>
 
-      {/* ===================== STEPS ===================== */}
+      {/* ===================== PHOTO ===================== */}
       <Section tone="alt">
+        <SectionHeading
+          eyebrow="Photo"
+          title="What are the US visa photo requirements?"
+          subtitle="A US visa photo is a square colour picture, 600 to 1,200 pixels on each side. It must be under six months old, on a white or off-white background."
+        />
+        <CompareTable
+          caption="US visa photo rules for the DS-160 form"
+          columns={['Rule', 'What the State Department asks for']}
+          rows={[
+            { label: 'File', cells: ['JPEG, no larger than 240 KB, 600 x 600 to 1,200 x 1,200 pixels'] },
+            { label: 'Printed photo', cells: ['2 x 2 inches (51 x 51 mm)'] },
+            { label: 'Background', cells: ['Plain white or off-white'] },
+            { label: 'Head and face', cells: ['Facing the camera, both eyes open. Chin to top of head fills 50% to 69% of the height'] },
+            { label: 'Glasses', cells: ['Take them off. The only exception is a medical one, with a signed statement'] },
+            { label: 'Head covering', cells: ['Only one you wear daily for religious reasons. Your full face must show, with no shadow on it'] },
+            { label: 'Editing', cells: ['No filters or changes to how you look'] },
+          ]}
+        />
+        <Prose>
+          <p>
+            These are from the State Department’s <Out href={PHOTO}>photo page</Out> and <Out href={PHOTO_FILE}>file rules</Out>. You upload the photo with the DS-160. For
+            a child under 14, the <Out href={UTD_FORM}>appointment service</Out> also asks for one printed photo at the interview.
+          </p>
+        </Prose>
+      </Section>
+
+      {/* ===================== STEPS ===================== */}
+      <Section tone="paper">
         <SectionHeading
           eyebrow="Step by step"
           title="How do you apply for a US visit visa from Pakistan?"
@@ -266,13 +325,42 @@ export default function UsaVisitVisaPage() {
             </li>
             <li>Check the booking site often. New dates are added, and you can move to an earlier one.</li>
             <li>
-              Go to the interview with your passport, confirmation page, receipt and papers. Fingerprints are usually taken there.
+              Go to the interview with your passport, DS-160 page, appointment page, receipt and papers. Fingerprints are usually taken there.
             </li>
             <li>If you are approved, your passport comes back with the visa in it. Do not buy fixed tickets before that.</li>
           </ol>
           <p>
             Everything on the DS-160 must be true, and it should match your papers and what you say. A false statement can bar you from the United States, which is far
             worse than a refusal.
+          </p>
+        </Prose>
+      </Section>
+
+      {/* ===================== APPOINTMENT ===================== */}
+      <Section tone="alt">
+        <SectionHeading eyebrow="Appointment" title="How do you book a US visa appointment in Pakistan?" />
+        <Prose>
+          <p>
+            You book a US visa appointment in Pakistan online, at <Out href={BOOK}>usvisascheduling.com</Out>, after you send the DS-160 and pay the{' '}
+            {usd(US_FEE.visitor)} fee ({usdInPkr(US_FEE.visitor)}). It is the site the embassy’s own appointment service links to. Have these ready:
+          </p>
+          <ul>
+            <li>your passport number;</li>
+            <li>the barcode number from your DS-160 confirmation page, which starts with AA;</li>
+            <li>your fee receipt number;</li>
+            <li>a separate email address for each traveller, not used on that site before.</li>
+          </ul>
+          <p>
+            Choose the same office on the DS-160 and on the booking, Islamabad or Karachi. The number on the form you bring must match the one in your booking, or you
+            cannot attend.
+          </p>
+          <p>
+            <strong className="text-ink-900">The date itself is free.</strong> The <Out href={US_SRC.fees}>official fee page</Out> lists the visa fee and nothing for a slot.
+            New dates are added, and you can move to an earlier one yourself. The number of changes is limited, so do not move for a day or two.
+          </p>
+          <p>
+            In the last official table we could read, in a copy of {US_WAIT.date}, the next visitor date in Islamabad was about {US_WAIT.islamabadNext} away. It gave no
+            figure for Karachi.
           </p>
         </Prose>
       </Section>
@@ -284,8 +372,9 @@ export default function UsaVisitVisaPage() {
         <SectionHeading eyebrow="Waiting time" title="How long is the wait for a US visit visa in Pakistan?" />
         <Prose>
           <p>
-            <strong className="text-ink-900">Months, and most of it is the wait for an interview.</strong> On the State Department’s table of {US_WAIT.date}, the next
-            visitor interview in Islamabad was about {US_WAIT.islamabadNext} away. People interviewed the month before had waited {US_WAIT.islamabadAverage} on average.
+            <strong className="text-ink-900">Months, and most of it is the wait for an interview.</strong> On the State Department’s table dated
+            18 June 2026, read in a copy of {US_WAIT.date}, the next visitor interview in Islamabad was about {US_WAIT.islamabadNext} away. People interviewed the month
+            before had waited {US_WAIT.islamabadAverage} on average.
             The table showed no figure for Karachi.
           </p>
           <p>
@@ -310,18 +399,30 @@ export default function UsaVisitVisaPage() {
       <Section tone="alt">
         <SectionHeading
           eyebrow="The interview"
-          title="What happens at the US visa interview in Islamabad or Karachi?"
-          subtitle="Since 11 August 2025, almost every applicant in Pakistan has an interview, including children and older people."
+          id="what-happens-at-the-us-visa-interview-in-islamabad-or-karachi"
+          title="What questions are asked at a US B1/B2 visa interview in Pakistan?"
+          subtitle="We found no official list of questions for a US visit visa interview in Islamabad or Karachi. But the officers’ manual says what they must check, so be ready for these."
+        />
+        <CompareTable
+          caption="What a US visa officer must check for a visit visa, and the questions to be ready for"
+          columns={['What the officer must check', 'Questions to be ready for']}
+          rows={[
+            { label: 'Why you are going', cells: ['Why this trip, and why now? Who will you stay with, and what do they do there?'] },
+            { label: 'That the visit is short', cells: ['How long will you stay? What will you do each week? Who gave you leave?'] },
+            { label: 'That you will come back', cells: ['What do you do in Pakistan? Who is waiting for you here?'] },
+            { label: 'Who is paying', cells: ['How much will it cost? What is your income, or your sponsor’s?'] },
+            { label: 'Your history', cells: ['Where have you travelled? Has any country refused you a visa?'] },
+          ]}
         />
         <Prose>
-          <p>It is short, so answer the question you are asked, plainly and truthfully. Be ready to say:</p>
-          <ul>
-            <li>why you are going, for how long, and why now;</li>
-            <li>who you will stay with, and what they do there;</li>
-            <li>what you do in Pakistan, and who is waiting for you to come back;</li>
-            <li>who is paying, and how;</li>
-            <li>where you have travelled before, and any refusal you have had.</li>
-          </ul>
+          <p>
+            The questions are our own guide, built on what the <Out href={FAM_VISITOR}>officers’ manual</Out> tells them to check. The interview is short, so answer the
+            question you are asked, plainly and truthfully.
+          </p>
+          <p>
+            The <Out href={UTD_FAQ}>appointment service</Out> says the conversation matters most, and officers often decide without looking at many papers. Since 11 August
+            2025, almost every applicant in Pakistan has an interview, including children and older people.
+          </p>
           <p>
             Leave your phone, smart watch, electronics, large bags and sealed envelopes at home or in the car. <Out href={US_SRC.interview}>They are not allowed in</Out>,
             and there is nowhere to store them. Carry your papers in a plastic bag. In Islamabad, children under 14 must come with a parent.
@@ -329,8 +430,41 @@ export default function UsaVisitVisaPage() {
         </Prose>
       </Section>
 
-      {/* ===================== RESULTS ===================== */}
+      {/* ===================== STATUS ===================== */}
       <Section tone="paper">
+        <SectionHeading eyebrow="After the interview" title="How do you check your US visa status from Pakistan?" />
+        <Prose>
+          <p>
+            Check your US visa status from Pakistan online, on the State Department’s <Out href={CEAC}>CEAC status page</Out>. Choose the nonimmigrant visa and your
+            interview office. Then enter your DS-160 number, passport number and the first five letters of your surname.
+          </p>
+          <ul>
+            <li>
+              <strong className="text-ink-900">“Refused”</strong> is also what the page shows during extra checks under{' '}
+              <Link href="/blog/us-visa-221g-islamabad" className={a}>
+                221(g)
+              </Link>
+              . Follow the letter you were given, not that one word.
+            </li>
+            <li>
+              <strong className="text-ink-900">Asking about extra checks:</strong> the consulate in Karachi says to wait 90 days first, and the appointment service says 180.
+            </li>
+            <li>
+              <strong className="text-ink-900">Your passport:</strong> you get an email and an SMS when it is ready. Since 16 November 2026 you must{' '}
+              <Out href={UTD_PICKUP}>collect it yourself</Out>, with your original photo ID. A parent can collect for a child under 18. After 14 days it goes back to the
+              embassy or consulate.
+            </li>
+            <li>
+              <strong className="text-ink-900">Paid delivery</strong> is optional, to your home or to a counter in Lahore, Multan or Sialkot. It has cost{' '}
+              <Out href={UTD_COLLECT}>PKR 2,300 for each passport</Out> since 5 November 2026, in cash. The service’s <Out href={UTD_TRACK}>tracking page</Out> still showed the old PKR 1,900 on 1 January 2027. To ask, call
+              021-111-234-111.
+            </li>
+          </ul>
+        </Prose>
+      </Section>
+
+      {/* ===================== RESULTS ===================== */}
+      <Section tone="alt">
         <SectionHeading
           eyebrow="Official results"
           title="What is the USA visit visa ratio for Pakistan?"
@@ -359,13 +493,17 @@ export default function UsaVisitVisaPage() {
             <Link href="/canada-visa-ratio-pakistan" className={a}>
               Canada visa ratio page
             </Link>
+            , or all of them on one page in the{' '}
+            <Link href="/visit-visa-ratio-pakistan" className={a}>
+              visit visa ratio by country
+            </Link>
             . Each government counts differently, so the figures are not a ranking.
           </p>
         </Prose>
       </Section>
 
       {/* ===================== REFUSALS ===================== */}
-      <Section tone="alt">
+      <Section tone="paper">
         <SectionHeading eyebrow="Refusals" title="Why are US visit visas refused, and can you apply again?" />
         <Prose>
           <p>
@@ -387,11 +525,18 @@ export default function UsaVisitVisaPage() {
           <p>
             A <Out href={US_SRC.denials}>221(g) refusal</Out> is different. The officer needs a document or more checks, and the same application can still be approved.
           </p>
+          <p>
+            Refused already? Our page on the{' '}
+            <Link href="/usa/214b-refusal" className={a}>
+              214(b) refusal
+            </Link>{' '}
+            explains the letter, what must change and when to apply again.
+          </p>
         </Prose>
       </Section>
 
       {/* ===================== RULES 2026 ===================== */}
-      <Section tone="paper">
+      <Section tone="alt">
         <SectionHeading eyebrow="Rules in 2026" title="Is Pakistan banned from US visit visas?" />
         <Prose>
           <p>
@@ -399,7 +544,7 @@ export default function UsaVisitVisaPage() {
             pages showed no visa bond notice for Pakistanis on {US_CHECKED} either.
           </p>
           <p>
-            These rules changed several times this year. Our article on{' '}
+            These rules changed several times in 2026. Our article on{' '}
             <Link href="/blog/us-visa-rules-pakistan-2026" className={a}>
               US visa rules for Pakistanis in 2026
             </Link>{' '}
@@ -409,7 +554,7 @@ export default function UsaVisitVisaPage() {
       </Section>
 
       {/* ===================== HELP ===================== */}
-      <Section tone="alt">
+      <Section tone="paper">
         <SectionHeading
           eyebrow="Our part"
           title="How do we help with a USA visit visa?"
@@ -444,7 +589,7 @@ export default function UsaVisitVisaPage() {
       </Section>
 
       {/* ===================== FAQ ===================== */}
-      <Section tone="paper">
+      <Section tone="alt">
         <SectionHeading eyebrow="Straight answers" title="What else do people ask about the US visit visa?" />
         <div className="mt-10">
           <FAQ items={FAQS} />
@@ -452,7 +597,7 @@ export default function UsaVisitVisaPage() {
       </Section>
 
       {/* ===================== SOURCES ===================== */}
-      <Section tone="alt" size="sm">
+      <Section tone="paper" size="sm">
         <SectionHeading
           eyebrow="Read it at the source"
           title="Where does this information come from?"
@@ -472,13 +617,25 @@ export default function UsaVisitVisaPage() {
               <Out href={US_SRC.waits}>wait times</Out> ({US_WAIT.date}) and <Out href={US_SRC.reciprocity}>Pakistan’s visa schedule</Out> ({US_WAIT.reciprocityDate})
             </li>
             <li>
+              Read on {READ}: the appointment service’s <Out href={UTD_FORM}>form and photo steps</Out>, <Out href={UTD_TRACK}>tracking page</Out> and{' '}
+              <Out href={UTD_FAQ}>questions</Out>, and the <Out href={FAM_VISITOR}>officers’ manual on visitors</Out>
+            </li>
+            <li>
+              Read on 1 January 2027: the appointment service’s pages on <Out href={UTD_PICKUP}>collecting your passport</Out> and{' '}
+              <Out href={UTD_COLLECT}>delivery prices</Out>
+            </li>
+            <li>
+              US State Department: <Out href={PHOTO}>photo rules</Out> (archived copies of July 2026) and the <Out href={CEAC}>status page</Out> (archived copy of 24
+              December 2026)
+            </li>
+            <li>
               US State Department, refusal rates for B visas: <Out href={US_SRC.refusals2025}>fiscal year 2025</Out> and{' '}
               <Out href={US_SRC.refusals2024}>fiscal year 2024</Out>
             </li>
           </ul>
         </Prose>
         <div className="mx-auto mt-10 max-w-3xl">
-          <ReviewedBy updated="December 2026" />
+          <ReviewedBy updated={READ} />
         </div>
       </Section>
 

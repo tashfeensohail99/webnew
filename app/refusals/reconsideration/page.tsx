@@ -15,6 +15,7 @@ import {
   ShortAnswer,
 } from '@/components/ui';
 import { CompareTable } from '@/components/CompareTable';
+import { Out, textLink as a } from '@/components/Out';
 import { ReviewedBy } from '@/components/ReviewedBy';
 import { SERVICE } from '@/lib/site';
 
@@ -27,18 +28,40 @@ import { SERVICE } from '@/lib/site';
  * treated as exceptional rather than routine, and asking for it stops nothing.
  * Everything on the page is written to make those three points land.
  *
- * No success rates, response times or fee figures appear on this page by
- * design — those move, and the official source is linked instead. The two
- * statutory filing periods are printed, with IRPA s.72 linked.
+ * No success rate or response time is printed because IRCC publishes neither. The
+ * two statutory filing periods are printed, with IRPA s.72 linked.
+ *
+ * Added 31 December 2026 (batch 57): what IRCC looks at, the web form steps, how long
+ * it takes and the success rate. Read that day:
+ * - IRCC's report to Parliament on temporary resident visas (2 October 2024): the
+ *   request is informal, has no fee, goes by email, post or web form, and IRCC says
+ *   "anecdotally" that a large portion are refused;
+ * - IRCC's general instruction (29 August 2023) and its family class instruction
+ *   (3 December 2026), which is the one that lists factors;
+ * - the web form itself, its choices, limits and file sizes (27 August 2026), and
+ *   IRCC's page about it (1 June 2026). We filled in and sent nothing.
+ * Ours: which choice to pick on the form, what to write in it, and the "for you" column.
+ * Re-check the form every six months.
  */
 export const metadata: Metadata = {
   title: 'IRCC Reconsideration Requests After a Refusal',
   description:
-    'What a reconsideration request is, why it is discretionary and exceptional, when it is worth attempting, and why the judicial review clock keeps running.',
+    'How to send IRCC a reconsideration request by web form, what officers look at, why there is no processing time or success rate, and the court limit.',
   alternates: { canonical: '/refusals/reconsideration' },
 };
 
 const PAGE = 'refusals-reconsideration';
+
+const OI = 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals';
+const S = {
+  report:
+    'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/report-on-super-visa-income-requirement-appeal-process-special-circumstances-temp-resident-visas.html',
+  general: `${OI}/service-delivery/reconsideration-after-refusal.html`,
+  family: `${OI}/permanent-residence/non-economic-classes/family-class-decisions.html`,
+  webform: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/contact-ircc/web-form.html',
+  form: 'https://secure.cic.gc.ca/ClientContact/en/Application',
+  times: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html',
+} as const;
 
 /* The narrow set of situations where a request has something real to work with. */
 const WORTH_TRYING = [
@@ -102,7 +125,7 @@ const FAQS = [
   },
   {
     q: 'How likely is it to work?',
-    a: 'We will not put a figure on it, and you should distrust anyone who does — nobody publishes reliable success rates for a discretionary request that generates no formal decision. What we can say is what IRCC’s guidance to its officers says: reconsideration should happen only in exceptional cases, and dissatisfaction or disagreement with the decision does not by itself make a case exceptional. A request built on disagreement gives the discretion nothing to act on. Plan the file on the assumption that it will not be reopened.',
+    a: 'We will not put a figure on it, and you should distrust anyone who does. IRCC told Parliament in 2024 that its data on these requests is limited. It added that, “anecdotally”, a large portion are refused. What we can say is what IRCC’s guidance to its officers says: reconsideration should happen only in exceptional cases, and dissatisfaction or disagreement with the decision does not by itself make a case exceptional. A request built on disagreement gives the discretion nothing to act on. Plan the file on the assumption that it will not be reopened.',
   },
   {
     q: 'Does asking for reconsideration pause the judicial review deadline?',
@@ -384,6 +407,128 @@ export default function ReconsiderationPage() {
         />
       </Section>
 
+      {/* ===================== WHAT IRCC LOOKS AT ===================== */}
+      <Section tone="alt">
+        <SectionHeading
+          eyebrow="How officers decide"
+          title="What does IRCC look at in a reconsideration request?"
+        />
+        <Prose>
+          <p>
+            IRCC tells its officers to reopen a refused Canada application only in exceptional cases. It is up to you, in Pakistan or anywhere else, to show why. The
+            fullest list is in its <Out href={S.family}>family class instructions</Out>, updated on 3 December 2026.
+          </p>
+        </Prose>
+        <CompareTable
+          caption="Points IRCC lists for officers deciding a reconsideration request, and what each means for you"
+          columns={['What the officer considers', 'What it means for you']}
+          rows={[
+            { label: 'Was the process fair?', cells: ['Say so if the officer doubted a paper and never told you'] },
+            { label: 'Was there a clerical or other error?', cells: ['Name the error, and the page that proves it'] },
+            { label: 'Are there new facts from after the decision?', cells: ['They must matter and be reliable. The officer asks if a new application fits better'] },
+            { label: 'Is there evidence you had, but did not send?', cells: ['You must explain why it was left out'] },
+            { label: 'How long ago was the refusal?', cells: ['Ask soon. The time that has passed is counted'] },
+            { label: 'Is there any concern about fraud?', cells: ['Get legal advice before you write anything'] },
+          ]}
+        />
+        <Prose>
+          <p>
+            That list is written for family sponsorship. The <Out href={S.general}>general instruction</Out>, which covers other refusals, gives the same test without the
+            list. The second column is our explanation.
+          </p>
+        </Prose>
+      </Section>
+
+      {/* ===================== WEB FORM STEPS ===================== */}
+      <Section tone="paper">
+        <SectionHeading
+          eyebrow="How to apply for reconsideration"
+          title="How do you send a reconsideration request through the IRCC web form?"
+          subtitle="We read the form on 31 December 2026. It has no button called reconsideration."
+        />
+        <Prose>
+          <p>
+            You can send a Canada reconsideration request from Pakistan through IRCC’s <Out href={S.webform}>online web form</Out>, and there is{' '}
+            <Out href={S.report}>no fee</Out>. IRCC says requests also reach it by email or post to the visa office.
+          </p>
+          <ol>
+            <li>
+              <strong>Write down your Court date first:</strong> 60 days from outside Canada, 15 days from inside. The request does not stop it.
+            </li>
+            <li>
+              <strong>Open <Out href={S.form}>the form for an existing application</Out>.</strong> We suggest “Other”, because no choice names reconsideration.
+            </li>
+            <li>
+              <strong>Say who you are.</strong> IRCC replies only to the applicant, or to someone the applicant has named on form IMM 5476 or IMM 5475.
+            </li>
+            <li>
+              <strong>Give your file details:</strong> your date of birth, and one number only. That is your application number, your UCI or your passport number. For a visit,
+              study or work refusal choose “Temporary Residence”. For a visit visa, then choose “Temporary Resident Visa”.
+            </li>
+            <li>
+              <strong>Write the request in the box.</strong> It holds 1,500 characters. We suggest the words “Request for reconsideration”, the refusal date, the one
+              error, and where the proof is.
+            </li>
+            <li>
+              <strong>Attach your papers.</strong> The limit is 2 MB a file and 3.5 MB in all, as PDF, JPG, TIFF, PNG or Word. Send the refusal letter, a short signed
+              letter and the proof of the error.
+            </li>
+            <li>
+              <strong>Check it, send it once, and keep the acknowledgement.</strong> It confirms that IRCC got your message. It is not a decision.
+            </li>
+          </ol>
+        </Prose>
+      </Section>
+
+      {/* ===================== HOW LONG ===================== */}
+      <Section tone="alt">
+        <SectionHeading eyebrow="Reconsideration request processing time" title="How long does an IRCC reconsideration request take?" />
+        <Prose>
+          <p>
+            Nobody can tell you, in Pakistan or in Canada, because IRCC publishes no processing time for a reconsideration request. Its{' '}
+            <Out href={S.times}>processing times tool</Out> covers applications only.
+          </p>
+          <p>
+            IRCC says that sending another web form will not speed things up. Its general instruction tells officers to record the request and the decision in the GCMS
+            notes. So if you hear nothing, your{' '}
+            <Link href="/refusals/gcms-notes" className={a}>
+              GCMS notes
+            </Link>{' '}
+            may show what happened.
+          </p>
+          <p>
+            <strong>Do not wait past the Court’s limit.</strong> IRCC’s <Out href={S.report}>report to Parliament</Out> says you must still file in the Federal Court in
+            time to protect your right to challenge the refusal. If you miss it, you can challenge only the answer to your request.
+          </p>
+        </Prose>
+      </Section>
+
+      {/* ===================== SUCCESS RATE ===================== */}
+      <Section tone="paper">
+        <SectionHeading eyebrow="Honest numbers" title="What is the success rate of an IRCC reconsideration request?" />
+        <Prose>
+          <p>
+            There is no published success rate for Canada reconsideration requests, so any percentage an agent in Pakistan gives you is not official. IRCC told
+            Parliament in 2024 that its data on them is limited.
+          </p>
+          <p>
+            It did say that, “anecdotally”, <Out href={S.report}>a large portion are refused</Out>. That is an impression, not a count. IRCC adds that the reasons for the first
+            refusal are often not resolved. Disagreeing with the officer is not enough: point to an error that is plain on the file.
+          </p>
+          <p>
+            The same report calls a new application the most efficient route after a temporary visa refusal. You must still answer the officer’s reason. See{' '}
+            <Link href="/refusals/re-applying" className={a}>
+              applying again after a refusal
+            </Link>
+            , and{' '}
+            <Link href="/refusals/visitor-visa-appeal" className={a}>
+              which route fits the reason in your letter
+            </Link>
+            .
+          </p>
+        </Prose>
+      </Section>
+
       {/* ===================== THE SEQUENCE ===================== */}
       <Section tone="alt">
         <SectionHeading
@@ -440,8 +585,9 @@ export default function ReconsiderationPage() {
         <Prose>
           <p>
             <strong>Treating the request as an appeal.</strong> People send it expecting a process:
-            an acknowledgement, a file number, a review, a reply. None of that is owed. When nothing
-            arrives, they assume it is still under review. Silence is not evidence that it is.
+            a file number, a review, a reply. None of that is owed. The web form confirms only that
+            your message arrived. When nothing else comes, they assume it is still under review.
+            Silence is not evidence that it is.
           </p>
           <p>
             <strong>Letting the court deadline lapse while waiting.</strong> The most costly error
@@ -462,8 +608,8 @@ export default function ReconsiderationPage() {
           </p>
           <p>
             <strong>Agents selling it as a service with an implied outcome.</strong> Because a
-            request is cheap to write and there is no formal decision to point to when it fails, it
-            is easy to charge for and easy to blame on the office. If someone offers a
+            request is cheap to write and may never be answered, it is easy to charge for and easy
+            to blame on the office. If someone offers a
             reconsideration package and talks about success rates, ask them to put the discretionary
             nature of it in writing.
           </p>
@@ -547,7 +693,7 @@ export default function ReconsiderationPage() {
           <FAQ items={FAQS} />
         </div>
         <div className="mx-auto mt-10 max-w-3xl">
-          <ReviewedBy updated="July 2026" />
+          <ReviewedBy updated="31 December 2026" />
         </div>
       </Section>
 

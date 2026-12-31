@@ -39,6 +39,22 @@
  ],
  "/business-immigration": [
   {
+   "id": "what-is-a-canada-business-visa-and-what-are-the-requirements",
+   "label": "What is a Canada business visa, and what are the requirements?"
+  },
+  {
+   "id": "is-there-a-canada-investor-visa",
+   "label": "Is there a Canada investor visa?"
+  },
+  {
+   "id": "is-there-a-canada-entrepreneur-visa",
+   "label": "Is there a Canada entrepreneur visa?"
+  },
+  {
+   "id": "what-is-the-minimum-investment-for-a-canada-business-visa",
+   "label": "What is the minimum investment for a Canada business visa?"
+  },
+  {
    "id": "the-start-up-visa-is-closed-to-new-applicants",
    "label": "The Start-Up Visa is closed to new applicants"
   },
@@ -255,6 +271,56 @@
    "label": "What people in Pakistan ask us first"
   }
  ],
+ "/canada-immigration-from-pakistan/police-certificate": [
+  {
+   "id": "where-to-apply-province-by-province",
+   "label": "Where do I apply for a police character certificate in Pakistan?"
+  },
+  {
+   "id": "what-is-the-police-character-certificate-fee-and-how-long-does-it-take",
+   "label": "What is the police character certificate fee, and how long does it take?"
+  },
+  {
+   "id": "which-documents-do-i-need-for-a-police-character-certificate",
+   "label": "Which documents do I need for a police character certificate?"
+  },
+  {
+   "id": "can-i-apply-online-and-track-my-police-character-certificate",
+   "label": "Can I apply online and track my police character certificate?"
+  },
+  {
+   "id": "from-the-gulf-or-anywhere-else",
+   "label": "How do I get a Pakistani police certificate from the Gulf or abroad?"
+  },
+  {
+   "id": "does-an-old-fir-or-court-case-show-on-a-police-character-certificate",
+   "label": "Does an old FIR or court case show on a police character certificate?"
+  },
+  {
+   "id": "do-i-need-a-national-police-bureau-certificate-or-a-mofa-attestation",
+   "label": "Do I need a National Police Bureau certificate or a MOFA attestation?"
+  },
+  {
+   "id": "permanent-residence-yes-visits-usually-not",
+   "label": "Do I need a police certificate for Canada?"
+  },
+  {
+   "id": "every-country-of-6-months-or-more-since-18",
+   "label": "Which countries need a certificate, and how recent must it be?"
+  },
+  {
+   "id": "four-things-that-catch-people-out",
+   "label": "What goes wrong with police certificates for Canada?"
+  },
+  {
+   "id": "police-certificate-questions",
+   "label": "What else do people ask about police certificates?"
+  },
+  {
+   "id": "where-does-this-information-come-from",
+   "label": "Where does this information come from?"
+  }
+ ],
  "/canada-immigration-from-pakistan/pr-card-residency": [
   {
    "id": "can-you-lose-canadian-pr-by-living-in-pakistan",
@@ -388,19 +454,19 @@
  "/canada-visa-ratio-pakistan": [
   {
    "id": "what-share-of-pakistani-applications-does-canada-approve",
-   "label": "What share of Pakistani applications does Canada approve?"
+   "label": "What is the Canada visa success rate for Pakistanis?"
   },
   {
    "id": "is-the-ratio-going-up-or-down",
-   "label": "Is the ratio going up or down?"
+   "label": "Is Canada’s approval rate for Pakistanis going up or down?"
   },
   {
    "id": "how-many-visit-visas-does-canada-approve-for-pakistanis",
-   "label": "How many visit visas does Canada approve for Pakistanis?"
+   "label": "What is the Canada visit visa ratio from Pakistan?"
   },
   {
    "id": "what-is-the-canada-study-visa-ratio-for-pakistani-students",
-   "label": "What is the Canada study visa ratio for Pakistani students?"
+   "label": "What is the Canada student visa ratio for Pakistani students?"
   },
   {
    "id": "how-do-you-avoid-ending-up-on-the-wrong-side-of-the-ratio",
@@ -418,11 +484,19 @@
  "/canada-visit-visa": [
   {
    "id": "which-documents-do-you-need-for-a-canada-visit-visa-from-pakistan",
-   "label": "Which documents do you need for a Canada visit visa from Pakistan?"
+   "label": "Canada visit visa requirements and documents checklist (Pakistan)"
   },
   {
    "id": "how-much-bank-balance-do-you-need-for-a-canada-visit-visa",
    "label": "How much bank balance do you need for a Canada visit visa?"
+  },
+  {
+   "id": "can-you-apply-for-a-canada-visit-visa-without-a-payslip-or-tax-return",
+   "label": "Can you apply for a Canada visit visa without a payslip or tax return?"
+  },
+  {
+   "id": "how-do-you-visit-your-husband-wife-or-children-in-canada-from-pakistan",
+   "label": "How do you visit your husband, wife or children in Canada from Pakistan?"
   },
   {
    "id": "what-does-a-canada-visit-visa-cost-in-pakistan",
@@ -450,7 +524,7 @@
   },
   {
    "id": "is-a-visit-visa-the-right-application-for-you",
-   "label": "Is a visit visa the right application for you?"
+   "label": "Which Canada visa from Pakistan do you need?"
   },
   {
    "id": "how-long-can-you-stay-and-can-you-extend",
@@ -571,6 +645,52 @@
    "label": "Questions about caregiver immigration"
   }
  ],
+ "/embassies/european-embassies-in-pakistan": [
+  {
+   "id": "which-european-countries-have-no-embassy-in-pakistan",
+   "label": "Which European countries have no embassy in Pakistan?"
+  },
+  {
+   "id": "is-there-a-luxembourg-embassy-in-pakistan",
+   "label": "Is there a Luxembourg embassy in Pakistan?"
+  },
+  {
+   "id": "is-there-a-lithuania-or-estonia-embassy-in-pakistan",
+   "label": "Is there a Lithuania or Estonia embassy in Pakistan?"
+  },
+  {
+   "id": "is-there-a-malta-or-slovakia-embassy-in-pakistan",
+   "label": "Is there a Malta or Slovakia embassy in Pakistan?"
+  },
+  {
+   "id": "is-there-a-latvia-or-slovenia-embassy-in-pakistan",
+   "label": "Is there a Latvia or Slovenia embassy in Pakistan?"
+  },
+  {
+   "id": "is-there-a-croatia-embassy-in-pakistan",
+   "label": "Is there a Croatia embassy in Pakistan?"
+  },
+  {
+   "id": "is-there-a-finland-iceland-or-liechtenstein-embassy-in-pakistan",
+   "label": "Is there a Finland, Iceland or Liechtenstein embassy in Pakistan?"
+  },
+  {
+   "id": "do-ireland-and-norway-have-an-embassy-in-islamabad",
+   "label": "Do Ireland and Norway have an embassy in Islamabad?"
+  },
+  {
+   "id": "how-do-we-help-when-the-embassy-is-not-in-pakistan",
+   "label": "How do we help when the embassy is not in Pakistan?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-european-embassies-in-pakistan",
+   "label": "What else do people ask about European embassies in Pakistan?"
+  },
+  {
+   "id": "where-does-this-embassy-list-come-from",
+   "label": "Where does this embassy list come from?"
+  }
+ ],
  "/embassies/german-embassy-islamabad": [
   {
    "id": "which-german-office-serves-your-province",
@@ -673,6 +793,52 @@
    "label": "What else do people ask about the US embassy?"
   }
  ],
+ "/europe/belgium-visa-pakistan": [
+  {
+   "id": "what-is-the-belgium-and-luxembourg-visa-price-in-pakistan",
+   "label": "What is the Belgium and Luxembourg visa price in Pakistan?"
+  },
+  {
+   "id": "how-do-you-get-a-belgium-visa-appointment-in-pakistan",
+   "label": "How do you get a Belgium visa appointment in Pakistan?"
+  },
+  {
+   "id": "which-documents-do-you-need-for-a-belgium-visit-visa-from-pakistan",
+   "label": "Which documents do you need for a Belgium visit visa from Pakistan?"
+  },
+  {
+   "id": "how-much-bank-balance-do-you-need-for-a-belgium-or-luxembourg-visa",
+   "label": "How much bank balance do you need for a Belgium or Luxembourg visa?"
+  },
+  {
+   "id": "what-is-the-belgium-visa-ratio-from-pakistan",
+   "label": "What is the Belgium visa ratio from Pakistan?"
+  },
+  {
+   "id": "which-embassy-handles-a-luxembourg-visa-from-pakistan",
+   "label": "Which embassy handles a Luxembourg visa from Pakistan?"
+  },
+  {
+   "id": "how-do-you-get-a-luxembourg-work-visa-from-pakistan",
+   "label": "How do you get a Luxembourg work visa from Pakistan?"
+  },
+  {
+   "id": "what-can-you-do-if-belgium-or-luxembourg-refuses-your-visa",
+   "label": "What can you do if Belgium or Luxembourg refuses your visa?"
+  },
+  {
+   "id": "do-you-need-an-agent-for-a-belgium-or-luxembourg-visa",
+   "label": "Do you need an agent for a Belgium or Luxembourg visa?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-belgium-and-luxembourg-visas",
+   "label": "What else do people ask about Belgium and Luxembourg visas?"
+  },
+  {
+   "id": "where-does-this-information-come-from",
+   "label": "Where does this information come from?"
+  }
+ ],
  "/europe/denmark-startup-visa": [
   {
    "id": "start-up-denmark-at-a-glance",
@@ -761,6 +927,128 @@
    "label": "What else do applicants from Pakistan ask?"
   }
  ],
+ "/europe/easiest-schengen-visa-pakistan": [
+  {
+   "id": "what-is-the-schengen-visa-ratio-from-pakistan-for-each-country",
+   "label": "What is the Schengen visa ratio from Pakistan for each country?"
+  },
+  {
+   "id": "can-you-choose-the-easiest-schengen-country-to-apply-to",
+   "label": "Can you choose the easiest Schengen country to apply to?"
+  },
+  {
+   "id": "which-schengen-countries-got-easier-or-harder-for-pakistan",
+   "label": "Which Schengen countries got easier or harder for Pakistan?"
+  },
+  {
+   "id": "which-schengen-country-gives-the-most-multiple-entry-visas-in-pakistan",
+   "label": "Which Schengen country gives the most multiple-entry visas in Pakistan?"
+  },
+  {
+   "id": "what-is-the-visit-visa-ratio-of-germany-italy-spain-and-other-countries",
+   "label": "What is the visit visa ratio of Germany, Italy, Spain and other countries?"
+  },
+  {
+   "id": "what-does-a-visa-ratio-not-tell-you",
+   "label": "What does a visa ratio not tell you?"
+  },
+  {
+   "id": "how-do-we-help-with-a-schengen-visit-visa",
+   "label": "How do we help with a Schengen visit visa?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-schengen-visa-ratios",
+   "label": "What else do people ask about Schengen visa ratios?"
+  },
+  {
+   "id": "where-do-these-visa-ratios-come-from",
+   "label": "Where do these visa ratios come from?"
+  }
+ ],
+ "/europe/finland-visa-pakistan": [
+  {
+   "id": "is-there-a-finland-embassy-in-pakistan",
+   "label": "Is there a Finland embassy in Pakistan?"
+  },
+  {
+   "id": "how-do-you-apply-for-a-finland-visit-visa-from-pakistan",
+   "label": "How do you apply for a Finland visit visa from Pakistan?"
+  },
+  {
+   "id": "what-is-the-finland-visa-price-in-pakistan",
+   "label": "What is the Finland visa price in Pakistan?"
+  },
+  {
+   "id": "how-much-bank-balance-do-you-need-for-a-finland-visa",
+   "label": "How much bank balance do you need for a Finland visa?"
+  },
+  {
+   "id": "what-is-the-finland-visa-ratio-for-pakistani-applicants",
+   "label": "What is the Finland visa ratio for Pakistani applicants?"
+  },
+  {
+   "id": "how-do-pakistanis-apply-for-a-finland-study-or-work-permit",
+   "label": "How do Pakistanis apply for a Finland study or work permit?"
+  },
+  {
+   "id": "what-can-you-do-if-your-finland-visa-is-refused-in-pakistan",
+   "label": "What can you do if your Finland visa is refused in Pakistan?"
+  },
+  {
+   "id": "how-do-we-help-with-a-finland-visit-visa",
+   "label": "How do we help with a Finland visit visa?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-finland-visa",
+   "label": "What else do people ask about the Finland visa?"
+  },
+  {
+   "id": "where-does-this-information-come-from",
+   "label": "Where does this information come from?"
+  }
+ ],
+ "/europe/france-visa-pakistan": [
+  {
+   "id": "what-is-the-france-visa-price-in-pakistan",
+   "label": "What is the France visa price in Pakistan?"
+  },
+  {
+   "id": "how-do-you-get-a-france-visa-appointment-in-pakistan",
+   "label": "How do you get a France visa appointment in Pakistan?"
+  },
+  {
+   "id": "which-documents-do-you-need-for-a-france-visit-visa-from-pakistan",
+   "label": "Which documents do you need for a France visit visa from Pakistan?"
+  },
+  {
+   "id": "how-much-bank-balance-do-you-need-for-a-france-visa",
+   "label": "How much bank balance do you need for a France visa?"
+  },
+  {
+   "id": "what-is-the-france-visa-ratio-for-pakistani-applicants",
+   "label": "What is the France visa ratio for Pakistani applicants?"
+  },
+  {
+   "id": "how-do-you-apply-for-a-france-study-visa-from-pakistan",
+   "label": "How do you apply for a France study visa from Pakistan?"
+  },
+  {
+   "id": "what-can-you-do-if-france-refuses-your-visa",
+   "label": "What can you do if France refuses your visa?"
+  },
+  {
+   "id": "how-do-we-help-with-a-france-visit-visa",
+   "label": "How do we help with a France visit visa?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-france-visa",
+   "label": "What else do people ask about the France visa?"
+  },
+  {
+   "id": "where-does-this-information-come-from",
+   "label": "Where does this information come from?"
+  }
+ ],
  "/europe/germany-visa-pakistan": [
   {
    "id": "how-do-you-book-a-germany-visa-appointment-in-islamabad-or-karachi",
@@ -803,6 +1091,52 @@
    "label": "Where does this information come from?"
   }
  ],
+ "/europe/greece-visa-pakistan": [
+  {
+   "id": "how-do-you-book-a-greece-visa-appointment-in-pakistan",
+   "label": "How do you book a Greece visa appointment in Pakistan?"
+  },
+  {
+   "id": "where-is-the-greece-embassy-in-islamabad",
+   "label": "Where is the Greece embassy in Islamabad?"
+  },
+  {
+   "id": "what-is-the-greece-visa-price-in-pakistan",
+   "label": "What is the Greece visa price in Pakistan?"
+  },
+  {
+   "id": "which-documents-do-you-need-for-a-greece-visit-visa",
+   "label": "Which documents do you need for a Greece visit visa?"
+  },
+  {
+   "id": "how-long-does-a-greece-visa-take-from-pakistan",
+   "label": "How long does a Greece visa take from Pakistan?"
+  },
+  {
+   "id": "how-do-you-apply-for-a-greece-work-visa-from-pakistan-in-2027",
+   "label": "How do you apply for a Greece work visa from Pakistan in 2027?"
+  },
+  {
+   "id": "what-is-the-greece-visa-ratio-from-pakistan",
+   "label": "What is the Greece visa ratio from Pakistan?"
+  },
+  {
+   "id": "what-can-you-do-if-greece-refuses-your-visa",
+   "label": "What can you do if Greece refuses your visa?"
+  },
+  {
+   "id": "how-do-we-help-with-a-greece-visit-visa",
+   "label": "How do we help with a Greece visit visa?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-greece-visa",
+   "label": "What else do people ask about the Greece visa?"
+  },
+  {
+   "id": "where-does-this-greece-visa-information-come-from",
+   "label": "Where does this Greece visa information come from?"
+  }
+ ],
  "/europe/italy-visa-pakistan": [
   {
    "id": "which-italy-visa-do-you-need-and-what-is-the-price-in-pakistan",
@@ -837,6 +1171,140 @@
    "label": "What else do people ask about Italy visas?"
   }
  ],
+ "/europe/latvia-visa-pakistan": [
+  {
+   "id": "is-there-a-latvia-embassy-in-pakistan",
+   "label": "Is there a Latvia embassy in Pakistan?"
+  },
+  {
+   "id": "how-do-you-apply-for-a-latvia-visit-visa-from-pakistan",
+   "label": "How do you apply for a Latvia visit visa from Pakistan?"
+  },
+  {
+   "id": "what-is-the-latvia-visa-price-in-pakistan",
+   "label": "What is the Latvia visa price in Pakistan?"
+  },
+  {
+   "id": "how-much-bank-balance-do-you-need-for-a-latvia-visa",
+   "label": "How much bank balance do you need for a Latvia visa?"
+  },
+  {
+   "id": "what-is-the-latvia-visa-ratio-for-pakistani-applicants",
+   "label": "What is the Latvia visa ratio for Pakistani applicants?"
+  },
+  {
+   "id": "how-can-a-pakistani-get-a-latvia-work-visa",
+   "label": "How can a Pakistani get a Latvia work visa?"
+  },
+  {
+   "id": "how-do-pakistani-students-apply-for-a-latvia-study-visa",
+   "label": "How do Pakistani students apply for a Latvia study visa?"
+  },
+  {
+   "id": "how-do-we-help-with-a-latvia-visit-visa",
+   "label": "How do we help with a Latvia visit visa?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-latvia-visa",
+   "label": "What else do people ask about the Latvia visa?"
+  },
+  {
+   "id": "where-does-this-information-come-from",
+   "label": "Where does this information come from?"
+  }
+ ],
+ "/europe/netherlands-visa-pakistan": [
+  {
+   "id": "how-do-you-get-a-netherlands-visa-appointment-in-pakistan",
+   "label": "How do you get a Netherlands visa appointment in Pakistan?"
+  },
+  {
+   "id": "what-is-the-netherlands-visa-price-in-pakistan",
+   "label": "What is the Netherlands visa price in Pakistan?"
+  },
+  {
+   "id": "how-much-bank-balance-do-you-need-for-a-netherlands-visa",
+   "label": "How much bank balance do you need for a Netherlands visa?"
+  },
+  {
+   "id": "which-documents-do-you-need-for-a-netherlands-visit-visa",
+   "label": "Which documents do you need for a Netherlands visit visa?"
+  },
+  {
+   "id": "how-long-does-a-netherlands-visa-take-from-pakistan",
+   "label": "How long does a Netherlands visa take from Pakistan?"
+  },
+  {
+   "id": "what-is-the-netherlands-visa-ratio-from-pakistan",
+   "label": "What is the Netherlands visa ratio from Pakistan?"
+  },
+  {
+   "id": "what-can-you-do-if-the-netherlands-refuses-your-visa",
+   "label": "What can you do if the Netherlands refuses your visa?"
+  },
+  {
+   "id": "where-do-you-apply-for-a-netherlands-study-or-work-visa",
+   "label": "Where do you apply for a Netherlands study or work visa?"
+  },
+  {
+   "id": "how-do-we-help-with-a-netherlands-visit-visa",
+   "label": "How do we help with a Netherlands visit visa?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-netherlands-visa",
+   "label": "What else do people ask about the Netherlands visa?"
+  },
+  {
+   "id": "where-does-this-information-come-from",
+   "label": "Where does this information come from?"
+  }
+ ],
+ "/europe/portugal-visa-pakistan": [
+  {
+   "id": "how-do-you-get-a-portugal-visa-appointment-in-pakistan",
+   "label": "How do you get a Portugal visa appointment in Pakistan?"
+  },
+  {
+   "id": "is-the-portugal-job-seeker-visa-open-to-pakistanis",
+   "label": "Is the Portugal job seeker visa open to Pakistanis?"
+  },
+  {
+   "id": "what-is-the-portugal-visa-price-in-pakistan",
+   "label": "What is the Portugal visa price in Pakistan?"
+  },
+  {
+   "id": "what-are-the-portugal-visa-requirements-for-pakistanis",
+   "label": "What are the Portugal visa requirements for Pakistanis?"
+  },
+  {
+   "id": "how-long-does-a-portugal-visa-take-from-pakistan",
+   "label": "How long does a Portugal visa take from Pakistan?"
+  },
+  {
+   "id": "how-do-you-apply-for-a-portugal-work-visa-from-pakistan",
+   "label": "How do you apply for a Portugal work visa from Pakistan?"
+  },
+  {
+   "id": "what-is-the-portugal-visa-ratio-from-pakistan",
+   "label": "What is the Portugal visa ratio from Pakistan?"
+  },
+  {
+   "id": "what-can-you-do-if-portugal-refuses-your-visa",
+   "label": "What can you do if Portugal refuses your visa?"
+  },
+  {
+   "id": "how-do-we-help-with-a-portugal-visit-visa",
+   "label": "How do we help with a Portugal visit visa?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-portugal-visa",
+   "label": "What else do people ask about the Portugal visa?"
+  },
+  {
+   "id": "where-does-this-portugal-visa-information-come-from",
+   "label": "Where does this Portugal visa information come from?"
+  }
+ ],
  "/europe/schengen-visa-pakistan": [
   {
    "id": "what-is-the-schengen-visa-price-in-pakistan",
@@ -851,12 +1319,28 @@
    "label": "What documents do you need for a Schengen visa from Pakistan?"
   },
   {
+   "id": "do-you-need-travel-insurance-for-a-schengen-visa-from-pakistan",
+   "label": "Do you need travel insurance for a Schengen visa from Pakistan?"
+  },
+  {
+   "id": "can-you-use-a-dummy-ticket-for-a-schengen-visa",
+   "label": "Can you use a dummy ticket for a Schengen visa?"
+  },
+  {
    "id": "how-long-does-a-schengen-visa-take-from-pakistan",
    "label": "How long does a Schengen visa take from Pakistan?"
   },
   {
    "id": "what-is-the-schengen-visa-ratio-from-pakistan",
-   "label": "What is the Schengen visa ratio from Pakistan?"
+   "label": "How did each Schengen country decide in 2025?"
+  },
+  {
+   "id": "which-countries-are-in-the-schengen-country-list",
+   "label": "Which countries are in the Schengen country list?"
+  },
+  {
+   "id": "do-pakistanis-need-etias-to-travel-to-europe",
+   "label": "Do Pakistanis need ETIAS to travel to Europe?"
   },
   {
    "id": "which-guide-covers-the-country-you-want",
@@ -895,6 +1379,52 @@
   {
    "id": "what-else-do-people-ask-about-the-spain-visa",
    "label": "What else do people ask about the Spain visa?"
+  },
+  {
+   "id": "where-does-this-information-come-from",
+   "label": "Where does this information come from?"
+  }
+ ],
+ "/europe/sweden-visa-pakistan": [
+  {
+   "id": "how-do-you-apply-for-a-sweden-visit-visa-from-pakistan",
+   "label": "How do you apply for a Sweden visit visa from Pakistan?"
+  },
+  {
+   "id": "what-is-the-sweden-visa-price-in-pakistan",
+   "label": "What is the Sweden visa price in Pakistan?"
+  },
+  {
+   "id": "how-much-bank-balance-do-you-need-for-a-schengen-visa-to-sweden",
+   "label": "How much bank balance do you need for a Schengen visa to Sweden?"
+  },
+  {
+   "id": "which-documents-do-you-need-for-a-sweden-visit-visa",
+   "label": "Which documents do you need for a Sweden visit visa?"
+  },
+  {
+   "id": "who-can-get-a-sweden-job-seeker-visa-from-pakistan",
+   "label": "Who can get a Sweden job seeker visa from Pakistan?"
+  },
+  {
+   "id": "how-do-you-get-a-sweden-study-visa-from-pakistan",
+   "label": "How do you get a Sweden study visa from Pakistan?"
+  },
+  {
+   "id": "where-is-the-sweden-embassy-in-islamabad-and-what-does-it-do",
+   "label": "Where is the Sweden embassy in Islamabad, and what does it do?"
+  },
+  {
+   "id": "what-is-the-sweden-visa-ratio-from-pakistan-and-can-you-appeal",
+   "label": "What is the Sweden visa ratio from Pakistan, and can you appeal?"
+  },
+  {
+   "id": "how-do-we-help-with-a-sweden-visit-visa",
+   "label": "How do we help with a Sweden visit visa?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-sweden-visa",
+   "label": "What else do people ask about the Sweden visa?"
   },
   {
    "id": "where-does-this-information-come-from",
@@ -1301,6 +1831,48 @@
   {
    "id": "questions-about-spouse-sponsorship",
    "label": "Questions about spouse sponsorship"
+  }
+ ],
+ "/free-visa-pakistan": [
+  {
+   "id": "which-countries-have-a-free-visa-or-lottery-visa-for-pakistan",
+   "label": "Which countries have a free visa or lottery visa for Pakistan?"
+  },
+  {
+   "id": "is-there-an-australia-lottery-visa-for-pakistan-in-2026",
+   "label": "Is there an Australia lottery visa for Pakistan in 2026?"
+  },
+  {
+   "id": "can-pakistanis-enter-the-us-green-card-lottery",
+   "label": "Can Pakistanis enter the US green card lottery?"
+  },
+  {
+   "id": "is-there-a-uk-lottery-visa-for-pakistanis",
+   "label": "Is there a UK lottery visa for Pakistanis?"
+  },
+  {
+   "id": "does-canada-have-a-free-visa-or-a-visa-lottery-for-pakistan",
+   "label": "Does Canada have a free visa or a visa lottery for Pakistan?"
+  },
+  {
+   "id": "can-you-apply-online-for-an-italy-or-spain-free-visa",
+   "label": "Can you apply online for an Italy or Spain free visa?"
+  },
+  {
+   "id": "how-does-a-free-visa-scam-work",
+   "label": "How does a free visa scam work?"
+  },
+  {
+   "id": "where-do-you-report-a-visa-scam-in-pakistan",
+   "label": "Where do you report a visa scam in Pakistan?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-free-visas",
+   "label": "What else do people ask about free visas?"
+  },
+  {
+   "id": "where-does-this-information-come-from",
+   "label": "Where does this information come from?"
   }
  ],
  "/pnp/alberta": [
@@ -1751,6 +2323,22 @@
    "label": "Who can request GCMS notes?"
   },
   {
+   "id": "how-do-you-order-gcms-notes-from-pakistan",
+   "label": "How do you order GCMS notes from Pakistan?"
+  },
+  {
+   "id": "gcms-notes-fees-how-much-do-they-cost",
+   "label": "GCMS notes fees: how much do they cost?"
+  },
+  {
+   "id": "what-is-the-gcms-notes-processing-time",
+   "label": "What is the GCMS notes processing time?"
+  },
+  {
+   "id": "what-does-a-gcms-notes-sample-look-like",
+   "label": "What does a GCMS notes sample look like?"
+  },
+  {
    "id": "read-it-first-then-decide",
    "label": "Read it first, then decide"
   },
@@ -1837,6 +2425,14 @@
    "label": "What a fresh application actually is"
   },
   {
+   "id": "refused-two-or-three-times-can-you-apply-again",
+   "label": "Refused two or three times: can you apply again?"
+  },
+  {
+   "id": "how-long-after-a-visa-refusal-can-you-reapply-country-by-country",
+   "label": "How long after a visa refusal can you reapply, country by country?"
+  },
+  {
    "id": "four-things-to-settle-before-you-touch-a-form",
    "label": "Four things to settle before you touch a form"
   },
@@ -1889,6 +2485,22 @@
   {
    "id": "reconsideration-a-fresh-application-or-court-three-different-tools",
    "label": "Should I ask for reconsideration, reapply or go to court?"
+  },
+  {
+   "id": "what-does-ircc-look-at-in-a-reconsideration-request",
+   "label": "What does IRCC look at in a reconsideration request?"
+  },
+  {
+   "id": "how-do-you-send-a-reconsideration-request-through-the-ircc-web-form",
+   "label": "How do you send a reconsideration request through the IRCC web form?"
+  },
+  {
+   "id": "how-long-does-an-ircc-reconsideration-request-take",
+   "label": "How long does an IRCC reconsideration request take?"
+  },
+  {
+   "id": "what-is-the-success-rate-of-an-ircc-reconsideration-request",
+   "label": "What is the success rate of an IRCC reconsideration request?"
   },
   {
    "id": "how-this-should-run-in-order",
@@ -2355,6 +2967,36 @@
    "label": "Questions students ask about working in Canada"
   }
  ],
+ "/study-visa-ratio-pakistan/australia": [
+  {
+   "id": "what-is-the-australia-study-visa-ratio-for-pakistan-in-2026",
+   "label": "What is the Australia study visa ratio for Pakistan in 2026?"
+  },
+  {
+   "id": "is-the-australia-student-visa-ratio-for-pakistan-going-up-or-down",
+   "label": "Is the Australia student visa ratio for Pakistan going up or down?"
+  },
+  {
+   "id": "does-the-course-change-the-australia-visa-ratio-for-pakistani-students",
+   "label": "Does the course change the Australia visa ratio for Pakistani students?"
+  },
+  {
+   "id": "why-do-some-websites-show-a-higher-australia-visa-ratio-for-pakistan",
+   "label": "Why do some websites show a higher Australia visa ratio for Pakistan?"
+  },
+  {
+   "id": "what-can-the-ratio-not-tell-a-pakistani-student-about-australia",
+   "label": "What can the ratio not tell a Pakistani student about Australia?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-australian-student-visas-from-pakistan",
+   "label": "What else do people ask about Australian student visas from Pakistan?"
+  },
+  {
+   "id": "where-do-these-australian-figures-come-from",
+   "label": "Where do these Australian figures come from?"
+  }
+ ],
  "/study-visa-ratio-pakistan": [
   {
    "id": "what-is-the-study-visa-ratio-for-pakistani-students-in-2026",
@@ -2377,12 +3019,82 @@
    "label": "What about Italy, Germany, Sweden, Lithuania and Romania?"
   },
   {
+   "id": "what-is-the-lithuania-study-visa-ratio-from-pakistan",
+   "label": "What is the Lithuania study visa ratio from Pakistan?"
+  },
+  {
+   "id": "what-is-the-romania-study-visa-ratio-from-pakistan",
+   "label": "What is the Romania study visa ratio from Pakistan?"
+  },
+  {
+   "id": "what-is-the-hungary-visa-ratio-for-pakistani-students",
+   "label": "What is the Hungary visa ratio for Pakistani students?"
+  },
+  {
+   "id": "what-is-the-poland-study-visa-ratio-from-pakistan",
+   "label": "What is the Poland study visa ratio from Pakistan?"
+  },
+  {
+   "id": "what-is-the-sweden-study-visa-ratio-from-pakistan",
+   "label": "What is the Sweden study visa ratio from Pakistan?"
+  },
+  {
+   "id": "what-is-the-italy-visa-ratio-for-pakistani-students",
+   "label": "What is the Italy visa ratio for Pakistani students?"
+  },
+  {
+   "id": "what-is-the-spain-study-visa-ratio-from-pakistan",
+   "label": "What is the Spain study visa ratio from Pakistan?"
+  },
+  {
+   "id": "what-is-the-austria-study-visa-ratio-from-pakistan",
+   "label": "What is the Austria study visa ratio from Pakistan?"
+  },
+  {
+   "id": "what-is-the-france-or-germany-study-visa-ratio-from-pakistan",
+   "label": "What is the France or Germany study visa ratio from Pakistan?"
+  },
+  {
+   "id": "what-is-the-ireland-visa-ratio-for-pakistani-students",
+   "label": "What is the Ireland visa ratio for Pakistani students?"
+  },
+  {
    "id": "how-should-you-use-a-visa-ratio",
    "label": "How should you use a visa ratio?"
   },
   {
    "id": "what-else-do-people-ask-about-study-visa-ratios",
    "label": "What else do people ask about study visa ratios?"
+  }
+ ],
+ "/study-visa-ratio-pakistan/uk": [
+  {
+   "id": "what-is-the-uk-study-visa-ratio-for-pakistan-in-2026",
+   "label": "What is the UK study visa ratio for Pakistan in 2026?"
+  },
+  {
+   "id": "is-the-uk-student-visa-ratio-for-pakistan-going-up-or-down",
+   "label": "Is the UK student visa ratio for Pakistan going up or down?"
+  },
+  {
+   "id": "why-did-the-uk-visa-ratio-for-pakistani-students-fall",
+   "label": "Why did the UK visa ratio for Pakistani students fall?"
+  },
+  {
+   "id": "what-does-the-uk-study-visa-ratio-count-and-what-is-left-out",
+   "label": "What does the UK study visa ratio count, and what is left out?"
+  },
+  {
+   "id": "what-can-the-uk-ratio-not-tell-a-pakistani-student",
+   "label": "What can the UK ratio not tell a Pakistani student?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-uk-student-visas-from-pakistan",
+   "label": "What else do people ask about UK student visas from Pakistan?"
+  },
+  {
+   "id": "where-do-these-uk-figures-come-from",
+   "label": "Where do these UK figures come from?"
   }
  ],
  "/tools/clb-converter": [
@@ -2455,6 +3167,14 @@
    "label": "How do all the countries compare?"
   },
   {
+   "id": "bangladesh",
+   "label": "What is the Canada visa ratio from Bangladesh?"
+  },
+  {
+   "id": "india",
+   "label": "What is the Canada visa success rate for Indians?"
+  },
+  {
    "id": "what-do-these-approval-rates-leave-out",
    "label": "What do these approval rates leave out?"
   },
@@ -2470,11 +3190,23 @@
  "/uk/visa-fees-pakistan": [
   {
    "id": "how-much-does-each-uk-visa-cost-from-pakistan",
-   "label": "How much does each UK visa cost from Pakistan?"
+   "label": "What is the UK visa price in Pakistan for each type of visa?"
+  },
+  {
+   "id": "what-is-the-london-england-or-scotland-visa-price-in-pakistan",
+   "label": "What is the London, England or Scotland visa price in Pakistan?"
+  },
+  {
+   "id": "what-is-the-uk-work-visa-price-in-pakistan-for-3-and-5-years",
+   "label": "What is the UK work visa price in Pakistan for 3 and 5 years?"
   },
   {
    "id": "what-is-the-uk-health-surcharge-and-who-pays-it",
    "label": "What is the UK health surcharge, and who pays it?"
+  },
+  {
+   "id": "what-does-a-uk-visit-cost-in-total-from-pakistan",
+   "label": "What does a UK visit cost in total from Pakistan?"
   },
   {
    "id": "what-else-will-you-pay-for-in-pakistan",
@@ -2497,6 +3229,44 @@
    "label": "What else do people ask about UK visa fees?"
   }
  ],
+ "/uk/visa-tracking-pakistan": [
+  {
+   "id": "how-can-you-check-your-uk-visa-status-online-from-pakistan",
+   "label": "How can you check your UK visa status online from Pakistan?"
+  },
+  {
+   "id": "what-is-the-gwf-number-on-a-uk-visa-application",
+   "label": "What is the GWF number on a UK visa application?"
+  },
+  {
+   "id": "how-long-does-a-uk-visa-take-after-biometrics-from-pakistan",
+   "label": "How long does a UK visa take after biometrics from Pakistan?"
+  },
+  {
+   "id": "what-do-uk-visa-emails-mean-and-what-is-not-straightforward",
+   "label": "What do UK visa emails mean, and what is “not straightforward”?"
+  },
+  {
+   "id": "how-do-you-contact-ukvi-about-a-late-uk-visa-from-pakistan",
+   "label": "How do you contact UKVI about a late UK visa from Pakistan?"
+  },
+  {
+   "id": "when-do-you-get-your-passport-back-and-where-is-the-uk-visa",
+   "label": "When do you get your passport back, and where is the UK visa?"
+  },
+  {
+   "id": "what-should-you-do-after-a-uk-visa-refusal-from-pakistan",
+   "label": "What should you do after a UK visa refusal from Pakistan?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-uk-visa-tracking",
+   "label": "What else do people ask about UK visa tracking?"
+  },
+  {
+   "id": "where-does-this-information-come-from",
+   "label": "Where does this information come from?"
+  }
+ ],
  "/uk/visit-visa-pakistan": [
   {
    "id": "what-are-the-requirements-for-a-uk-visit-visa",
@@ -2509,6 +3279,10 @@
   {
    "id": "how-much-bank-balance-do-you-need-for-a-uk-visit-visa",
    "label": "How much bank balance do you need for a UK visit visa?"
+  },
+  {
+   "id": "what-if-you-have-no-payslip-no-income-or-only-umrah-travel",
+   "label": "What if you have no payslip, no income or only Umrah travel?"
   },
   {
    "id": "how-much-is-the-uk-visit-visa-fee-from-pakistan",
@@ -2551,6 +3325,44 @@
    "label": "Where does this information come from?"
   }
  ],
+ "/usa/214b-refusal": [
+  {
+   "id": "why-was-my-us-visa-refused-under-section-214-b",
+   "label": "Why was my US visa refused under section 214(b)?"
+  },
+  {
+   "id": "can-you-appeal-a-214-b-refusal-and-when-can-you-apply-again",
+   "label": "Can you appeal a 214(b) refusal, and when can you apply again?"
+  },
+  {
+   "id": "how-do-you-overcome-a-214-b-visa-rejection",
+   "label": "How do you overcome a 214(b) visa rejection?"
+  },
+  {
+   "id": "what-is-the-difference-between-a-214-b-and-a-221-g-refusal",
+   "label": "What is the difference between a 214(b) and a 221(g) refusal?"
+  },
+  {
+   "id": "what-does-a-yellow-or-white-us-visa-refusal-paper-mean",
+   "label": "What does a yellow or white US visa refusal paper mean?"
+  },
+  {
+   "id": "what-is-the-b1-b2-visa-refusal-rate-for-pakistan",
+   "label": "What is the B1/B2 visa refusal rate for Pakistan?"
+  },
+  {
+   "id": "how-do-we-help-after-a-214-b-refusal",
+   "label": "How do we help after a 214(b) refusal?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-a-us-visa-refusal",
+   "label": "What else do people ask about a US visa refusal?"
+  },
+  {
+   "id": "where-does-this-information-come-from",
+   "label": "Where does this information come from?"
+  }
+ ],
  "/usa/visit-visa-pakistan": [
   {
    "id": "what-is-the-usa-visa-price-in-pakistan",
@@ -2565,8 +3377,16 @@
    "label": "Which documents do you need for a US visit visa?"
   },
   {
+   "id": "what-are-the-us-visa-photo-requirements",
+   "label": "What are the US visa photo requirements?"
+  },
+  {
    "id": "how-do-you-apply-for-a-us-visit-visa-from-pakistan",
    "label": "How do you apply for a US visit visa from Pakistan?"
+  },
+  {
+   "id": "how-do-you-book-a-us-visa-appointment-in-pakistan",
+   "label": "How do you book a US visa appointment in Pakistan?"
   },
   {
    "id": "how-long-is-the-wait-for-a-us-visit-visa-in-pakistan",
@@ -2574,7 +3394,11 @@
   },
   {
    "id": "what-happens-at-the-us-visa-interview-in-islamabad-or-karachi",
-   "label": "What happens at the US visa interview in Islamabad or Karachi?"
+   "label": "What questions are asked at a US B1/B2 visa interview in Pakistan?"
+  },
+  {
+   "id": "how-do-you-check-your-us-visa-status-from-pakistan",
+   "label": "How do you check your US visa status from Pakistan?"
   },
   {
    "id": "what-is-the-usa-visit-visa-ratio-for-pakistan",
@@ -2673,6 +3497,44 @@
    "label": "Where does this information come from?"
   }
  ],
+ "/visit-visa": [
+  {
+   "id": "what-is-the-visit-visa-price-in-pakistan-for-all-countries",
+   "label": "What is the visit visa price in Pakistan for all countries?"
+  },
+  {
+   "id": "which-visa-is-cheapest-from-pakistan",
+   "label": "Which visa is cheapest from Pakistan?"
+  },
+  {
+   "id": "what-is-the-europe-visa-price-in-pakistan",
+   "label": "What is the Europe visa price in Pakistan?"
+  },
+  {
+   "id": "how-much-does-a-visit-visa-cost-for-a-family-of-four-from-pakistan",
+   "label": "How much does a visit visa cost for a family of four from Pakistan?"
+  },
+  {
+   "id": "what-does-the-official-visa-fee-not-include",
+   "label": "What does the official visa fee not include?"
+  },
+  {
+   "id": "how-do-you-spot-an-inflated-visa-quote-in-pakistan",
+   "label": "How do you spot an inflated visa quote in Pakistan?"
+  },
+  {
+   "id": "how-do-we-help-with-a-visit-visa",
+   "label": "How do we help with a visit visa?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-visa-prices",
+   "label": "What else do people ask about visa prices?"
+  },
+  {
+   "id": "where-do-these-visa-prices-come-from",
+   "label": "Where do these visa prices come from?"
+  }
+ ],
  "/visit-visa/turkey": [
   {
    "id": "do-you-need-an-online-form-and-pnr-for-a-turkey-visa",
@@ -2709,6 +3571,48 @@
   {
    "id": "where-does-this-information-come-from",
    "label": "Where does this information come from?"
+  }
+ ],
+ "/visit-visa-ratio-pakistan": [
+  {
+   "id": "what-is-the-visit-visa-ratio-for-pakistanis-in-each-country",
+   "label": "What is the visit visa ratio for Pakistanis in each country?"
+  },
+  {
+   "id": "which-country-visa-is-easy-to-get-from-pakistan",
+   "label": "Which country visa is easy to get from Pakistan?"
+  },
+  {
+   "id": "what-is-the-visit-visa-ratio-for-the-uk-usa-and-canada-from-pakistan",
+   "label": "What is the visit visa ratio for the UK, USA and Canada from Pakistan?"
+  },
+  {
+   "id": "what-is-the-europe-visit-visa-ratio-from-pakistan",
+   "label": "What is the Europe visit visa ratio from Pakistan?"
+  },
+  {
+   "id": "what-is-the-australia-visit-visa-ratio-for-pakistan",
+   "label": "What is the Australia visit visa ratio for Pakistan?"
+  },
+  {
+   "id": "what-is-the-ireland-and-new-zealand-visit-visa-ratio-from-pakistan",
+   "label": "What is the Ireland and New Zealand visit visa ratio from Pakistan?"
+  },
+  {
+   "id": "why-can-you-not-compare-these-visa-ratios-directly",
+   "label": "Why can you not compare these visa ratios directly?"
+  },
+  {
+   "id": "how-do-we-help-with-a-visit-visa",
+   "label": "How do we help with a visit visa?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-visit-visa-ratios",
+   "label": "What else do people ask about visit visa ratios?"
+  },
+  {
+   "id": "where-do-these-visit-visa-figures-come-from",
+   "label": "Where do these visit visa figures come from?"
   }
  ],
  "/visitor-visa/bank-statement": [
@@ -2820,15 +3724,15 @@
  "/visitor-visa/extension": [
   {
    "id": "two-different-documents-two-different-jobs",
-   "label": "Two different documents, two different jobs"
+   "label": "What is a visitor record in Canada, and how is it different from a visa?"
   },
   {
    "id": "applying-before-your-status-expires",
-   "label": "Applying before your status expires"
+   "label": "How do you apply for a visitor record or visitor visa extension?"
   },
   {
    "id": "maintained-status",
-   "label": "Maintained status"
+   "label": "What is maintained status while you wait?"
   },
   {
    "id": "the-limits-stated-plainly",
@@ -2836,7 +3740,7 @@
   },
   {
    "id": "restoration-of-status",
-   "label": "Restoration of status"
+   "label": "How does restoration of status in Canada work for a visitor?"
   },
   {
    "id": "where-extension-applications-fail",
@@ -2848,7 +3752,7 @@
   },
   {
    "id": "fees-timelines-and-deadlines",
-   "label": "Fees, timelines and deadlines"
+   "label": "What is the visitor record fee and processing time?"
   },
   {
    "id": "questions-about-extending-your-stay",
@@ -2900,11 +3804,19 @@
  "/visitor-visa/super-visa": [
   {
    "id": "what-a-super-visa-actually-is",
-   "label": "What a Super Visa actually is"
+   "label": "What is a super visa for Canada?"
+  },
+  {
+   "id": "what-is-the-super-visa-processing-time-from-pakistan",
+   "label": "What is the super visa processing time from Pakistan?"
+  },
+  {
+   "id": "what-is-the-super-visa-income-requirement-lico",
+   "label": "What is the super visa income requirement (LICO)?"
   },
   {
    "id": "four-requirements-and-who-carries-each-one",
-   "label": "Four requirements, and who carries each one"
+   "label": "What are the four super visa requirements?"
   },
   {
    "id": "from-first-conversation-to-a-decision",
@@ -2921,6 +3833,10 @@
   {
    "id": "questions-families-ask-about-the-super-visa",
    "label": "Questions families ask about the super visa"
+  },
+  {
+   "id": "where-do-these-super-visa-figures-come-from",
+   "label": "Where do these super visa figures come from?"
   }
  ],
  "/work-permit-canada/c10": [
@@ -2964,7 +3880,7 @@
  "/work-permit-canada": [
   {
    "id": "what-the-c11-is-in-irccs-own-terms",
-   "label": "What is a C11 work permit?"
+   "label": "What is a C11 visa, or C11 work permit?"
   },
   {
    "id": "what-ircc-asks-you-to-file",
@@ -3003,6 +3919,14 @@
    "label": "Can I apply for a C11 from Pakistan?"
   },
   {
+   "id": "what-is-the-minimum-investment-for-a-c11-visa",
+   "label": "What is the minimum investment for a C11 visa?"
+  },
+  {
+   "id": "is-there-a-c11-visa-success-rate",
+   "label": "Is there a C11 visa success rate?"
+  },
+  {
    "id": "where-to-look-instead",
    "label": "Where to look instead"
   },
@@ -3017,6 +3941,44 @@
   {
    "id": "questions-about-the-c11-work-permit",
    "label": "Questions about the C11 work permit"
+  }
+ ],
+ "/work-permit-canada/processing-time": [
+  {
+   "id": "is-there-a-separate-c11-visa-processing-time",
+   "label": "Is there a separate C11 visa processing time?"
+  },
+  {
+   "id": "how-has-the-work-permit-time-from-pakistan-changed",
+   "label": "How has the work permit time from Pakistan changed?"
+  },
+  {
+   "id": "what-is-the-c10-work-permit-processing-time",
+   "label": "What is the C10 work permit processing time?"
+  },
+  {
+   "id": "how-long-does-a-c11-work-permit-take-inside-canada",
+   "label": "How long does a C11 work permit take inside Canada?"
+  },
+  {
+   "id": "how-much-does-a-c11-work-permit-cost",
+   "label": "How much does a C11 work permit cost?"
+  },
+  {
+   "id": "what-is-the-c11-visa-success-rate",
+   "label": "What is the C11 visa success rate?"
+  },
+  {
+   "id": "what-delays-a-c11-or-c10-application-or-gets-it-refused",
+   "label": "What delays a C11 or C10 application, or gets it refused?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-c11-and-c10-times",
+   "label": "What else do people ask about C11 and C10 times?"
+  },
+  {
+   "id": "where-do-these-times-fees-and-figures-come-from",
+   "label": "Where do these times, fees and figures come from?"
   }
  ],
  "/work-permits/bridging-open-work-permit": [

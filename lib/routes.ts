@@ -24,35 +24,35 @@ export const ROUTES: Route[] = [
   { path: '/', reviewed: '2026-10-22', priority: 1.0, changeFrequency: 'monthly' },
 
   // Money pages. Ordered by what the business actually sells.
-  { path: '/work-permit-canada', reviewed: '2026-10-23', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/work-permit-canada', reviewed: '2026-12-31', priority: 0.9, changeFrequency: 'monthly' },
   // C11 spokes — the two questions the hub raises and cannot answer in full.
   { path: '/work-permit-canada/c10', reviewed: '2026-12-16', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/work-permit-canada/business-plan', reviewed: '2026-10-23', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/work-permit-canada/refusals', reviewed: '2026-10-23', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/canada-visa-refused', reviewed: '2026-07-17', priority: 0.9, changeFrequency: 'monthly' },
-  { path: '/canada-visit-visa', reviewed: '2026-07-17', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/canada-visit-visa', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly' },
 
   // Linked from every page's footer, and the position the whole brand rests on.
   { path: '/no-guarantee-policy', reviewed: '2026-07-17', priority: 0.6, changeFrequency: 'yearly' },
 
   // Destinations. Rules here change often — these need re-checking, not re-writing.
   { path: '/usa', reviewed: '2026-10-24', priority: 0.8, changeFrequency: 'weekly' },
-  { path: '/uk', reviewed: '2026-07-17', priority: 0.8, changeFrequency: 'weekly' },
+  { path: '/uk', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'weekly' },
   { path: '/europe', reviewed: '2026-07-17', priority: 0.8, changeFrequency: 'weekly' },
   // Written 17 Nov 2026 from Danish official pages with dated SIRI figures; no human review to claim yet.
   { path: '/europe/denmark-startup-visa', reviewed: '2026-11-17', priority: 0.7, changeFrequency: 'monthly', dataPage: true },
   // Batch 27, 22 Nov 2026: new guide, no human review to claim yet.
   { path: '/europe/denmark-visit-visa', reviewed: '2026-11-22', priority: 0.7, changeFrequency: 'monthly', dataPage: true },
   // Batch 38, 16 Dec 2026: official fees and figures, from lib/abroad-fees.ts. Re-check monthly.
-  { path: '/europe/schengen-visa-pakistan', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/europe/schengen-visa-pakistan', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
   { path: '/europe/italy-visa-pakistan', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
-  { path: '/uk/visa-fees-pakistan', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/uk/visa-fees-pakistan', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
   // Batch 48, 20 Dec 2026: new guide, no human review to claim yet. Statistics next due late Feb 2027.
-  { path: '/uk/visit-visa-pakistan', reviewed: '2026-12-20', priority: 0.9, changeFrequency: 'monthly', dataPage: true },
+  { path: '/uk/visit-visa-pakistan', reviewed: '2026-12-31', priority: 0.9, changeFrequency: 'monthly', dataPage: true },
   // Batch 50, 28 Dec 2026: new guide, no human review to claim yet. Figures in lib/us-visas.ts, re-check monthly.
-  { path: '/usa/visit-visa-pakistan', reviewed: '2026-12-28', priority: 0.9, changeFrequency: 'monthly', dataPage: true },
+  { path: '/usa/visit-visa-pakistan', reviewed: '2026-12-31', priority: 0.9, changeFrequency: 'monthly', dataPage: true },
   // Batch 51, 28 Dec 2026: the owner confirmed the firm sells these. Figures in lib/visit-fees.ts, re-check monthly. No human review to claim yet.
-  { path: '/visit-visa/turkey', reviewed: '2026-12-28', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/visit-visa/turkey', reviewed: '2027-01-01', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
   { path: '/visit-visa/australia', reviewed: '2026-12-28', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
   { path: '/visit-visa/japan', reviewed: '2026-12-28', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
   { path: '/europe/spain-visit-visa-pakistan', reviewed: '2026-12-28', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
@@ -61,7 +61,26 @@ export const ROUTES: Route[] = [
   { path: '/europe/germany-visa-pakistan', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
   { path: '/canada-visit-visa/processing-time', reviewed: '2026-12-31', priority: 0.9, changeFrequency: 'weekly', dataPage: true },
   { path: '/refusals/visitor-visa-appeal', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
-  { path: '/study-visa-ratio-pakistan', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  // Batch 59, 1 Jan 2027: from the keyword research of 31 December. Official pages only; Schengen figures in lib/schengen-pk.ts. Re-check monthly.
+  { path: '/europe/latvia-visa-pakistan', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/europe/finland-visa-pakistan', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/europe/netherlands-visa-pakistan', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/europe/sweden-visa-pakistan', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/europe/portugal-visa-pakistan', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/europe/greece-visa-pakistan', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/europe/france-visa-pakistan', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/europe/belgium-visa-pakistan', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/europe/easiest-schengen-visa-pakistan', reviewed: '2026-12-31', priority: 0.9, changeFrequency: 'monthly', dataPage: true },
+  { path: '/embassies/european-embassies-in-pakistan', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/visit-visa', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/visit-visa-ratio-pakistan', reviewed: '2026-12-31', priority: 0.9, changeFrequency: 'monthly', dataPage: true },
+  { path: '/study-visa-ratio-pakistan/uk', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/study-visa-ratio-pakistan/australia', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/uk/visa-tracking-pakistan', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/work-permit-canada/processing-time', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'weekly', dataPage: true },
+  { path: '/usa/214b-refusal', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/free-visa-pakistan', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/study-visa-ratio-pakistan', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
 
   // Trust. The team page is the highest-value page on the site once it has names.
   { path: '/about', reviewed: '2026-10-28', priority: 0.7, changeFrequency: 'monthly' },
@@ -90,8 +109,8 @@ export const ROUTES: Route[] = [
   // IRCC's times for every country, read every six hours (ISR); history in public/data/ircc-times.json.
   { path: '/tools/processing-times', reviewed: '2026-12-16', priority: 0.9, changeFrequency: 'weekly', dataPage: true },
   // IRCC's finalized and approved counts by nationality, from lib/ircc-approvals.json. Refresh monthly with scripts/ircc-approvals.py.
-  { path: '/tools/visa-approval-rates', reviewed: '2026-12-16', priority: 0.9, changeFrequency: 'monthly', dataPage: true },
-  { path: '/canada-visa-ratio-pakistan', reviewed: '2026-12-16', priority: 0.9, changeFrequency: 'monthly', dataPage: true },
+  { path: '/tools/visa-approval-rates', reviewed: '2027-01-01', priority: 0.9, changeFrequency: 'monthly', dataPage: true },
+  { path: '/canada-visa-ratio-pakistan', reviewed: '2027-01-01', priority: 0.9, changeFrequency: 'monthly', dataPage: true },
   // Applying from the Gulf: live times (ISR), centres and police certificates read 16 Dec 2026.
   { path: '/canada-visa-from-uae', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'weekly', dataPage: true },
   { path: '/canada-visa-from-saudi-arabia', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'weekly', dataPage: true },
@@ -109,13 +128,13 @@ export const ROUTES: Route[] = [
   { path: '/canada-immigration-from-pakistan', reviewed: '2026-10-23', priority: 0.9, changeFrequency: 'monthly' },
   // The three practical steps nearly every file from Pakistan goes through —
   // each built from IRCC's own pages, with IRCC's links for anything that moves.
-  { path: '/canada-immigration-from-pakistan/police-certificate', reviewed: '2026-10-23', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/canada-immigration-from-pakistan/police-certificate', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
   { path: '/canada-immigration-from-pakistan/medical-exam', reviewed: '2026-10-23', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/canada-immigration-from-pakistan/biometrics', reviewed: '2026-10-23', priority: 0.8, changeFrequency: 'monthly' },
   // Batch 27, 22 Nov 2026: new guide, no human review to claim yet.
   { path: '/canada-immigration-from-pakistan/pr-card-residency', reviewed: '2026-11-22', priority: 0.7, changeFrequency: 'monthly', dataPage: true },
   // Official fees and times, from lib/official-fees.ts. Re-check monthly.
-  { path: '/canada-immigration-from-pakistan/visa-fees', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/canada-immigration-from-pakistan/visa-fees', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
   // From MOFA's own pages, which contradict each other in places. Re-check monthly.
   { path: '/canada-immigration-from-pakistan/mofa-lahore', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
   { path: '/canada-immigration-from-pakistan/nadra-frc', reviewed: '2026-12-30', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
@@ -149,14 +168,14 @@ export const ROUTES: Route[] = [
   { path: '/work-permits/lmia', reviewed: '2026-07-20', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/work-permits/lmia-exempt', reviewed: '2026-07-20', priority: 0.8, changeFrequency: 'monthly' },
 
-  { path: '/visitor-visa/super-visa', reviewed: '2026-07-20', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/visitor-visa/super-visa', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly' },
 
-  { path: '/refusals/gcms-notes', reviewed: '2026-07-20', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/refusals/gcms-notes', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly' },
 
   // Wave 2 programme coverage. Structural pages — no volatile numbers, so these
   // age slowly and the reviewed date means something.
   { path: '/atlantic-immigration-program', reviewed: '2026-07-20', priority: 0.8, changeFrequency: 'monthly' },
-  { path: '/business-immigration', reviewed: '2026-10-23', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/business-immigration', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/caregivers', reviewed: '2026-07-20', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/express-entry/category-based-draws', reviewed: '2026-07-20', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/family-sponsorship/dependent-children', reviewed: '2026-07-20', priority: 0.7, changeFrequency: 'monthly' },
@@ -174,8 +193,8 @@ export const ROUTES: Route[] = [
   { path: '/quebec-immigration', reviewed: '2026-07-20', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/refusals/judicial-review', reviewed: '2026-07-20', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/refusals/misrepresentation', reviewed: '2026-07-20', priority: 0.7, changeFrequency: 'monthly' },
-  { path: '/refusals/re-applying', reviewed: '2026-07-20', priority: 0.7, changeFrequency: 'monthly' },
-  { path: '/refusals/reconsideration', reviewed: '2026-07-20', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/refusals/re-applying', reviewed: '2026-12-31', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/refusals/reconsideration', reviewed: '2026-12-31', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/rural-community-immigration', reviewed: '2026-07-20', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/study-in-canada/bringing-family', reviewed: '2026-07-20', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/study-in-canada/designated-learning-institutions', reviewed: '2026-07-20', priority: 0.7, changeFrequency: 'monthly' },
@@ -183,13 +202,13 @@ export const ROUTES: Route[] = [
   { path: '/study-in-canada/provincial-attestation-letter', reviewed: '2026-07-20', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/study-in-canada/refusals', reviewed: '2026-07-20', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/study-in-canada/study-permit', reviewed: '2026-07-20', priority: 0.7, changeFrequency: 'monthly' },
-  { path: '/study-in-canada/study-permit-extension', reviewed: '2026-07-20', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/study-in-canada/study-permit-extension', reviewed: '2026-12-31', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/study-in-canada/study-to-permanent-residence', reviewed: '2026-07-20', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/study-in-canada/working-while-studying', reviewed: '2026-07-20', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/visitor-visa/business-visitor', reviewed: '2026-07-20', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/visitor-visa/eta', reviewed: '2026-07-20', priority: 0.7, changeFrequency: 'monthly' },
-  { path: '/visitor-visa/extension', reviewed: '2026-07-20', priority: 0.7, changeFrequency: 'monthly' },
-  { path: '/visitor-visa/invitation-letter', reviewed: '2026-07-20', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/visitor-visa/extension', reviewed: '2026-12-31', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/visitor-visa/invitation-letter', reviewed: '2027-01-01', priority: 0.7, changeFrequency: 'monthly' },
   // Batch 27, 22 Nov 2026: new guide, no human review to claim yet.
   { path: '/visitor-visa/bank-statement', reviewed: '2026-11-22', priority: 0.7, changeFrequency: 'monthly', dataPage: true },
   { path: '/work-permits/bridging-open-work-permit', reviewed: '2026-07-20', priority: 0.7, changeFrequency: 'monthly' },

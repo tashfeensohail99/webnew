@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { CompareTable } from '@/components/CompareTable';
 import { MidPagePrompt } from '@/components/MidPagePrompt';
 import { OnThisPage } from '@/components/OnThisPage';
-import { Out } from '@/components/Out';
+import { Out, textLink as a } from '@/components/Out';
 import { OtherVisits, VisitButtons, VisitCta, VisitHelp, VisitSources } from '@/components/VisitGuide';
 import { PageHero, Section, SectionHeading, Callout, FAQ, Prose, ShortAnswer } from '@/components/ui';
 import { AUSTRALIA_FEE as FEE, VISIT_CHECKED, VISIT_SRC as S, audInPkr } from '@/lib/visit-fees';
@@ -10,9 +11,10 @@ import { AUSTRALIA_FEE as FEE, VISIT_CHECKED, VISIT_SRC as S, audInPkr } from '@
 /**
  * Australia visit visa (subclass 600, tourist stream, applied for overseas) from
  * Pakistan, 28 December 2026, batch 51. From the Department of Home Affairs pages
- * read that day. No Pakistan-only waiting time or approval rate is printed: we did
- * not find one on an official page. Home Affairs says who may give immigration
- * assistance, so the help section stays with papers and says so plainly.
+ * read that day. No Pakistan-only waiting time is printed: we did not find one on an
+ * official page. The grant rates for Pakistani citizens are from Home Affairs report
+ * BR0112 to 30 June 2026, table 3.02 (checked 1 January 2027). Home Affairs says who may give immigration assistance, so
+ * the help section stays with papers and says so plainly.
  */
 export const metadata: Metadata = {
   title: { absolute: 'Australia Visit Visa from Pakistan: Fee, Documents, Rules' },
@@ -24,6 +26,10 @@ export const metadata: Metadata = {
 const PAGE = 'australia-visit-visa';
 
 const FAQS = [
+  {
+    q: 'Australia ka visa kitne ka hai?',
+    a: `Australia ke visit visa ki sarkari fee har shakhs ke liye AUD ${FEE} hai, yani taqreeban ${audInPkr(FEE).replace('about ', '')}. Yeh fee online card se ada hoti hai. Medical, police certificate aur biometrics ke paise alag lag sakte hain.`,
+  },
   {
     q: 'What is the Australia visit visa fee from Pakistan?',
     a: `AUD ${FEE} for each person, ${audInPkr(FEE)}, when you apply from outside Australia. Every family member needs a separate application and fee. Health checks, police certificates and biometrics can cost extra.`,
@@ -104,6 +110,13 @@ export default function AustraliaVisitVisaPage() {
             <li>You owe no money to the Australian government.</li>
             <li>You are outside Australia when you apply and when the decision is made.</li>
           </ul>
+          <p>
+            Going to study for more than 3 months? That needs a student visa. See the{' '}
+            <Link href="/study-visa-ratio-pakistan/australia" className={a}>
+              Australia visa ratio for Pakistani students
+            </Link>
+            .
+          </p>
         </Prose>
       </Section>
 
@@ -170,6 +183,14 @@ export default function AustraliaVisitVisaPage() {
           <p>
             The department tells you in writing why, and whether you have a right to a review. Keep that letter. A new application has to answer each reason in it, with new
             evidence, and must declare the refusal.
+          </p>
+          <p>
+            Refusals are common. Australia <Out href="https://www.homeaffairs.gov.au/research-and-stats/files/visitor-visa-june-2026.pdf">approved 55.2%</Out> of its tourist
+            visa decisions for Pakistanis from April to June 2026, and 42.5% in the three months before. The{' '}
+            <Link href="/visit-visa-ratio-pakistan" className={a}>
+              visit visa ratio by country
+            </Link>{' '}
+            shows other countries. These are past results, not your chance.
           </p>
         </Prose>
       </Section>

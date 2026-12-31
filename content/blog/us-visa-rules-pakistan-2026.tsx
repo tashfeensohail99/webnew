@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { NumberTable } from '@/components/NumberTable';
 
 /**
  * Published 18 November 2026 on the firm's instruction. Written from official
@@ -17,9 +18,26 @@ import Link from 'next/link';
  * the current bond country list and the State Department's immigrant-visa
  * notice were not read directly. The 30 March 2026 vetting date was read from an
  * archived copy of the State Department's own page (last updated 25 March 2026).
- * The pause wording states only what the embassy's pages show; /usa and
- * /blog/eb2-niw-pakistan carry the fuller record. Our own suggestion: the advice
- * that online profiles should match the DS-160. Re-check monthly.
+ * Our own suggestion: the advice that online profiles should match the DS-160.
+ *
+ * Updated 31 December 2026: the two immigrant-visa pause sections, the pause row and
+ * the first line of the fee section. Read that day in CLINIC v. Rubio, S.D.N.Y.
+ * 1:26-cv-00858: the order of 9 December 2026 (document 150), the government's status
+ * report of 21 December 2026 (document 168, figures to 20 December) and the October
+ * declaration (document 114-1); in the appeal, 2d Cir. 26-2573, the stay order of 19
+ * October 2026 (filed below as document 126-1), the government's motion of 18 December
+ * and the docket up to 30 December. Also the embassy's immigrant visa page (changed 11
+ * December 2026), and the State Department's January notice as reposted by the US
+ * Embassy in Albania. Every figure is for all 75 countries: none is given for Pakistan.
+ * "About one in six" is our sum, 7,499 of 44,274. The other rows keep their 18 November
+ * date. The next status report is due 4 January 2027 and the appeals court can rule at
+ * any time, so re-check weekly until 19 March 2027, with /usa and /blog/eb2-niw-pakistan.
+ *
+ * Checked again 1 January 2027 against the same papers. The stay order did two things: it
+ * left the pause struck down, and it put on hold the part of the judgment that cancelled
+ * each refusal. The one-year point is 22 CFR 42.81(e), quoted in the 9 December order, and
+ * the appointment service's immigrant 221(g) pages. Those pages still spoke of a "current
+ * pause" that day, so the passport line says so. Remove it when they change.
  */
 const a = 'font-semibold';
 
@@ -39,6 +57,15 @@ const VETTING_2025 =
   'https://www.state.gov/releases/office-of-the-spokesperson/2025/06/announcement-of-expanded-screening-and-vetting-for-visa-applicants';
 const IV_NOTICE =
   'https://travel.state.gov/en/newsroom/visas/2026/immigrant-visa-processing-updates-for-nationalities-at-high-risk-of-public-benefits-usage.html';
+const IV_NOTICE_JAN =
+  'https://al.usembassy.gov/immigrant-visa-processing-updates-for-nationalities-at-high-risk-of-public-benefits-usage/';
+const COURT_ORDER = 'https://media.nilc.org/2026/12/ECF-150.pdf';
+const COURT_REPORT = 'https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.168.0.pdf';
+const APPEAL_ORDER = 'https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.126.1.pdf';
+const APPEAL_DOCKET = 'https://www.courtlistener.com/docket/74793181/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc';
+const CEAC = 'https://ceac.state.gov/CEACStatTracker/Status.aspx?App=IV';
+const UTD_IV = 'https://www.ustraveldocs.com/pk/en/221g-iv';
+const UTD_IV_DOCS = 'https://www.ustraveldocs.com/pk/en/submitting-your-documents-iv';
 const VIF_LAW = 'https://www.govinfo.gov/app/details/PLAW-119publ21';
 const VIF_NOTICE =
   'https://www.federalregister.gov/documents/2025/07/22/2025-13738/uscis-immigration-fees-required-by-hr-1-reconciliation-bill';
@@ -65,10 +92,10 @@ const RULES: [string, string, string, string][] = [
     EMBASSY,
   ],
   [
-    'Immigrant-visa pause',
-    'It named Pakistan from 21 January 2026. The embassy’s pause notice has since been removed.',
-    'US Embassy in Pakistan, visas page',
-    EMBASSY,
+    'Immigrant-visa pause for 75 countries',
+    'Not in force (checked 31 December 2026). It covered Pakistan from 21 January 2026 until a US court struck it down on 21 August 2026.',
+    'US District Court order, 9 December 2026',
+    COURT_ORDER,
   ],
   [
     'Visa integrity fee',
@@ -87,12 +114,147 @@ export default function UsVisaRulesPakistan2026() {
           shows no visa bond notice.
         </strong>{' '}
         The social media review does apply to Pakistani students, exchange visitors and many workers,
-        though not to B-1/B-2 visitors. The immigrant-visa pause that named Pakistan from 21 January
-        2026 is no longer shown on the embassy’s visa page.
+        though not to B-1/B-2 visitors. The pause on immigrant visas for 75 countries, Pakistan included,
+        has ended. A US court struck it down on 21 August 2026, and it was still not in force on 31
+        December 2026.
+      </p>
+
+      <h2>US immigrant visa pause update for Pakistan: is it still on?</h2>
+      <p>
+        <strong>
+          No. On 31 December 2026 the US pause on immigrant visas for 75 countries, Pakistan included, is
+          not in force.
+        </strong>{' '}
+        It started on 21 January 2026, and a federal court in New York struck it down on 21 August 2026.
+        The US government appealed, but on 19 October 2026 an{' '}
+        <a href={APPEAL_ORDER} rel="noopener noreferrer" target="_blank" className={a}>
+          appeals court judge
+        </a>{' '}
+        refused to bring the pause back for now.
+      </p>
+      <p>
+        The same judge put one part of the August judgment on hold: the part that cancelled the old
+        refusals. So a visa refused during the pause stays refused until the embassy decides the case again.
+      </p>
+      <p>
+        The pause was only for immigrant visas, the ones that lead to a green card. Under the{' '}
+        <a href={IV_NOTICE_JAN} rel="noopener noreferrer" target="_blank" className={a}>
+          January 2026 notice
+        </a>
+        , Pakistanis could still apply and attend interviews, but no immigrant visa was issued to them. Visit
+        visas were never part of it.
+      </p>
+      <p>
+        The end of the pause does not mean a fast visa. The US Embassy’s{' '}
+        <a href={EMBASSY_IV} rel="noopener noreferrer" target="_blank" className={a}>
+          immigrant visa page
+        </a>
+        , updated on 11 December 2026, says Islamabad is processing immigrant visas in all categories. It
+        also warns of large backlogs, too few staff and long waits for interviews.
+      </p>
+
+      <h2>75 countries visa pause update: will refused Pakistani cases be decided again?</h2>
+      <p>
+        A US court has ordered that Pakistani immigrant visas refused only because of the pause be decided
+        again by 19 March 2027. The{' '}
+        <a href={COURT_ORDER} rel="noopener noreferrer" target="_blank" className={a}>
+          order of 9 December 2026
+        </a>{' '}
+        tells the State Department to take “all reasonable steps” to do it. It covers applicants from all 75
+        countries.
+      </p>
+      <NumberTable
+        caption="US immigrant visa cases refused only because of the 75-country pause, all countries together, up to 20 December 2026"
+        columns={['Cases from all 75 countries', 'Number']}
+        rows={[
+          { label: 'Refused only because of the pause', cells: ['44,274'] },
+          { label: 'Decided again by 20 December 2026', cells: ['7,499'] },
+          { label: 'Of those, approved for a visa', cells: ['4,821'] },
+          { label: 'Of those, refused again', cells: ['2,678'] },
+        ]}
+      />
+      <p>
+        About one in six of the 44,274 cases had been decided again by 20 December 2026. The numbers come from
+        the court’s order and the government’s{' '}
+        <a href={COURT_REPORT} rel="noopener noreferrer" target="_blank" className={a}>
+          report of 21 December 2026
+        </a>
+        . They give no figure for Pakistan. “Refused again” can also mean that a paper is missing, a medical
+        exam is out of date, or more checks are needed.
+      </p>
+      <p>
+        <strong>The date of 19 March 2027 can still change.</strong> On 18 December 2026 the US government
+        asked the appeals court to stop this order. The{' '}
+        <a href={APPEAL_DOCKET} rel="noopener noreferrer" target="_blank" className={a}>
+          court’s case list
+        </a>{' '}
+        showed no decision by 30 December 2026. The order also does not promise a visa: the officer can still
+        refuse.
+      </p>
+      <p>If your immigrant visa was refused in Islamabad during the pause:</p>
+      <ul>
+        <li>
+          <strong>Find the refusal letter.</strong> Pause cases were refused under section 221(g), between
+          January and 21 August 2026.
+        </li>
+        <li>
+          <strong>Watch your email and your case status.</strong> Embassies were told to write to applicants
+          and ask for missing papers. Check the{' '}
+          <a href={CEAC} rel="noopener noreferrer" target="_blank" className={a}>
+            CEAC status page
+          </a>{' '}
+          too.
+        </li>
+        <li>
+          <strong>Count one year from the refusal.</strong> If the letter asks for papers, you have 12 months to
+          send them without a new fee. After that the case{' '}
+          <a href={UTD_IV} rel="noopener noreferrer" target="_blank" className={a}>
+            may be terminated
+          </a>
+          . The first pause refusals reach that date in January 2027.
+        </li>
+        <li>
+          <strong>Send your passport only when an officer asks.</strong> On 1 January 2027 the{' '}
+          <a href={UTD_IV_DOCS} rel="noopener noreferrer" target="_blank" className={a}>
+            appointment service
+          </a>{' '}
+          still wrote of a “current pause”. It said Islamabad was not taking passports from most people
+          refused under 221(g). That page may be out of date.
+        </li>
+        <li>
+          <strong>Expect to update some papers.</strong> The State Department told the court that many people
+          will need a new medical exam or new documents. Wait until the embassy asks before you pay for one.
+        </li>
+        <li>
+          <strong>Be ready for questions about money.</strong> Officers now fill in a “public charge”
+          worksheet, about whether you would need public support, for immigrant visa cases.
+        </li>
+        <li>
+          <strong>Do not pay anyone to move your case up.</strong> The embassy decides which case comes next,
+          and nobody can sell you a place.
+        </li>
+      </ul>
+      <p>
+        Before you pay for anything that ends at the consulate, read the{' '}
+        <a href={IV_NOTICE} rel="noopener noreferrer" target="_blank" className={a}>
+          State Department’s notice on immigrant visas
+        </a>{' '}
+        that day. Our{' '}
+        <Link href="/usa" className={a}>
+          US guide
+        </Link>{' '}
+        covers the green card routes, and our post on the{' '}
+        <Link href="/blog/eb2-niw-pakistan" className={a}>
+          EB-2 NIW from Pakistan
+        </Link>{' '}
+        covers the queue.
       </p>
 
       <h2>What applies to Pakistani applicants on 18 November 2026?</h2>
-      <p>Here is each rule, whether it reaches Pakistani applicants, and where to check it.</p>
+      <p>
+        Here is each US rule, whether it reaches Pakistani applicants, and where to check it. We checked the
+        pause again on 31 December 2026.
+      </p>
       <div role="region" aria-label="US visa rules and whether they apply to Pakistani applicants, as of 18 November 2026" tabIndex={0} className="not-prose overflow-x-auto rounded-2xl border border-rule bg-paper">
         <table className="w-full text-left text-sm">
           <caption className="sr-only">
@@ -123,7 +285,9 @@ export default function UsVisaRulesPakistan2026() {
 
       <h2>Does the visa bond apply to Pakistanis?</h2>
       <p>
-        A visa bond is money some B-1/B-2 visitors must post before their visa is issued. A{' '}
+        Not on the lists we could read on 18 November 2026. Pakistan was not among the countries whose visitors
+        must post a US visa bond. The bond is money some B-1/B-2 visitors must post before their visa
+        is issued. A{' '}
         <a href={BOND_RULE} rel="noopener noreferrer" target="_blank" className={a}>
           State Department final rule
         </a>
@@ -157,11 +321,11 @@ export default function UsVisaRulesPakistan2026() {
 
       <h2>Is Pakistan on the US travel ban?</h2>
       <p>
-        No.{' '}
+        No, Pakistan is not on the US travel ban. The ban,{' '}
         <a href={P10998} rel="noopener noreferrer" target="_blank" className={a}>
           Proclamation 10998
-        </a>{' '}
-        has been in force since 1 January 2026. It suspends or limits entry for nationals of 39
+        </a>
+        , has been in force since 1 January 2026. It suspends or limits entry for nationals of 39
         countries, and Pakistan is not one of them.
       </p>
       <p>
@@ -180,7 +344,8 @@ export default function UsVisaRulesPakistan2026() {
 
       <h2>Who faces the social media checks?</h2>
       <p>
-        The State Department calls this online presence review. Applicants in the covered categories
+        In Pakistan, the US social media check applies to students, exchange visitors and many workers, but not
+        to B-1/B-2 visitors. The State Department calls it online presence review. Applicants in the covered categories
         are told to set all their social media accounts to “public” or “open”. It{' '}
         <a href={VETTING_2025} rel="noopener noreferrer" target="_blank" className={a}>
           began with students and exchange visitors
@@ -207,39 +372,10 @@ export default function UsVisaRulesPakistan2026() {
         available information when it screens visa applicants.
       </p>
 
-      <h2>What happened to the immigrant-visa pause?</h2>
-      <p>
-        From 21 January 2026, the State Department paused immigrant visa issuance for nationals of 75
-        countries, Pakistan among them. Under that notice, applicants could still apply and attend
-        interviews, but no immigrant visas would be issued to them. In July 2026, the US Embassy in Pakistan’s visa page carried
-        a notice of the pause that named Pakistan.
-      </p>
-      <p>
-        By 18 November 2026 that notice had gone. The page now links to the{' '}
-        <a href={IV_NOTICE} rel="noopener noreferrer" target="_blank" className={a}>
-          State Department’s notice on immigrant visa processing
-        </a>{' '}
-        instead. Read that notice on the day, before you pay for anything that ends at the consulate.
-      </p>
-      <p>
-        The embassy’s{' '}
-        <a href={EMBASSY_IV} rel="noopener noreferrer" target="_blank" className={a}>
-          immigrant visa page
-        </a>{' '}
-        also warns of significant backlogs and lengthy interview waits. Our{' '}
-        <Link href="/usa" className={a}>
-          US guide
-        </Link>{' '}
-        sets out what this means for green-card routes, and our post on the{' '}
-        <Link href="/blog/eb2-niw-pakistan" className={a}>
-          EB-2 NIW from Pakistan
-        </Link>{' '}
-        covers the queue.
-      </p>
-
       <h2>Is the visa integrity fee being charged?</h2>
       <p>
-        Section 100007 of{' '}
+        Not on the official fee page for Pakistan: on 31 December 2026 it listed $185 for a US visit visa and
+        no visa integrity fee. Section 100007 of{' '}
         <a href={VIF_LAW} rel="noopener noreferrer" target="_blank" className={a}>
           Public Law 119-21
         </a>
@@ -295,7 +431,11 @@ export default function UsVisaRulesPakistan2026() {
         <Link href="/usa/visit-visa-pakistan" className={a}>
           USA visit visa guide
         </Link>{' '}
-        has the fee, documents and waiting time. For every other route, read our{' '}
+        has the fee, documents and waiting time. Refused already? Read{' '}
+        <Link href="/usa/214b-refusal" className={a}>
+          what a 214(b) refusal means
+        </Link>
+        . For every other route, read our{' '}
         <Link href="/usa" className={a}>
           US guide
         </Link>

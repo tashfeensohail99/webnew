@@ -49,9 +49,9 @@ const WHAT_IT_IS_NOT = [
   },
   {
     icon: 'doc' as const,
-    kicker: 'Not mandatory',
-    title: 'Many applications succeed without one',
-    body: 'A visitor application is not invalid because no host wrote a letter. Tourism, conferences and self-funded trips are routinely approved on the applicant’s own evidence alone.',
+    kicker: 'Not always needed',
+    title: 'Tourists can apply without one',
+    body: 'A trip you plan and pay for yourself needs no host and no letter. If you are visiting a friend or relative, the Islamabad visa office’s checklist says you must send one.',
   },
   {
     icon: 'user' as const,
@@ -91,7 +91,7 @@ const CONTENTS = [
 const FAQS = [
   {
     q: 'Do I need an invitation letter to apply for a Canadian visitor visa?',
-    a: 'No. It is a supporting document, not a requirement of the application. Where you have a genuine host and a family-based reason for the trip, a letter usually helps explain the visit. Where you are travelling as a tourist on your own funds, the absence of one is unremarkable.',
+    a: 'If you apply from Pakistan to visit a friend or relative, yes. The Islamabad visa office’s checklist (IMM 5869, April 2026) says you must provide a letter of invitation. If you are travelling as a tourist on your own funds, no letter is needed.',
   },
   {
     q: 'Does an invitation letter mean the visa will be approved?',
@@ -148,10 +148,8 @@ export default function InvitationLetterPage() {
         </Link>
       </PageHero>
       <ShortAnswer question="Do you need an invitation letter for a Canadian visitor visa?">
-        No. An invitation letter is supporting evidence, not a requirement, and it does not
-        guarantee a visa. If you have a genuine host, a useful letter says who they are, who you
-        are, why you are visiting, how long you will stay and who pays. The officer still decides on
-        your own circumstances.
+        If you apply from Pakistan to visit a friend or relative, yes: the Islamabad visa office’s checklist says you must send one. For a tourist trip you pay for
+        yourself, no. The letter does not guarantee a visa. It should say who your host is, why you are visiting, how long you will stay and who pays.
       </ShortAnswer>
       <OnThisPage path="/visitor-visa/invitation-letter" />
 
@@ -173,6 +171,25 @@ export default function InvitationLetterPage() {
             If your host is paying, the evidence behind that support matters as much as the letter. See{' '}
             <Link href="/visitor-visa/bank-statement" className="font-semibold text-accent-500 link-underline">
               proof of funds for a Canadian visitor visa
+            </Link>
+            .
+          </p>
+          <p>
+            If you apply from Pakistan to visit a friend or relative,{' '}
+            <a
+              href="https://ircc.canada.ca/english/pdf/kits/forms/imm5869e.pdf"
+              className="font-semibold text-accent-500 link-underline"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              the Islamabad visa office’s checklist
+            </a>{' '}
+            says you must send this letter. Our visit visa guide lists the other papers for{' '}
+            <Link
+              href="/canada-visit-visa#how-do-you-visit-your-husband-wife-or-children-in-canada-from-pakistan"
+              className="font-semibold text-accent-500 link-underline"
+            >
+              visiting a husband, wife or children in Canada
             </Link>
             .
           </p>

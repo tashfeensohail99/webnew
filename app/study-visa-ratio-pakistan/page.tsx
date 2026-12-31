@@ -6,7 +6,7 @@ import { NumberTable } from '@/components/NumberTable';
 import { Out, textLink as a } from '@/components/Out';
 import { ReviewedBy } from '@/components/ReviewedBy';
 import { PageHero, Section, SectionHeading, Callout, FAQ, CTASection, Prose, ShortAnswer } from '@/components/ui';
-import { TimeBars } from '@/components/tools/TimeBars';
+import { SCHENGEN_PK, approved, total } from '@/lib/schengen-pk';
 import { SERVICE } from '@/lib/site';
 import {
   AUSTRALIA,
@@ -36,11 +36,51 @@ import {
  * Reasons are not given for the UK's fall, because the Home Office gives none by
  * country. Finland's expired cases are printed beside its notice about Doha without
  * claiming that one caused the other.
+ *
+ * Batch 57, 31 December 2026: a heading and a one-sentence answer for each country people
+ * search by name, and two child pages, /uk and /australia. New facts, all read that day:
+ * - Ireland: Department of Justice open data, long-stay visas by nationality to 31 October
+ *   2026, recounted (src57/ratios/ireland). Long stay is every stay over 90 days: study,
+ *   work and joining family together. Never call it a student ratio. "Granted" includes
+ *   appeals won; "refused" is the first decision.
+ * - Italy: foreign ministry yearbook 2026, table 2.51.6. Visas of every kind, handled and
+ *   issued in Pakistan. It has no table by country and purpose, so no student figure.
+ * - Sweden: Migration Agency, first permits granted by citizenship, column "Högre
+ *   utbildning" (higher education), files of 15 December 2026.
+ * - Eurostat's file was updated on 16 December 2026; every count in EU_GRANTS is unchanged.
+ * The visit visa shares under Italy and Spain are from lib/schengen-pk.ts.
  */
+const CHECKED = '31 December 2026';
+const SRC = {
+  ireland: 'https://data.gov.ie/dataset/visa-applications-and-decisions-year-and-nationality',
+  irelandVisas: 'https://www.ireland.ie/en/dfa/visas-for-ireland/',
+  italyYearbook: 'https://www.esteri.it/wp-content/uploads/2026/12/ANNUARIO_STATISTICO_integrale_2026_WEB.pdf',
+  sweden: 'https://www.migrationsverket.se/om-migrationsverket/statistik/studier.html',
+} as const;
+
+/** Every long-stay visa Ireland decided for Pakistanis, not only students. */
+const IRELAND_LONG: Row[] = [
+  { period: '2023', approved: 3094, refused: 1299 },
+  { period: '2024', approved: 3310, refused: 1996 },
+  { period: '2025', approved: 3590, refused: 2261 },
+  { period: 'Jan to Oct 2026', approved: 2288, refused: 2051 },
+];
+/** First permits for higher education granted to Pakistanis by Sweden's own agency. */
+const SWEDEN = { y2025: 656, y2026: 899 } as const;
+/** Visas of every kind at Italy's offices in Pakistan, 2025. */
+const ITALY = { handled: 35421, issued: 28910 } as const;
+
+/** Study permits given to Pakistanis, from the Eurostat table on this page. */
+const permits = (name: string) => {
+  const row = EU_GRANTS.find(([c]) => c === name);
+  if (!row) throw new Error(`No Eurostat row for ${name}`);
+  return { y2024: num(row[1]), y2025: num(row[2]) };
+};
+
 export const metadata: Metadata = {
   title: 'Study Visa Ratio from Pakistan 2026, by Country',
   description:
-    'Study visa ratio for Pakistani students from official data: UK, Australia, Finland and New Zealand approval shares, and what Italy, Germany and others publish.',
+    'Study visa ratio for Pakistani students in official figures: UK, Australia, Finland and New Zealand, and what exists for Italy, Lithuania, Romania and Sweden.',
   alternates: { canonical: '/study-visa-ratio-pakistan' },
 };
 
@@ -53,7 +93,7 @@ const FAQS = [
     a: `The Home Office issued ${num(last(UK).approved)} Student visas to Pakistanis applying from abroad from January to September 2026 and refused ${num(last(UK).refused)}. That is ${share(last(UK))}% approved, down from ${share(before(UK))}% in 2025. Another ${num(last(UK).other ?? 0)} applications were withdrawn and are not in that share.`,
   },
   {
-    q: 'What is the Australia study visa ratio for Pakistan?',
+    q: 'What is Australia’s student visa ratio for Pakistan now?',
     a: `Australia granted ${share(last(AUSTRALIA))}% of the student visas it decided for Pakistanis applying from outside Australia from January to October 2026. It was ${share(before(AUSTRALIA))}% in 2025 and ${share(AUSTRALIA[2])}% in 2024. Research students do far better than people applying for vocational courses.`,
   },
   {
@@ -74,7 +114,7 @@ const FAQS = [
   },
   {
     q: 'What is the Canada study visa ratio for Pakistan?',
-    a: 'The last rate Canada published for Pakistan alone was 37%, for 2021. Since then it has published only counts that mix visits, study, work and extensions: 37% of those were approved from January to October 2026.',
+    a: 'The last full-year student rate we found from Canada for Pakistan alone was 37%, for 2021. Its newer approval counts mix visits, study, work and extensions: 37% of all those it finished from January to October 2026 were approved.',
   },
 ];
 
@@ -88,13 +128,13 @@ export default function StudyVisaRatioPage() {
             Study visa ratio from Pakistan: <span className="text-gold-300">what each country really publishes</span>
           </>
         }
-        subtitle={`Four countries publish approvals and refusals for Pakistani students. For the rest, be careful with any percentage you are quoted. Checked on ${STUDY_CHECKED}.`}
+        subtitle={`Four countries publish approvals and refusals for Pakistani students. For the rest, be careful with any percentage you are quoted. Figures read on ${STUDY_CHECKED} and ${CHECKED}.`}
       >
         <Link href="/book-consultation" className="btn btn-gold">
           Book a free consultation <span aria-hidden="true">→</span>
         </Link>
-        <Link href="/canada-visa-ratio-pakistan" className="btn btn-ghost">
-          Canada’s visa ratio
+        <Link href="/visit-visa-ratio-pakistan" className="btn btn-ghost">
+          Visit visa ratios
         </Link>
       </PageHero>
       <ShortAnswer question="Which countries approve the most study visas from Pakistan?">
@@ -110,7 +150,7 @@ export default function StudyVisaRatioPage() {
         <SectionHeading
           eyebrow="The four official ratios"
           title="What is the study visa ratio for Pakistani students in 2026?"
-          subtitle="Approved as a share of approved plus refused. The counts are each government’s; the percentages are ours."
+          subtitle={`For Pakistani students, the newest official ratios are ${share(last(FINLAND))}% in Finland, ${share(last(UK))}% in the UK, ${share(last(AUSTRALIA))}% in Australia and ${share(last(NEW_ZEALAND))}% in New Zealand.`}
         />
         <NumberTable
           caption="Student visa decisions for Pakistanis by country, latest period"
@@ -139,7 +179,7 @@ export default function StudyVisaRatioPage() {
         />
         <Prose>
           <p>
-            Do not read this as a league table. The UK, Australian and New Zealand counts are for people applying
+            The ratio is approved out of approved plus refused. The counts are each government’s; the percentages are ours. Do not read this as a league table. The UK, Australian and New Zealand counts are for people applying
             from abroad. Finland’s is for first residence permits. New Zealand’s newest full table is for 2025.
           </p>
           <p>
@@ -154,20 +194,8 @@ export default function StudyVisaRatioPage() {
         <SectionHeading
           eyebrow="United Kingdom"
           title="What is the UK study visa ratio for Pakistan?"
-          subtitle="Student visas, main applicants, applying from outside the UK. 2026 covers January to September."
+          subtitle={`The UK approved ${share(last(UK))}% of the Student visas it decided for Pakistanis from January to September 2026, down from ${share(before(UK))}% in 2025.`}
         />
-        <div className="mt-10 max-w-3xl">
-          <TimeBars
-            caption="Share of UK Student visa decisions for Pakistanis that were approvals, by year"
-            max={100}
-            bars={UK.map((r) => ({
-              label: r.period === 'Jan to Sep 2026' ? '2026 so far' : r.period,
-              value: share(r),
-              text: `${share(r)}%`,
-              strong: r === last(UK),
-            }))}
-          />
-        </div>
         <NumberTable
           caption="UK Student visa decisions for Pakistani main applicants, by year"
           columns={['Period', 'Approved', 'Refused', 'Withdrawn', 'Ratio']}
@@ -177,6 +205,13 @@ export default function StudyVisaRatioPage() {
           }))}
         />
         <Prose>
+          <p>
+            These are main applicants who applied from outside the UK. The ratio by quarter, and what the figure leaves out, are on our page about the{' '}
+            <Link href="/study-visa-ratio-pakistan/uk" className={a}>
+              UK visa ratio for Pakistani students
+            </Link>
+            .
+          </p>
           <p>
             The change is sharp. The ratio was above 90% until 2024, and the number of visas has fallen too. For all
             nationalities together it was still 95% in the first nine months of 2026.
@@ -205,7 +240,7 @@ export default function StudyVisaRatioPage() {
         <SectionHeading
           eyebrow="Australia"
           title="What is the Australia study visa ratio for Pakistan?"
-          subtitle="Students applying from outside Australia, not counting family members."
+          subtitle={`Australia approved ${share(last(AUSTRALIA))}% of the student visas it decided for Pakistanis applying from abroad from January to October 2026, up from ${share(before(AUSTRALIA))}% in 2025.`}
         />
         <NumberTable
           caption="Australian student visa decisions for Pakistanis applying from outside Australia"
@@ -228,7 +263,11 @@ export default function StudyVisaRatioPage() {
           <p>
             You may see higher figures elsewhere. The <Out href={STUDY_SRC.australia}>Department of Home Affairs</Out>{' '}
             usually counts family members and people already in Australia as well, which gives 56% for 2025 instead of{' '}
-            {share(AUSTRALIA[3])}%.
+            {share(AUSTRALIA[3])}%. The{' '}
+            <Link href="/study-visa-ratio-pakistan/australia" className={a}>
+              Australia visa ratio for Pakistani students
+            </Link>{' '}
+            has the 2026 figures by quarter and by course.
           </p>
         </Prose>
       </Section>
@@ -238,7 +277,7 @@ export default function StudyVisaRatioPage() {
         <SectionHeading
           eyebrow="Finland and New Zealand"
           title="What are the Finland and New Zealand study visa ratios?"
-          subtitle="Smaller numbers, so a few hundred decisions can move the percentage."
+          subtitle={`Finland approved ${share(last(FINLAND))}% of first study permits for Pakistanis from January to November 2026, and New Zealand ${share(last(NEW_ZEALAND))}% of student visas in 2025.`}
         />
         <NumberTable
           caption="Finnish and New Zealand student decisions for Pakistanis"
@@ -252,9 +291,9 @@ export default function StudyVisaRatioPage() {
         />
         <Prose>
           <p>
-            Finland has a practical problem in 2026. Pakistani applicants must prove their identity in Doha, and Finland
-            said in July that they <Out href={STUDY_SRC.finlandDoha}>could not travel there</Out> because Qatar had not yet
-            decided their visas. {num(last(FINLAND).other ?? 0)} applications expired from January to November. Ask about this
+            Finland has a practical problem in 2026. Pakistani applicants must prove their identity in Doha. Finland said in
+            July that they <Out href={STUDY_SRC.finlandDoha}>could not travel there</Out>, because Qatar had not yet decided their
+            visas. {num(last(FINLAND).other ?? 0)} applications expired from January to November. Ask about this
             before you pay a Finnish university.
           </p>
           <p>
@@ -270,7 +309,7 @@ export default function StudyVisaRatioPage() {
         <SectionHeading
           eyebrow="No official ratio"
           title="What about Italy, Germany, Sweden, Lithuania and Romania?"
-          subtitle="We found no approval ratio for Pakistani students. What exists is a count of permits given."
+          subtitle="We found no official study visa ratio for Pakistanis from these countries. What exists, except for Italy, is a count of the permits they gave, up to 2025."
         />
         <NumberTable
           caption="Study permits given to Pakistanis by EU countries, 2024 and 2025"
@@ -280,8 +319,8 @@ export default function StudyVisaRatioPage() {
         <Prose>
           <p>
             These come from <Out href={STUDY_SRC.eurostat}>Eurostat</Out>, the EU’s statistics office. They count approvals
-            only. A large number can mean that many people applied, not that approval is easy. Italy, Denmark, Ireland and
-            Greece had no 2025 figure when we checked.
+            only. A large number can mean that many people applied, not that approval is easy. Italy, Ireland and Greece
+            show 0 for every nationality, and Denmark is blank, so their real numbers are not there.
           </p>
         </Prose>
         <CompareTable
@@ -335,12 +374,138 @@ export default function StudyVisaRatioPage() {
         />
       </Section>
 
-      {/* ===================== HOW TO USE ===================== */}
+      {/* ===================== BY COUNTRY ===================== */}
       <Section tone="alt">
+        <SectionHeading
+          eyebrow="Lithuania"
+          title="What is the Lithuania study visa ratio from Pakistan?"
+          subtitle={`There is no official Lithuania study visa ratio for Pakistan that we could find. Lithuania gave Pakistanis ${permits('Lithuania').y2025} study permits in 2025, up from ${permits('Lithuania').y2024} in 2024.`}
+        />
+        <p className="mt-4 max-w-3xl text-ink-600 text-pretty">
+          The count is from Eurostat, in the table above. It does not say how many Pakistanis were refused, so no percentage can be worked out.
+        </p>
+
+        <div className="mt-16">
+          <SectionHeading
+            eyebrow="Romania"
+            title="What is the Romania study visa ratio from Pakistan?"
+            subtitle={`There is no official Romania study visa ratio for Pakistan that we could find. Romania gave Pakistanis only ${permits('Romania').y2025} study permits in 2025, and ${permits('Romania').y2024} in 2024.`}
+          />
+          <p className="mt-4 max-w-3xl text-ink-600 text-pretty">
+            That is a very small number. If an agent tells you Romania is “100% visa ratio”, ask for the government page that says so.
+          </p>
+        </div>
+
+        <div className="mt-16">
+          <SectionHeading
+            eyebrow="Hungary"
+            title="What is the Hungary visa ratio for Pakistani students?"
+            subtitle={`There is no official Hungary student visa ratio for Pakistan that we could find. Hungary gave Pakistanis ${permits('Hungary').y2025} study permits in 2025, down from ${permits('Hungary').y2024} in 2024.`}
+          />
+        </div>
+
+        <div className="mt-16">
+          <SectionHeading
+            eyebrow="Poland"
+            title="What is the Poland study visa ratio from Pakistan?"
+            subtitle={`There is no official Poland study visa ratio for Pakistan that we could find. Poland gave Pakistanis ${permits('Poland').y2025} study permits in 2025, and ${permits('Poland').y2024} in 2024.`}
+          />
+        </div>
+      </Section>
+
+      <Section tone="paper">
+        <SectionHeading
+          eyebrow="Sweden"
+          title="What is the Sweden study visa ratio from Pakistan?"
+          subtitle={`There is no official Sweden study visa ratio for Pakistan that we could find. Sweden gave Pakistanis ${num(SWEDEN.y2026)} first permits for higher education from January to November 2026, against ${num(SWEDEN.y2025)} in all of 2025.`}
+        />
+        <p className="mt-4 max-w-3xl text-ink-600 text-pretty">
+          Those counts are from the <Out href={SRC.sweden}>Swedish Migration Agency</Out>, which lists permits given, not refusals. Eurostat’s own count for
+          2025 is {permits('Sweden').y2025}. More permits can simply mean more applicants.
+        </p>
+
+        <div className="mt-16">
+          <SectionHeading
+            eyebrow="Italy"
+            title="What is the Italy visa ratio for Pakistani students?"
+            subtitle="There is no official Italy student visa ratio for Pakistan that we could find. Eurostat has no real count of Italian study permits for Pakistanis either."
+          />
+          <p className="mt-4 max-w-3xl text-ink-600 text-pretty">
+            Italy’s foreign ministry counts every kind of visa together. In 2025 its offices in Pakistan handled {num(ITALY.handled)} applications and issued{' '}
+            {num(ITALY.issued)} visas, says its <Out href={SRC.italyYearbook}>2026 yearbook</Out>. That mixes visits, work, family and study. For visit visas alone, Italy
+            approved {approved(SCHENGEN_PK.italy.y2025)} of its decisions in 2025.
+          </p>
+        </div>
+
+        <div className="mt-16">
+          <SectionHeading
+            eyebrow="Spain"
+            title="What is the Spain study visa ratio from Pakistan?"
+            subtitle={`There is no official Spain study visa ratio for Pakistan that we could find. Spain gave Pakistanis ${permits('Spain').y2025} study permits in 2025, down from ${permits('Spain').y2024} in 2024.`}
+          />
+          <p className="mt-4 max-w-3xl text-ink-600 text-pretty">
+            The {approved(SCHENGEN_PK.spain.y2025)} you may see for Spain is for short visits in 2025, not for students.
+          </p>
+        </div>
+
+        <div className="mt-16">
+          <SectionHeading
+            eyebrow="Austria"
+            title="What is the Austria study visa ratio from Pakistan?"
+            subtitle={`There is no official Austria study visa ratio for Pakistan that we could find. Austria gave Pakistanis ${permits('Austria').y2025} study permits in 2025, down from ${permits('Austria').y2024} in 2024.`}
+          />
+        </div>
+
+        <div className="mt-16">
+          <SectionHeading
+            eyebrow="France and Germany"
+            title="What is the France or Germany study visa ratio from Pakistan?"
+            subtitle={`We found no public study visa ratio for Pakistan from France or Germany. In 2025 Germany gave Pakistanis ${permits('Germany').y2025} study permits and France ${permits('France').y2025}.`}
+          />
+          <p className="mt-4 max-w-3xl text-ink-600 text-pretty">
+            Both gave more than in 2024, when Germany gave {permits('Germany').y2024} and France {permits('France').y2024}. For short visits, each Schengen office in Pakistan
+            has an official ratio. See the{' '}
+            <Link href="/europe/easiest-schengen-visa-pakistan" className={a}>
+              Schengen visa ratios
+            </Link>
+            , which came to {approved(total('y2025'))} for all offices in Pakistan in 2025.
+          </p>
+        </div>
+      </Section>
+
+      <Section tone="alt">
+        <SectionHeading
+          eyebrow="Ireland"
+          title="What is the Ireland visa ratio for Pakistani students?"
+          subtitle={`We found no student-only ratio from Ireland for Pakistan. Ireland approved ${share(last(IRELAND_LONG))}% of all long-stay visas it decided for Pakistanis from January to October 2026.`}
+        />
+        <NumberTable
+          caption="Irish long-stay visa decisions for Pakistanis: study, work and family together"
+          columns={['Period', 'Approved', 'Refused', 'All long-stay ratio']}
+          rows={IRELAND_LONG.map((r) => ({ label: r.period, cells: [num(r.approved), num(r.refused), <Share key="s" row={r} />] }))}
+        />
+        <Prose>
+          <p>
+            <strong>Long stay is not only students.</strong> It means <Out href={SRC.irelandVisas}>more than 90 days</Out>, so it also counts people going to work or to join
+            family. The student share could be higher or lower, and this file does not show it.
+          </p>
+          <p>
+            The counts are in the <Out href={SRC.ireland}>Department of Justice open data</Out>, to 31 October 2026. Visas won on appeal are added to the approved side. For
+            short trips, see the{' '}
+            <Link href="/visit-visa-ratio-pakistan" className={a}>
+              visit visa ratio by country
+            </Link>
+            .
+          </p>
+        </Prose>
+      </Section>
+
+      {/* ===================== HOW TO USE ===================== */}
+      <Section tone="paper">
         <SectionHeading
           eyebrow="Before you choose"
           title="How should you use a visa ratio?"
-          subtitle="As a warning sign, not a reason to pick a country."
+          subtitle="For Pakistani students, a visa ratio is a warning sign, not a reason to pick a country."
         />
         <Prose>
           <ul>
@@ -364,29 +529,29 @@ export default function StudyVisaRatioPage() {
         </Prose>
         <div className="mx-auto max-w-3xl">
           <Callout title="The ratio is not your chance">
-            <p>It describes other people’s files. Yours is decided on its own facts, and nobody can guarantee the result.</p>
+            <p>It describes other people’s files. Yours is decided on its own facts, and nobody can promise the result.</p>
           </Callout>
         </div>
       </Section>
 
       {/* ===================== FAQ ===================== */}
-      <Section tone="paper">
+      <Section tone="alt">
         <SectionHeading eyebrow="Straight answers" title="What else do people ask about study visa ratios?" />
         <div className="mt-10">
           <FAQ items={FAQS} />
         </div>
         <div className="mx-auto mt-10 max-w-3xl">
-          <ReviewedBy updated={STUDY_CHECKED} />
+          <ReviewedBy updated={CHECKED} />
         </div>
       </Section>
 
       <CTASection
-        eyebrow="Your file, not the average"
-        title="Find out what an officer would question in your study plan"
-        subtitle="Tell us your last qualification, the course you want and how you will pay. The first consultation is free, and we will say so if the plan is weak."
+        eyebrow="Studying in Canada"
+        title="Find out what a Canadian officer would question in your study plan"
+        subtitle="Tell us your last qualification, the course you want and how you will pay. The first consultation is free, and we will say so if the plan is weak. For the UK, Australia and Europe this page is a free guide: we do not handle those study visas."
         page="study-visa-ratio"
         service={SERVICE.STUDY_VISA}
-        waMessage="Hi, I read about study visa ratios for Pakistani students and I’d like my plan looked at."
+        waMessage="Hi, I read about study visa ratios for Pakistani students and I’d like my plan for Canada looked at."
       />
     </>
   );

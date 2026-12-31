@@ -34,11 +34,16 @@ import { site, SERVICE } from '@/lib/site';
  * Every rule stated on this page is taken from IRCC's own program delivery
  * instructions for the C11 category (linked as IRCC.c11, last updated by IRCC
  * 2025-05-27). Re-check that page when reviewing this one.
+ *
+ * 31 December 2026 (batch 57): people in Pakistan search "C11 visa", so the title, the
+ * short answer and the first heading say it. The minimum investment and success rate
+ * answers were added that day from the same instructions and from IRCC's data packages
+ * for Parliament (IRCC.data2025, IRCC.data2026). The live time is on /processing-time.
  */
 export const metadata: Metadata = {
-  title: 'C11 Work Permit Canada: Requirements and Process',
+  title: 'C11 Work Permit Canada (C11 Visa): Requirements',
   description:
-    'What IRCC requires for a C11 work permit: 51% ownership, significant benefit, support and business funds, the Employer Portal offer and an exit plan.',
+    'What a C11 visa, or C11 work permit, needs: 51% ownership, a clear benefit to Canada, two sets of funds and an exit plan. No minimum investment is set.',
   alternates: { canonical: '/work-permit-canada' },
 };
 
@@ -51,6 +56,8 @@ const IRCC = {
   lico: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/proof-funds.html',
   fees: 'https://ircc.canada.ca/english/information/fees/fees.asp',
   times: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html',
+  data2025: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/committees/cimm-dec-04-2025/master-data.html',
+  data2026: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/committees/cimm-apr-20-2026/comprehensive-data-package.html',
   biometrics: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/biometrics/where-to-give.html',
   vac: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/contact-ircc/offices/find-visa-application-centre.html',
   medical: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/application/medical-police/medical-exams/requirements-temporary-residents.html',
@@ -208,7 +215,7 @@ const FAQS = [
   },
   {
     q: 'What percentage of the business do I need to own?',
-    a: 'At least 51%. IRCC’s instructions say a C11 should be considered only when the applicant controls at least 51% of the business. Someone with a smaller share who works in the business applies as an employee instead, which usually means an LMIA.',
+    a: 'At least 51%. IRCC’s instructions say a C11 should be considered only when the applicant controls at least 51% of the business. Someone with a smaller share who works in the business applies as an employee instead, which may mean an LMIA or another LMIA-exempt code.',
   },
   {
     q: 'Do I need an IELTS band?',
@@ -244,7 +251,7 @@ const FAQS = [
   },
   {
     q: 'How long does it take?',
-    a: 'It varies with your case and with IRCC processing, and we won’t pretend otherwise. Anyone quoting you a guaranteed date is guessing — we’ll give you a realistic range once we understand your file.',
+    a: 'It varies with your case and with IRCC processing, and we won’t pretend otherwise. IRCC publishes one time for all work permits from Pakistan, and none for the C11 alone. Our C11 processing time page shows the current figure. Anyone quoting you a guaranteed date is guessing.',
   },
   {
     q: 'I’m a salaried employee looking for any job in Canada — is this for me?',
@@ -288,8 +295,8 @@ export default function WorkPermitPage() {
           Ask about your case
         </WhatsAppCta>
       </PageHero>
-      <ShortAnswer question="What is the C11 work permit, and who qualifies?">
-        The C11 is an LMIA-exempt Canadian work permit for a business owner whose work will bring a
+      <ShortAnswer question="What is the C11 visa, or C11 work permit, and who qualifies?">
+        The C11 visa is an LMIA-exempt Canadian work permit for a business owner whose work will bring a
         significant benefit to Canada. You must control at least 51% of the business, prove separate
         business and family funds, and show your stay is temporary. It needs no third-party employer,
         and you can apply from Pakistan.
@@ -322,7 +329,7 @@ export default function WorkPermitPage() {
       <Section tone="paper">
         <SectionHeading
           eyebrow="C11 at a glance"
-          title="What is a C11 work permit?"
+          title="What is a C11 visa, or C11 work permit?"
           id="what-the-c11-is-in-irccs-own-terms"
         />
         <p className="lede mt-6 max-w-3xl">
@@ -688,10 +695,65 @@ export default function WorkPermitPage() {
               comfortable one.
             </p>
             <p className="mt-4 text-ink-600 text-pretty">
-              IRCC publishes its current averages in its{' '}
+              IRCC publishes its current times in its{' '}
               <Source href={IRCC.times}>processing times tool</Source>. For all work permits from Pakistan it
               showed 10 weeks, updated 9 December 2026.
             </p>
+            <p className="mt-4 text-ink-600 text-pretty">
+              See the{' '}
+              <Link href="/work-permit-canada/processing-time" className="font-semibold text-accent-500 link-underline">
+                C11 processing time today
+              </Link>
+              , how it has changed since 2018, and the times inside Canada.
+            </p>
+          </div>
+        </div>
+
+        {/* Two searches with no official figure behind them. Say so, and give what IRCC does publish. */}
+        <div className="mt-16 grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <SectionHeading eyebrow="How much money" title="What is the minimum investment for a C11 visa?" />
+            <div className="mt-6 space-y-4 text-ink-600 text-pretty leading-relaxed">
+              <p>
+                Canada sets no minimum investment for a C11 visa, for Pakistanis or anyone else.{' '}
+                <Source href={IRCC.c11}>IRCC’s instructions</Source> let the officer judge whether your money
+                covers your plan. They also say the amount you spend is not what makes the benefit significant.
+              </p>
+              <p>You need to show two separate sums:</p>
+              <ul className="list-disc space-y-2 pl-5">
+                <li>
+                  <strong className="font-semibold text-ink-900">Business funds</strong> for setting up, supplies, first
+                  wages and your own pay, with proof of where the money came from.
+                </li>
+                <li>
+                  <strong className="font-semibold text-ink-900">Living funds</strong> of at least the low-income cut-off
+                  for your family size, for 18 months, or for your stay if it is shorter.
+                </li>
+              </ul>
+              <p>If an agent names a fixed C11 investment, ask which IRCC page it is on.</p>
+            </div>
+          </div>
+          <div>
+            <SectionHeading eyebrow="Official results" title="Is there a C11 visa success rate?" />
+            <div className="mt-6 space-y-4 text-ink-600 text-pretty leading-relaxed">
+              <p>
+                No official C11 visa success rate exists, for Pakistan or any other country. IRCC’s approval tables
+                do not show the C11 on its own.
+              </p>
+              <p>
+                The nearest figure is for all new work permits in the International Mobility Program, the group that
+                needs no LMIA. IRCC approved{' '}
+                <Source href={IRCC.data2025}>49% in January to September 2025</Source> and{' '}
+                <Source href={IRCC.data2026}>79% in January and February 2026</Source>, for all nationalities together.
+              </p>
+              <p>
+                That covers many other permits, so it describes past applicants and not your chances. Our{' '}
+                <Link href="/work-permit-canada/processing-time" className="font-semibold text-accent-500 link-underline">
+                  page on C11 times and refusal figures
+                </Link>{' '}
+                has the detail.
+              </p>
+            </div>
           </div>
         </div>
       </Section>

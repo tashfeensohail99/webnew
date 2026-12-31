@@ -13,7 +13,11 @@ import {
   Prose,
   Icon,
 } from '@/components/ui';
+import { CompareTable } from '@/components/CompareTable';
+import { NumberTable } from '@/components/NumberTable';
+import { Out, textLink as a } from '@/components/Out';
 import { ReviewedBy } from '@/components/ReviewedBy';
+import { FEE, cad, pkr } from '@/lib/official-fees';
 
 /**
  * Business and investment immigration.
@@ -26,17 +30,68 @@ import { ReviewedBy } from '@/components/ReviewedBy';
  * business-owner work permits, which are temporary and are not permanent
  * residence.
  *
- * No figures, dates, thresholds or programme parameters on this page. Status and
- * numbers change; every one of them is linked to IRCC or the province instead.
+ * Status and numbers change, so most of the page links to IRCC or the province.
+ *
+ * The exception is the top of the page, added 31 December 2026 (batch 57) for people who
+ * search "Canada business visa", "investor visa" and "entrepreneur visa". Its statuses and
+ * figures (the table, MINIMUMS and the Quebec list) were read on each government's own site
+ * that day and are dated on the page. RE-CHECK MONTHLY. Alberta, New Brunswick, Prince
+ * Edward Island and Yukon could not be re-read that day, and the page says so.
+ *
+ * Every status and amount was read again at the source on 1 January 2027, and matched. The
+ * amounts for Quebec’s start-up stream (QUEBEC_STARTUP) were added that day.
  */
 export const metadata: Metadata = {
-  title: 'Canada Business Immigration from Pakistan',
+  title: 'Canada Business Visa from Pakistan: What Is Open',
   description:
-    'An honest map: the Start-Up Visa and Self-Employed Persons Program are closed to new applicants, what remains, and checking current status with IRCC.',
+    'What a Canada business visa, investor visa or entrepreneur visa really is, which programs are open, paused or closed, and what each province asks for.',
   alternates: { canonical: '/business-immigration' },
 };
 
 const PAGE = 'business-immigration';
+
+const READ = '31 December 2026';
+
+const SRC = {
+  visitor: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/business/visitors-events-conferences.html',
+  startUp: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/start-visa.html',
+  selfEmployed: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/self-employed.html',
+  oldInvestor:
+    'https://www.canada.ca/en/immigration-refugees-citizenship/news/notices/notice-termination-backlog-applications-federal-immigrant-investor-program-federal-entrepreneur-program.html',
+  ontario: 'https://www.ontario.ca/page/ontario-immigrant-nominee-program-oinp',
+  saskatchewan: 'https://www.saskatchewan.ca/government/news-and-media/2025/march/27/government-announces-end-to-temporary-sinp-pause',
+  bc: 'https://www.welcomebc.ca/immigrate-to-b-c/for-entrepreneurs-and-businesses',
+  bcInvites: 'https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program/invitations-to-apply',
+  manitoba: 'https://immigratemanitoba.com/mpnp/bis/ep/eligibility/',
+  novaScotia: 'https://liveinnovascotia.com/entrepreneur',
+  newfoundland:
+    'https://www.gov.nl.ca/immigration/immigrating-to-newfoundland-and-labrador/provincial-nominee-program/entrepreneurs/international-entrepreneur/eligibility-criteria/',
+  nwt: 'https://www.immigratenwt.ca/business-stream',
+  quebecInvestor: 'https://www.quebec.ca/en/immigration/permanent/immigrate-business/investors/conditions',
+  quebecInvestorApply: 'https://www.quebec.ca/en/immigration/permanent/immigrate-business/investors/applying',
+  quebecEntrepreneur: 'https://www.quebec.ca/en/immigration/permanent/immigrate-business/entrepreneurs',
+  quebecEntrepreneurApply: 'https://www.quebec.ca/en/immigration/permanent/immigrate-business/entrepreneurs/start-acquire-business/applying',
+  quebecStartUp: 'https://www.quebec.ca/en/immigration/permanent/immigrate-business/entrepreneurs/start-acquire-business/conditions',
+} as const;
+
+/** The lowest own investment and net worth each stream accepts, in Canadian dollars. */
+const MINIMUMS: [string, number, number][] = [
+  ['British Columbia, Base', 200_000, 600_000],
+  ['British Columbia, Regional', 100_000, 300_000],
+  ['Manitoba, in Winnipeg', 250_000, 500_000],
+  ['Manitoba, elsewhere', 150_000, 500_000],
+  ['Nova Scotia, in Halifax', 150_000, 600_000],
+  ['Nova Scotia, elsewhere', 100_000, 400_000],
+  ['Newfoundland and Labrador', 200_000, 600_000],
+  ['Northwest Territories, in Yellowknife', 200_000, 500_000],
+  ['Northwest Territories, elsewhere', 100_000, 250_000],
+];
+
+/** Quebec’s fee for reviewing an investor application, from 1 January 2027. */
+const QUEBEC_FEE = 18_816;
+
+/** Quebec’s start-up stream, for someone starting a new business there. Read 1 January 2027. */
+const QUEBEC_STARTUP = { worth: 600_000, montreal: 300_000, elsewhere: 150_000 };
 
 const LANDSCAPE = [
   {
@@ -97,7 +152,7 @@ const STEPS = [
 const FAQS = [
   {
     q: 'Can I still apply for Canada’s Start-Up Visa?',
-    a: 'Not as a new applicant. IRCC has closed the Start-Up Visa to new applications. Files already in the system are still being processed, and time-limited transitional arrangements have applied to people who already held a commitment certificate — the dates and conditions for those are on the IRCC page and you should read them there. IRCC has signalled a replacement pilot, but until something is actually published there is nothing to apply to. Anyone offering to file a new Start-Up Visa application for you now, or to sell you a designated-organisation introduction for one, is selling something that does not exist.',
+    a: 'Not as a new applicant. IRCC has closed the Start-Up Visa to new applications. Files already in the system are still being processed, and people with a valid 2025 commitment certificate had until 30 June 2026 to apply. That date has passed. IRCC has signalled a replacement pilot, but until something is actually published there is nothing to apply to. Anyone offering to file a new Start-Up Visa application for you now, or to sell you a designated-organisation introduction for one, is selling something that does not exist.',
   },
   {
     q: 'What about the Self-Employed Persons Program?',
@@ -105,11 +160,11 @@ const FAQS = [
   },
   {
     q: 'How much do I need to invest to get Canadian permanent residence?',
-    a: 'That question has no answer because the premise is wrong. Canada does not run a programme where a sum of money buys residence. Provincial entrepreneur streams do set minimum investment and net-worth levels, but meeting them entitles you to nothing on its own — you still have to move, operate the business, employ people, and meet the terms you signed before a nomination is considered. Anyone quoting you a price for Canadian residence is describing a product Canada does not sell.',
+    a: 'That question has no answer because the premise is wrong. No federal programme gives residence for a sum of money. Provincial entrepreneur streams do set minimum investment and net-worth levels, but meeting them entitles you to nothing on its own — you still have to move, operate the business, employ people, and meet the terms you signed before a nomination is considered. Quebec’s Investor Program is the only one we found that is built on a passive investment, and it also requires spoken French and a stay in Quebec. Anyone quoting you a simple price for Canadian residence is describing a product Canada does not sell.',
   },
   {
     q: 'Can I invest passively and let someone else run the business?',
-    a: 'Not on these routes. Provincial entrepreneur streams are built around active, ongoing, day-to-day management by you, and the work-permit routes for business owners rest on the same principle. Silent partnerships, nominee arrangements and buy-a-share schemes are precisely what the streams are designed to exclude, and presenting one as active management is misrepresentation.',
+    a: 'Not on these routes. Provincial entrepreneur streams are built around active, ongoing, day-to-day management by you, and the work-permit routes for business owners rest on the same principle. Silent partnerships, nominee arrangements and buy-a-share schemes are precisely what the streams are designed to exclude, and presenting one as active management is misrepresentation. The exception is Quebec’s Investor Program, where a financial firm invests the money for you, but you must speak French, prove lawful funds and complete a stay in Quebec.',
   },
   {
     q: 'Is an “owner-operator” work permit a route to permanent residence?',
@@ -121,7 +176,7 @@ const FAQS = [
   },
   {
     q: 'How much are the fees and the minimum investment?',
-    a: 'We deliberately do not print those numbers. Investment minimums, net-worth thresholds, deposit requirements and government fees are set by each province and by IRCC, and they are revised. A figure that is correct today becomes a liability on a page you read a year from now. Read them at the source on the day you need them.',
+    a: `There is no single figure. A C11 work permit has no set minimum investment. Outside Quebec, the provincial and territorial streams we read on ${READ} ask for an investment of C$100,000 to C$250,000, depending on where the business is. Provinces revise these amounts and set their own fees, so read them at the source on the day you need them.`,
   },
   {
     q: 'Can you guarantee a nomination or a permit?',
@@ -144,8 +199,8 @@ export default function BusinessImmigrationPage() {
           <>
             The federal Start-Up Visa is closed to new applicants and the federal Self-Employed
             Persons Program is paused. What remains is whichever provincial entrepreneur streams are
-            still open, and work permits for people who own and run a business — and both require you to move to Canada
-            and actually operate it. Confirm the current status of any route on the IRCC page before
+            still open, Quebec’s own programs, and work permits for people who own and run a business. Almost all of
+            them require you to move to Canada and actually operate it. Confirm the current status of any route on the IRCC page before
             you pay anyone.
           </>
         }
@@ -157,6 +212,200 @@ export default function BusinessImmigrationPage() {
       </PageHero>
       <OnThisPage path="/business-immigration" />
 
+      {/* ===================== WHICH "BUSINESS VISA" ===================== */}
+      <Section tone="paper">
+        <SectionHeading
+          eyebrow="Start here"
+          title="What is a Canada business visa, and what are the requirements?"
+          subtitle="It is a name people use for several different things. Find yours in the table."
+        />
+        <Prose>
+          <p>
+            There is no single Canada business visa. Pakistanis use the name for a short business trip, for a work
+            permit to run a company, and for permanent residence programs, some of them closed.
+          </p>
+        </Prose>
+        <CompareTable
+          caption="What people mean by a Canada business visa, and the status of each"
+          columns={['Name', 'What it is', `Status on ${READ}`, 'Can it lead to PR?']}
+          rows={[
+            {
+              label: 'Business visitor visa',
+              cells: [
+                'A visitor visa for meetings, trade fairs or taking orders, for under six months',
+                <>Open. See <Out key="s" href={SRC.visitor}>the official rules</Out></>,
+                'No',
+              ],
+            },
+            {
+              label: 'C11 work permit',
+              cells: [
+                'A work permit, normally up to 18 months, to run a business you control',
+                <>Open. See <Link key="c" href="/work-permit-canada" className={a}>what a C11 needs</Link></>,
+                'No, it is temporary',
+              ],
+            },
+            {
+              label: 'Provincial entrepreneur streams',
+              cells: [
+                'You move, start or buy a business and run it under an agreement. The province may then nominate you',
+                <>
+                  Listed by <Out key="bc" href={SRC.bc}>British Columbia</Out>, <Out key="mb" href={SRC.manitoba}>Manitoba</Out>,{' '}
+                  <Out key="ns" href={SRC.novaScotia}>Nova Scotia</Out>, <Out key="nl" href={SRC.newfoundland}>Newfoundland and Labrador</Out> and the{' '}
+                  <Out key="nt" href={SRC.nwt}>Northwest Territories</Out>. Closed in <Out key="on" href={SRC.ontario}>Ontario</Out> and{' '}
+                  <Out key="sk" href={SRC.saskatchewan}>Saskatchewan</Out>
+                </>,
+                'Yes, if you are nominated',
+              ],
+            },
+            {
+              label: 'Quebec Investor Program',
+              cells: [
+                'A large investment made through a financial firm, with spoken French and a stay in Quebec',
+                <Out key="q" href={SRC.quebecInvestorApply}>Taking applications</Out>,
+                'Yes, if Quebec selects you',
+              ],
+            },
+            {
+              label: 'Quebec Entrepreneur Program',
+              cells: ['You start, buy or take over a business in Quebec', <Out key="q" href={SRC.quebecEntrepreneurApply}>Taking applications</Out>, 'Yes, if Quebec selects you'],
+            },
+            {
+              label: 'Start-Up Visa',
+              cells: [
+                'A federal program for founders of innovative businesses',
+                <><Out key="s" href={SRC.startUp}>Paused</Out>. The last date, only for people with a 2025 commitment, was 30 June 2026</>,
+                'Not for new applicants',
+              ],
+            },
+            {
+              label: 'Self-Employed Persons Program',
+              cells: ['A federal program for cultural and sports work only', <Out key="s" href={SRC.selfEmployed}>Paused</Out>, 'Not for new applicants'],
+            },
+            {
+              label: 'Federal Immigrant Investor and Entrepreneur Programs',
+              cells: ['The old federal investor and entrepreneur visas', <Out key="s" href={SRC.oldInvestor}>Ended in June 2014</Out>, 'No'],
+            },
+          ]}
+        />
+        <Prose>
+          <p>
+            Alberta, New Brunswick, Prince Edward Island and Yukon have nominee programs of their own. We could not
+            re-check their business pages on {READ}, so read them before you plan.
+          </p>
+          <p>
+            <strong>For a short business trip from Pakistan</strong>, Canada’s immigration department asks you to show that:
+          </p>
+          <ul>
+            <li>you will stay for less than six months and will not join the Canadian labour market;</li>
+            <li>your main business and your income are outside Canada;</li>
+            <li>you have enough money for the trip and plan to go home;</li>
+            <li>you have papers behind it, such as an invitation letter from the Canadian company.</li>
+          </ul>
+          <p>
+            It is an ordinary visitor visa, so the fee is {cad(FEE.visitorVisa)} plus {cad(FEE.biometrics)} for
+            fingerprints, {pkr(FEE.visitorVisa + FEE.biometrics)} in all. Our guides cover{' '}
+            <Link href="/visitor-visa/business-visitor" className={a}>
+              what a business visitor may do
+            </Link>{' '}
+            and{' '}
+            <Link href="/canada-visit-visa" className={a}>
+              how to apply for a visit visa
+            </Link>
+            .
+          </p>
+        </Prose>
+      </Section>
+
+      {/* ===================== INVESTOR AND ENTREPRENEUR ===================== */}
+      <Section tone="alt">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <SectionHeading eyebrow="Investors" title="Is there a Canada investor visa?" />
+            <div className="mt-6 space-y-4 text-ink-600 text-pretty leading-relaxed">
+              <p>
+                Canada has no federal investor visa now. It <Out href={SRC.oldInvestor}>ended the old one</Out> in June
+                2014, so nobody can apply for it from Pakistan, Dubai or anywhere else.
+              </p>
+              <p>
+                Quebec runs its own <Out href={SRC.quebecInvestor}>Investor Program</Out>, and it was taking applications
+                on {READ}. It asks for:
+              </p>
+              <ul className="list-disc space-y-2 pl-5">
+                <li>a net worth of at least C$2 million, with proof of how you earned it lawfully;</li>
+                <li>C$1 million invested for five years, paid back without interest, and a separate C$200,000 contribution;</li>
+                <li>two years of management experience in the last five;</li>
+                <li>spoken French at level 7 on Quebec’s scale, proved by a recognised test or diploma;</li>
+                <li>a diploma equal to at least Quebec’s secondary school level, and an attestation on Quebec’s values;</li>
+                <li>
+                  a stay of at least 12 months in Quebec within two years of getting the work permit. You must spend at
+                  least six of those months there yourself. Your husband or wife can complete the rest.
+                </li>
+              </ul>
+              <p>
+                <Out href={SRC.quebecInvestorApply}>Quebec’s fee</Out> is {cad(QUEBEC_FEE)} from 1 January 2027,{' '}
+                {pkr(QUEBEC_FEE)}, and it is not refunded if you are refused. Check the French first.
+              </p>
+            </div>
+          </div>
+          <div>
+            <SectionHeading eyebrow="Entrepreneurs" title="Is there a Canada entrepreneur visa?" />
+            <div className="mt-6 space-y-4 text-ink-600 text-pretty leading-relaxed">
+              <p>
+                Canada has no visa called an “entrepreneur visa”. A Pakistani who wants to run a business there has two
+                main paths, and both start with a work permit:
+              </p>
+              <ul className="list-disc space-y-2 pl-5">
+                <li>
+                  the{' '}
+                  <Link href="/work-permit-canada" className={a}>
+                    C11 work permit
+                  </Link>
+                  , which is temporary and needs at least 51% control of the business;
+                </li>
+                <li>
+                  a provincial entrepreneur stream, where you may be nominated for permanent residence after you have run
+                  the business.
+                </li>
+              </ul>
+              <p>
+                Most provincial streams are by invitation. Meeting the minimum does not get you invited: British Columbia{' '}
+                <Out href={SRC.bcInvites}>invited 6 people</Out> to its Base stream on 15 December 2026.
+              </p>
+              <p>
+                Quebec’s <Out href={SRC.quebecEntrepreneur}>Entrepreneur Program</Out> is separate. All three of its
+                streams ask for spoken French at level 7 as well.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-16">
+          <SectionHeading eyebrow="How much money" title="What is the minimum investment for a Canada business visa?" />
+          <p className="mt-6 max-w-3xl text-ink-600 text-pretty">
+            Canada sets no minimum investment for a C11 work permit. Outside Quebec, the provincial and territorial
+            streams we read on {READ} ask for an investment of C$100,000 to C$250,000 and a net worth of C$250,000 to
+            C$600,000.
+          </p>
+          <NumberTable
+            caption="Minimum investment and net worth for provincial and territorial entrepreneur streams, in Canadian dollars"
+            columns={['Stream', 'Your investment', 'Net worth']}
+            rows={MINIMUMS.map(([stream, invest, worth]) => ({ label: stream, cells: [cad(invest), cad(worth)] }))}
+          />
+          <p className="mt-6 max-w-3xl text-ink-600 text-pretty">
+            These are the lowest amounts a province will look at, not a price for residence. Each stream also tests your
+            business experience and your English or French. Newfoundland and Labrador counts only assets you can
+            transfer to Canada. Manitoba changed its investment rules on 15 December 2026, so read the province’s own
+            page, linked in the first table, before you plan.
+          </p>
+          <p className="mt-4 max-w-3xl text-ink-600 text-pretty">
+            Quebec sets its own amounts. To <Out href={SRC.quebecStartUp}>start a new business there</Out>, you need a net
+            worth of {cad(QUEBEC_STARTUP.worth)}. You must also spend {cad(QUEBEC_STARTUP.montreal)} on the business in the
+            Montreal area, or {cad(QUEBEC_STARTUP.elsewhere)} elsewhere.
+          </p>
+        </div>
+      </Section>
+
       {/* ===================== THE CLOSURE ===================== */}
       <Section tone="paper">
         <SectionHeading
@@ -166,10 +415,9 @@ export default function BusinessImmigrationPage() {
         <Prose>
           <p>
             IRCC has closed the Start-Up Visa to new applications. Files already in the system
-            continue to be processed, and time-limited transitional arrangements have applied to
-            people who held a commitment certificate before the closure — the cut-off dates for those
-            arrangements are published by IRCC and you should read them there rather than here. For a
-            new applicant, there is no application to submit.
+            continue to be processed. People with a valid 2025 commitment certificate had until 30 June
+            2026 to apply, and that date has passed. For a new applicant, there is no application to
+            submit.
           </p>
           <p>
             This matters because the Start-Up Visa was, for years, heavily marketed in Pakistan, and a
@@ -249,6 +497,10 @@ export default function BusinessImmigrationPage() {
                 not the mechanism.
               </p>
               <p>
+                Quebec’s Investor Program, described above, is the one exception where someone else invests your money
+                for you. Even there, money is not enough without French, proof of lawful funds and a stay in Quebec.
+              </p>
+              <p>
                 This is why the honest version of the conversation is often uncomfortable. Many people
                 who arrive with capital and a good business record are not looking to emigrate and run
                 a shop in a small Canadian city. If that is you, the business routes are probably not
@@ -314,7 +566,7 @@ export default function BusinessImmigrationPage() {
             required location within the province, capital levels and whether you may buy an existing
             business. Individual streams also open, close, pause and are replaced, so treat the
             provincial government page as the only reliable statement of what exists today. Two
-            examples, as of 8 November 2026: Ontario says all its streams are closed except the
+            examples, as of {READ}: Ontario says all its streams are closed except the
             Workforce Priority stream, which is built around job offers rather than business owners,
             and Saskatchewan permanently closed its Entrepreneur and Farm pathways on 27 March 2025.
           </p>
@@ -515,8 +767,8 @@ export default function BusinessImmigrationPage() {
             <p>
               Business immigration does not suit passive investors, people who want status while
               keeping their life and enterprise in Pakistan, or anyone whose plan depends on someone
-              else operating the Canadian business. Every open route here is built on personal, active
-              management in a specific province.
+              else operating the Canadian business. Apart from Quebec’s Investor Program, every open route
+              here is built on personal, active management in a specific province.
             </p>
             <p>
               It also tends not to suit people whose wealth is real but cannot be documented to a
@@ -575,9 +827,9 @@ export default function BusinessImmigrationPage() {
           <p>
             Programme status changes — that is the whole lesson of this area. Investment minimums,
             net-worth thresholds, deposit requirements, sector rules, processing times, cut-off dates
-            and government fees are set by each province and by IRCC and are revised. We deliberately
-            publish none of those figures here, because a figure that is correct on the day it is
-            written becomes a liability on a page you read a year later.
+            and government fees are set by each province and by IRCC and are revised. The few figures at
+            the top of this page were read on {READ}. We publish no others here, because a figure
+            that is correct on the day it is written becomes a liability on a page you read a year later.
           </p>
           <p>
             IRCC publishes the current federal position, including its{' '}

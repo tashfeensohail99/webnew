@@ -20,6 +20,10 @@ import { SERVICE } from '@/lib/site';
  * 2026), which gives the 15 and 60 days and the later steps. The Justice Laws site was
  * not readable that day, so nothing here rests on it alone.
  *
+ * Added 1 January 2027, from IRCC's report to Parliament of 2 October 2024: a request to
+ * look again has no fee and, "anecdotally", a large portion are refused; and the 40% figure,
+ * which must always carry its limits (see /refusals/re-applying).
+ *
  * Ours: the "which route fits" table, the five-day plan and the 70-day sum, which adds
  * the chart's own 30, 30 and 10 days.
  */
@@ -33,6 +37,8 @@ export const metadata: Metadata = {
 const PAGE = 'visitor-visa-appeal';
 const HELP = 'https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=422';
 const AGAIN = 'https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=1485';
+const REPORT =
+  'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/report-on-super-visa-income-requirement-appeal-process-special-circumstances-temp-resident-visas.html';
 const COURT = 'https://www.fct-cf.ca/en/pages/representing-yourself/procedural-charts/application-for-leave-and-for-judicial-review-immigration';
 const WA = {
   service: SERVICE.JR_RESUBMISSION,
@@ -60,7 +66,7 @@ const FAQS = [
   },
   {
     q: 'What are my chances of getting a visa after a refusal?',
-    a: 'Nobody can give you an honest number. IRCC says applying again with the same information will likely not change the decision. What matters is whether you can answer the officer’s reason with proof.',
+    a: 'Nobody can tell you your own chances. IRCC told Parliament that about 40% of people who applied again within 12 months of a temporary resident visa refusal were later approved, from 2018 to 2023. That is for all countries, and IRCC says unusual events in those years may skew it. What matters is whether you can answer the officer’s reason with proof.',
   },
   {
     q: 'Can my family in Canada appeal for me?',
@@ -113,7 +119,7 @@ export default function VisitorVisaAppealPage() {
             },
             {
               label: 'Ask IRCC to look again',
-              cells: ['Something already in your file was plainly missed', 'Rarely', 'None set, and it does not stop the Court’s clock'],
+              cells: ['Something already in your file was plainly missed', 'Rarely', 'None set and no fee, but it does not stop the Court’s clock'],
             },
             {
               label: 'Federal Court review',
@@ -125,6 +131,10 @@ export default function VisitorVisaAppealPage() {
           <p>
             For most visitors the honest answer is the first one. IRCC <Out href={AGAIN}>says</Out> that applying again with the same information, even with a
             consultant, will likely not change the decision. So the new proof is what counts, not the new form.
+          </p>
+          <p>
+            Asking IRCC to look again is free. IRCC’s <Out href={REPORT}>report to Parliament</Out> says there is no fee, but that “anecdotally” a large portion of these
+            requests are refused.
           </p>
           <p>
             Each route has its own guide: <Link href="/refusals/re-applying" className={a}>applying again</Link>,{' '}
@@ -246,6 +256,9 @@ export default function VisitorVisaAppealPage() {
             </li>
             <li>
               IRCC Help Centre, <Out href={AGAIN}>My application for a visitor visa was refused. Should I apply again?</Out> (14 December 2026)
+            </li>
+            <li>
+              IRCC, <Out href={REPORT}>report to Parliament on temporary resident visas</Out> (2 October 2024), read on 1 January 2027
             </li>
             <li>
               Federal Court, <Out href={COURT}>Application for leave and for judicial review (immigration)</Out> (3 December 2026)

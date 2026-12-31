@@ -273,7 +273,11 @@ export default async function CanadaWorkVisaPage() {
               <Link href="/blog/fake-canada-job-offers-2026" className={a}>
                 fake Canada job offers
               </Link>{' '}
-              has the warning signs and where to report them.
+              has the warning signs and where to report them. If the advert says “free visa” or “lottery”, read our{' '}
+              <Link href="/free-visa-pakistan" className={a}>
+                guide to free visa claims
+              </Link>{' '}
+              first.
             </p>
           </Callout>
         </div>
@@ -339,7 +343,11 @@ export default async function CanadaWorkVisaPage() {
         <Prose>
           <p>
             <strong className="text-ink-900">{t.w}</strong> for work permits, on IRCC’s <Out href={OFFICIAL.times}>processing times tool</Out>, updated {t.on}. IRCC gives one time
-            for all work permits from Pakistan, not one for each type.
+            for all work permits from Pakistan, not one for each type. Business owners can see the{' '}
+            <Link href="/work-permit-canada/processing-time" className={a}>
+              C11 and C10 processing time
+            </Link>
+            , the full cost, and how the wait has changed since 2018.
           </p>
           <p>
             An LMIA takes extra time before that, and only the employer can ask for it. You can compare other visas and countries in our{' '}

@@ -20,6 +20,9 @@ import { SERVICE } from '@/lib/site';
  * c10Benefit, lmiaC10, c11OwnershipDuration). Fees and the work permit time come
  * from lib/official-fees.ts, which needs a monthly check.
  *
+ * Added the same day, from IRCC's July 2024 evaluation of the International Mobility Program: the
+ * 87% of officers (54% "great extent" plus 33% "moderate extent").
+ *
  * Our own reading, not IRCC's: the "what can support it" column, the advice on
  * which code fits, and the warning about sellers. IRCC publishes one time for all
  * work permits from Pakistan, not one per code; no success rate for C10; no minimum
@@ -43,6 +46,9 @@ const C10 =
   'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/temporary-residents/foreign-workers/exemption-codes/canadian-interests-significant-benefit-general-guidelines-r205-c10.html';
 const C11 =
   'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/temporary-residents/foreign-workers/exemption-codes/entrepreneurs-self-employed-seeking-only-temp-residence-r205-c11.html';
+
+const EVALUATION =
+  'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/reports-statistics/evaluations/evaluation-international-mobility-program.html';
 
 const FAQS = [
   {
@@ -217,6 +223,10 @@ export default function C10WorkPermitPage() {
             The left column is from IRCC’s C10 instructions. The right column is our suggestion, except the
             awards and publications, which IRCC names itself.
           </p>
+          <p>
+            Officers find this part hard to judge. In an <Out href={EVALUATION}>IRCC study published in July 2024</Out>, 87% of the officers surveyed said evidence of a
+            C10’s benefit was difficult to assess to a moderate or great extent. So make each claim easy to check.
+          </p>
         </Prose>
       </Section>
 
@@ -284,7 +294,11 @@ export default function C10WorkPermitPage() {
           <p>
             IRCC does not publish a processing time for C10 alone. For all work permit applications from
             Pakistan, its <Out href={OFFICIAL.times}>processing times tool</Out> showed {TIME.work}, updated{' '}
-            {TIMES_UPDATED}. Our guide to{' '}
+            {TIMES_UPDATED}. Our page on{' '}
+            <Link href="/work-permit-canada/processing-time" className={a}>
+              C11 and C10 processing time
+            </Link>{' '}
+            reads today’s figure from IRCC’s own file and explains the two-week target some jobs may qualify for. Our guide to{' '}
             <Link href="/canada-immigration-from-pakistan/visa-fees" className={a}>
               Canada visa fees and times from Pakistan
             </Link>{' '}

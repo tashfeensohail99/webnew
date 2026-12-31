@@ -26,6 +26,10 @@ const PAGE = 'japan-visit-visa';
 
 const FAQS = [
   {
+    q: 'Japan ka visa kitne ka hai?',
+    a: 'Japan ke visa ki sarkari fee hum kisi official page par confirm nahi kar sake, is liye yahan koi raqam nahi likhi. Agents mukhtalif raqam batate hain. Paise dene se pehle VFS Global se +92 51 843 9346 par pooch lein.',
+  },
+  {
     q: 'What is the Japan visa price in Pakistan?',
     a: 'We could not confirm the current fee on an official page, and agents quote very different amounts, some of them zero. Ask VFS Global, the embassy’s visa partner, on +92 51 843 9346 before you pay anyone. VFS adds its own service charge.',
   },

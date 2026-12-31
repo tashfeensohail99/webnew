@@ -178,6 +178,20 @@ export default async function VisitVisaTimePage() {
             </Link>{' '}
             has every country. You must apply from where you really live.
           </p>
+          <p>
+            A super visa also has an income test for the child in Canada. The amounts are in our{' '}
+            <Link href="/visitor-visa/super-visa" className={a}>
+              super visa time and income guide
+            </Link>
+            .
+          </p>
+          <p>
+            The work permit figure covers every type together. What it means for a business owner is in our guide to the{' '}
+            <Link href="/work-permit-canada/processing-time" className={a}>
+              C11 work permit processing time
+            </Link>
+            .
+          </p>
         </Prose>
       </Section>
 

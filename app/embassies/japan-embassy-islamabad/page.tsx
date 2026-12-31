@@ -241,10 +241,14 @@ export default function JapanEmbassyIslamabadPage() {
             We are a private firm. We are not the Embassy of Japan and cannot answer for it. Other embassies:{' '}
             <Link href="/embassies/uae-embassy-islamabad" className={a}>
               UAE embassy
-            </Link>{' '}
-            and{' '}
+            </Link>
+            ,{' '}
             <Link href="/embassies/saudi-embassy-islamabad" className={a}>
               Saudi embassy
+            </Link>{' '}
+            and{' '}
+            <Link href="/embassies/european-embassies-in-pakistan" className={a}>
+              European embassies
             </Link>
             .
           </p>

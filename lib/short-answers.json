@@ -29,7 +29,7 @@
  },
  {
   "path": "/canada-immigration-from-pakistan/police-certificate",
-  "question": "How do I get a Pakistani police certificate for Canada?"
+  "question": "How do I get a police character certificate in Pakistan?"
  },
  {
   "path": "/canada-immigration-from-pakistan/pr-card-residency",
@@ -72,6 +72,10 @@
   "question": "Who can I legally pay to help with my Canadian immigration application, and how do I check them?"
  },
  {
+  "path": "/embassies/european-embassies-in-pakistan",
+  "question": "Where do you apply if a European country has no embassy in Pakistan?"
+ },
+ {
   "path": "/embassies/german-embassy-islamabad",
   "question": "Where are the German embassy and consulate in Pakistan, and which one do I use?"
  },
@@ -92,16 +96,48 @@
   "question": "Where is the US embassy in Islamabad, and where are visa interviews held?"
  },
  {
+  "path": "/europe/belgium-visa-pakistan",
+  "question": "How do you get a Belgium or Luxembourg visa from Pakistan?"
+ },
+ {
   "path": "/europe/denmark-visit-visa",
   "question": "How do I apply for a Denmark visit visa from Pakistan, and why are so many refused?"
+ },
+ {
+  "path": "/europe/easiest-schengen-visa-pakistan",
+  "question": "Which Schengen visa is easiest to get from Pakistan?"
+ },
+ {
+  "path": "/europe/finland-visa-pakistan",
+  "question": "How do you get a Finland visa from Pakistan?"
+ },
+ {
+  "path": "/europe/france-visa-pakistan",
+  "question": "How do you get a France visa from Pakistan?"
  },
  {
   "path": "/europe/germany-visa-pakistan",
   "question": "How do you get a Germany visa from Pakistan?"
  },
  {
+  "path": "/europe/greece-visa-pakistan",
+  "question": "How do you get a Greece visa from Pakistan?"
+ },
+ {
   "path": "/europe/italy-visa-pakistan",
   "question": "How do I get an Italy visa from Pakistan, and what does it cost?"
+ },
+ {
+  "path": "/europe/latvia-visa-pakistan",
+  "question": "How do you get a Latvia visa from Pakistan?"
+ },
+ {
+  "path": "/europe/netherlands-visa-pakistan",
+  "question": "How do you get a Netherlands visa from Pakistan?"
+ },
+ {
+  "path": "/europe/portugal-visa-pakistan",
+  "question": "How do you get a Portugal visa from Pakistan?"
  },
  {
   "path": "/europe/schengen-visa-pakistan",
@@ -110,6 +146,10 @@
  {
   "path": "/europe/spain-visit-visa-pakistan",
   "question": "How do you get a Spain visit visa from Pakistan?"
+ },
+ {
+  "path": "/europe/sweden-visa-pakistan",
+  "question": "How do you get a Sweden visa from Pakistan?"
  },
  {
   "path": "/europe/switzerland-visit-visa-pakistan",
@@ -126,6 +166,10 @@
  {
   "path": "/express-entry/noc-codes",
   "question": "Which NOC code is my job in Pakistan, and why does it matter?"
+ },
+ {
+  "path": "/free-visa-pakistan",
+  "question": "Is there a free visa or a lottery visa for Pakistan?"
  },
  {
   "path": "/pnp",
@@ -164,6 +208,10 @@
   "question": "What is judicial review of a Canadian visa refusal?"
  },
  {
+  "path": "/refusals/re-applying",
+  "question": "How soon can you apply again after a Canada visa refusal?"
+ },
+ {
   "path": "/refusals/reconsideration",
   "question": "What is an IRCC reconsideration request after a refusal?"
  },
@@ -200,6 +248,14 @@
   "question": "Which countries approve the most study visas from Pakistan?"
  },
  {
+  "path": "/study-visa-ratio-pakistan/australia",
+  "question": "What is the Australia visa ratio for Pakistani students?"
+ },
+ {
+  "path": "/study-visa-ratio-pakistan/uk",
+  "question": "What is the UK visa ratio for Pakistani students?"
+ },
+ {
   "path": "/tools/clb-converter",
   "question": "How do I convert IELTS, CELPIP or PTE scores to CLB?"
  },
@@ -217,15 +273,31 @@
  },
  {
   "path": "/uk/visa-fees-pakistan",
-  "question": "How much is a UK visa from Pakistan?"
+  "question": "What is the UK visa price in Pakistan?"
+ },
+ {
+  "path": "/uk/visa-tracking-pakistan",
+  "question": "How do you track a UK visa application from Pakistan?"
  },
  {
   "path": "/uk/visit-visa-pakistan",
   "question": "What do you need for a UK visit visa from Pakistan?"
  },
  {
+  "path": "/usa/214b-refusal",
+  "question": "What does a 214(b) US visa refusal mean?"
+ },
+ {
   "path": "/usa/visit-visa-pakistan",
   "question": "How do you get a USA visit visa from Pakistan?"
+ },
+ {
+  "path": "/visit-visa",
+  "question": "What is the visa price in Pakistan for each country?"
+ },
+ {
+  "path": "/visit-visa-ratio-pakistan",
+  "question": "What is the visit visa ratio from Pakistan?"
  },
  {
   "path": "/visit-visa/australia",
@@ -244,12 +316,20 @@
   "question": "How much bank balance do I need for a Canada visit visa from Pakistan?"
  },
  {
+  "path": "/visitor-visa/extension",
+  "question": "What is a visitor record in Canada, and how long does it take?"
+ },
+ {
   "path": "/visitor-visa/invitation-letter",
   "question": "Do you need an invitation letter for a Canadian visitor visa?"
  },
  {
+  "path": "/visitor-visa/super-visa",
+  "question": "How long does a super visa take from Pakistan, and what income does it need?"
+ },
+ {
   "path": "/work-permit-canada",
-  "question": "What is the C11 work permit, and who qualifies?"
+  "question": "What is the C11 visa, or C11 work permit, and who qualifies?"
  },
  {
   "path": "/work-permit-canada/business-plan",
@@ -258,6 +338,10 @@
  {
   "path": "/work-permit-canada/c10",
   "question": "What is a C10 work permit, and who can get one?"
+ },
+ {
+  "path": "/work-permit-canada/processing-time",
+  "question": "How long does a C11 work permit take from Pakistan?"
  },
  {
   "path": "/work-permit-canada/refusals",

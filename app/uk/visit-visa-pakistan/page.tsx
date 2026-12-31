@@ -24,7 +24,13 @@ import { UK_VISIT_STATS as S, grantRate } from '@/lib/uk-visit-stats';
  * - Home Office visa statistics, year ending September 2026 (lib/uk-visit-stats.ts);
  * - VFS Global's UK pages for Pakistan: centres, steps, missed appointments
  *   (6 October 2026) and unauthorised agents (20 July 2026). VFS blocks scripts;
- *   read it in a browser. Its Mirpur page did not open, so no address is printed.
+ *   read it in a browser. Its Mirpur page opened on 1 January 2027: address and GBP 158 charge.
+ *
+ * Added 31 December 2026 (batch 57): the section on payslips, a husband who pays and
+ * Umrah, from the supporting documents guide (sections 2 and 3) and the caseworker
+ * guidance version 19.0 (supporting documents, travel history, third-party support),
+ * both read again that day; and the FAQs on London and Scotland and on status. Naming a
+ * marriage certificate, his statements and his job letter is our suggestion.
  *
  * Our own words, not the Home Office's: sending six months of bank statements, the
  * "what it should prove" column, and the advice to answer the last refusal first.
@@ -51,6 +57,7 @@ const SRC = {
   rules: 'https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-v-visitor',
   guidance: 'https://www.gov.uk/government/publications/visit-guidance/visit-caseworker-guidance-accessible--2',
   vfs: 'https://visa.vfsglobal.com/pak/en/gbr/attend-centre',
+  vfsMirpur: 'https://visa.vfsglobal.com/pak/en/gbr/attend-centre/mirpur',
   vfsSteps: 'https://visa.vfsglobal.com/pak/en/gbr/apply-visa',
   vfsMissed: 'https://visa.vfsglobal.com/pak/en/gbr/news/important-update-about-rescheduling-your-appointment',
   vfsAgents: 'https://visa.vfsglobal.com/pak/en/gbr/news/unauthorized-agents-in-pakistan',
@@ -99,6 +106,14 @@ const FAQS = [
   {
     q: 'What is the UK visit visa success rate for Pakistanis?',
     a: `${now}% in the year to ${S.year}: ${n(S.pakistan.now.granted)} granted and ${n(S.pakistan.now.refused)} refused, on Home Office figures. A year earlier it was ${before}%. For all nationalities it is ${grantRate(S.all.now)}%. Your own file decides your case, not the average.`,
+  },
+  {
+    q: 'Is there a separate visa for London, Scotland or England?',
+    a: `No. One UK visa from Pakistan covers England, Scotland, Wales and Northern Ireland. The visit visa costs ${gbp(UK_FEE.visit6m)}, ${gbpInPkr(UK_FEE.visit6m)}, whether you go to London, Edinburgh or both.`,
+  },
+  {
+    q: 'How can I check my UK visit visa status?',
+    a: 'There is no live tracker. VFS Global gives no status updates, and UKVI gives none while you are inside the usual 3 weeks. Count from your fingerprint appointment, use GOV.UK’s free processing time checker, and watch your email, including the junk folder.',
   },
   {
     q: 'How early can I apply for a UK visit visa?',
@@ -153,7 +168,7 @@ export default function UkVisitVisaPage() {
         </Link>
       </PageHero>
       <ShortAnswer question="What do you need for a UK visit visa from Pakistan?">
-        Apply online on GOV.UK, up to 3 months before you travel, and pay {gbp(UK_FEE.visit6m)}. You must show a real reason for the trip, enough money for
+        To get a UK visa from Pakistan for a visit, apply on GOV.UK up to 3 months ahead and pay {gbp(UK_FEE.visit6m)}. You must show a real reason for the trip, enough money for
         it, and ties that will bring you home. You then give fingerprints in Islamabad, Lahore, Karachi or Mirpur, and usually get a decision in 3 weeks.
       </ShortAnswer>
       <OnThisPage path="/uk/visit-visa-pakistan" />
@@ -271,8 +286,42 @@ export default function UkVisitVisaPage() {
         </Prose>
       </Section>
 
-      {/* ===================== FEE ===================== */}
+      {/* ===================== NO PAYSLIP, SPONSORED WIFE, UMRAH ===================== */}
       <Section tone="alt">
+        <SectionHeading eyebrow="If your papers are not simple" title="What if you have no payslip, no income or only Umrah travel?" />
+        <Prose>
+          <p>
+            You can apply for a UK visit visa from Pakistan without a payslip, a tax return or a job. Officers are told that a missing recommended paper is{' '}
+            <Out href={SRC.guidance}>not by itself a reason to refuse</Out>. You still have to show the same things in another way.
+          </p>
+          <h3>No payslip or tax return</h3>
+          <p>
+            GOV.UK’s <Out href={SRC.documents}>document guide</Out> does not ask for either by name. For earnings, it suggests an employer’s letter with your start date,
+            salary, role and contact details. If you work for yourself, it suggests business registration papers or recent invoices. Your bank statements should show
+            where the money comes from.
+          </p>
+          <h3>A housewife whose husband is paying</h3>
+          <p>
+            Say on the form that your husband is paying. Officers may not count money from someone else that you did not declare. The guide then asks for proof of:
+          </p>
+          <ul>
+            <li>what he will pay for, and how;</li>
+            <li>enough money for himself, for you and for anyone else he supports;</li>
+            <li>your relationship;</li>
+            <li>his legal status there, if he lives in the UK.</li>
+          </ul>
+          <p>We suggest your marriage certificate, his bank statements and his job letter or business papers.</p>
+          <h3>Umrah as travel history</h3>
+          <p>
+            Include your Umrah trips when the form asks about past travel, and send the pages of your passports that show them. The officers’ guidance says travel to
+            other countries may help. It names the USA, Canada, Australia, New Zealand, Ireland, the Schengen countries and Switzerland. It does not mention Umrah or
+            Saudi Arabia, so do not rely on it alone.
+          </p>
+        </Prose>
+      </Section>
+
+      {/* ===================== FEE ===================== */}
+      <Section tone="paper">
         <SectionHeading
           eyebrow="Fee"
           title="How much is the UK visit visa fee from Pakistan?"
@@ -301,7 +350,7 @@ export default function UkVisitVisaPage() {
       </Section>
 
       {/* ===================== TIME ===================== */}
-      <Section tone="paper">
+      <Section tone="alt">
         <SectionHeading eyebrow="Waiting time" title="How long does a UK visit visa take from Pakistan?" />
         <Prose>
           <p>
@@ -316,11 +365,18 @@ export default function UkVisitVisaPage() {
             </li>
             <li>Paying for speed does not change the decision. You do not usually get the money back if it takes longer.</li>
           </ul>
+          <p>
+            Already given your fingerprints? Our page on{' '}
+            <Link href="/uk/visa-tracking-pakistan" className={a}>
+              UK visa tracking from Pakistan
+            </Link>{' '}
+            shows how to count the days, what the emails mean and when UKVI will answer you.
+          </p>
         </Prose>
       </Section>
 
       {/* ===================== STEPS ===================== */}
-      <Section tone="alt">
+      <Section tone="paper">
         <SectionHeading
           eyebrow="Step by step"
           title="How do you apply for a UK visit visa from Pakistan?"
@@ -356,7 +412,7 @@ export default function UkVisitVisaPage() {
       <MidPagePrompt />
 
       {/* ===================== CENTRES ===================== */}
-      <Section tone="paper">
+      <Section tone="alt">
         <SectionHeading
           eyebrow="Visa centres"
           title="Where is the UK visa centre in Pakistan?"
@@ -369,19 +425,19 @@ export default function UkVisitVisaPage() {
             { label: 'Islamabad', cells: ['Park Road, Chattha Bakhtawar, Chak Shahzad', 'Monday to Friday, 8 am to 5 pm'] },
             { label: 'Lahore', cells: ['Ground Floor, MCT Madina Corporate Tower, 8 Queens Road', 'Monday to Friday, 8 am to 5 pm'] },
             { label: 'Karachi', cells: ['Bahria Complex IV, Ground Floor, Chaudhary Khaliq-uz-Zaman Road, Gizri, Clifton', 'Monday to Friday, 8 am to 5 pm'] },
-            { label: 'Mirpur', cells: ['A premium centre. See VFS Global for the address and charges', 'Monday to Wednesday, 8 am to 5 pm'] },
+            { label: 'Mirpur', cells: ['Hanif Plaza, Sector D-4, New Mirpur City. A premium centre with an extra charge', 'Monday to Wednesday, 8 am to 5 pm'] },
           ]}
         />
         <Prose>
           <p>
-            From <Out href={SRC.vfs}>VFS Global’s list of centres</Out>. You hand in your application earlier in the day, until 3 pm. VFS{' '}
-            <Out href={SRC.vfsAgents}>warns people</Out> not to deal with anyone outside the centre who says they work for it.
+            From <Out href={SRC.vfs}>VFS Global’s list of centres</Out>. You hand in your application earlier in the day, until 3 pm. The Mirpur centre{' '}
+            <Out href={SRC.vfsMirpur}>charges {gbp(158)} more</Out>, {gbpInPkr(158)}, for each appointment. VFS <Out href={SRC.vfsAgents}>warns people</Out> not to deal with anyone outside the centre who says they work for it.
           </p>
         </Prose>
       </Section>
 
       {/* ===================== RESULTS ===================== */}
-      <Section tone="alt">
+      <Section tone="paper">
         <SectionHeading
           eyebrow="Official results"
           title="What is the UK visit visa ratio for Pakistanis?"
@@ -408,11 +464,18 @@ export default function UkVisitVisaPage() {
             from other countries. Figures from January 2026 may still be revised. The share is grants out of grants and refusals; we added up the earlier year and the
             three-month figures ourselves from the same data.
           </p>
+          <p>
+            To compare the UK with Canada, the USA, Australia and Europe, see our page on the{' '}
+            <Link href="/visit-visa-ratio-pakistan" className={a}>
+              visit visa ratio by country
+            </Link>
+            .
+          </p>
         </Prose>
       </Section>
 
       {/* ===================== REFUSALS ===================== */}
-      <Section tone="paper">
+      <Section tone="alt">
         <SectionHeading eyebrow="Refusals" title="Why are UK visit visas refused, and what can you do?" />
         <Prose>
           <p>Most problems come back to the same few doubts in the officers’ guidance:</p>
@@ -438,7 +501,7 @@ export default function UkVisitVisaPage() {
       </Section>
 
       {/* ===================== FAMILY ===================== */}
-      <Section tone="alt">
+      <Section tone="paper">
         <SectionHeading eyebrow="Family visits" title="How do you visit family in the UK, or bring a child?" />
         <Prose>
           <ul>
@@ -458,7 +521,7 @@ export default function UkVisitVisaPage() {
       </Section>
 
       {/* ===================== HELP ===================== */}
-      <Section tone="paper">
+      <Section tone="alt">
         <SectionHeading
           eyebrow="Our part"
           title="How do we help with a UK visit visa?"
@@ -493,7 +556,7 @@ export default function UkVisitVisaPage() {
       </Section>
 
       {/* ===================== FAQ ===================== */}
-      <Section tone="alt">
+      <Section tone="paper">
         <SectionHeading eyebrow="Straight answers" title="What else do people ask about the UK visit visa?" />
         <div className="mt-10">
           <FAQ items={FAQS} />
@@ -501,7 +564,7 @@ export default function UkVisitVisaPage() {
       </Section>
 
       {/* ===================== SOURCES ===================== */}
-      <Section tone="paper" size="sm">
+      <Section tone="alt" size="sm">
         <SectionHeading
           eyebrow="Read it at the source"
           title="Where does this information come from?"
@@ -513,7 +576,7 @@ export default function UkVisitVisaPage() {
               GOV.UK: <Out href={SRC.overview}>Standard Visitor visa</Out>, <Out href={SRC.business}>business visits</Out> and <Out href={SRC.child}>visitors under 18</Out>
             </li>
             <li>
-              <Out href={SRC.documents}>Guide to supporting documents</Out> (8 October 2026)
+              <Out href={SRC.documents}>Guide to supporting documents</Out> (8 October 2026), read again with the officers’ guidance on 31 December 2026
             </li>
             <li>
               <Out href={SRC.rules}>Immigration Rules, Appendix V: Visitor</Out> and the <Out href={SRC.guidance}>officers’ guidance</Out>, version 19.0 (10 December
@@ -526,7 +589,7 @@ export default function UkVisitVisaPage() {
               <Out href={S.source}>Home Office visa statistics</Out> ({S.published})
             </li>
             <li>
-              <Out href={SRC.vfs}>VFS Global, UK centres in Pakistan</Out>
+              <Out href={SRC.vfs}>VFS Global, UK centres in Pakistan</Out>, with the Mirpur address and charge read on 1 January 2027
             </li>
           </ul>
         </Prose>
