@@ -15,15 +15,23 @@ import { TURKEY_FEE as F, VISIT_CHECKED, VISIT_SRC as S, rs } from '@/lib/visit-
  * Our own advice: ask in writing, and answer the last refusal first.
  */
 export const metadata: Metadata = {
-  title: { absolute: 'Turkey Visa Price in Pakistan: Fee, Documents, e-Visa' },
+  title: { absolute: 'Turkey Visa Price in Pakistan: Fee, Online Form, PNR' },
   description:
-    'Turkey visit visa from Pakistan: the official price from PKR 52,200, who can get an e-visa, the documents, the 8 visa centres and the rules after a refusal.',
+    'Turkey visa from Pakistan: price from PKR 52,200, the online form and PNR needed from 1 January 2027, documents, who can get an e-visa and the 8 visa centres.',
   alternates: { canonical: '/visit-visa/turkey' },
 };
 
 const PAGE = 'turkey-visit-visa';
 
 const FAQS = [
+  {
+    q: 'What is a PNR for a Turkey visa?',
+    a: 'It is the reference code you get after filling in the online application form on the official visa centre’s website. From 1 January 2027 the centres in Pakistan do not accept a Turkey visa application without one.',
+  },
+  {
+    q: 'Turkey ka visa kitne ka hai?',
+    a: `Pakistani passport par Turkey ka 3 mahine tak ka single entry visa ${rs(F.single3)} ka hai, GST alag hai. 12 mahine ka multiple entry visa ${rs(F.multi12)} ka hai. Fees visa centre par cash mein deni hoti hai aur visa reject hone par wapas nahi milti.`,
+  },
   {
     q: 'What is the Turkey visit visa price in Pakistan?',
     a: `${rs(F.single3)} for a single-entry visa of up to 3 months, before GST. A 12-month multiple-entry visa costs ${rs(F.multi12)}. You pay in cash at the visa centre, and it is not returned if you are refused.`,
@@ -50,7 +58,7 @@ const FAQS = [
   },
   {
     q: 'Do I need an appointment for a Turkey visa?',
-    a: 'Not for a visit visa. Centres take applications from Monday to Friday, 9 am to 3 pm. Everyone aged 12 or over must go in person to give fingerprints.',
+    a: 'Not normally for a visit visa, but you need the online form’s PNR code from 1 January 2027. Centres take applications from Monday to Friday, 9 am to 3 pm. In busy seasons they may ask for appointments. Everyone aged 12 or over must go in person to give fingerprints.',
   },
   {
     q: 'Can I work in Turkey on a visit visa?',
@@ -73,12 +81,32 @@ export default function TurkeyVisitVisaPage() {
         <VisitButtons page={PAGE} country="Turkey" />
       </PageHero>
       <ShortAnswer question="How do you get a Turkey visit visa from Pakistan?">
-        Apply in person at an Anatolia visa centre, 15 days to 3 months before you travel. A single-entry visa costs {rs(F.single3)} plus GST, in cash. You can use the
-        online e-visa instead only if you already hold a valid Schengen, US, UK or Irish visa or residence permit.
+        Fill in the online form and get a PNR code first: it is required from 1 January 2027. Then apply in person at an Anatolia visa centre, 15 days to 3 months before
+        you travel. A single-entry visa costs {rs(F.single3)} plus GST, in cash. The e-visa is only for holders of a valid Schengen, US, UK or Irish visa or permit.
       </ShortAnswer>
       <OnThisPage path="/visit-visa/turkey" />
 
       <Section tone="paper">
+        <SectionHeading eyebrow="New from 1 January 2027" title="Do you need an online form and PNR for a Turkey visa?" />
+        <Prose>
+          <p>
+            Yes. From <strong className="text-ink-900">1 January 2027</strong>, every Turkey visa applicant in Pakistan must fill in the form online before going to a visa
+            centre. The form gives you a reference code, called a PNR. The centre says it will not accept an application without a valid PNR.
+          </p>
+          <ol>
+            <li>Open the official visa centre’s website, Anatolia Travel Services, and choose “Apply online” on its home page.</li>
+            <li>Fill in the form for each person who is travelling, and submit it.</li>
+            <li>Keep the PNR and take it to the centre with your papers.</li>
+          </ol>
+          <p>
+            Go in person as before: you still give fingerprints and pay at the counter. The rule is on the centre’s{' '}
+            <Out href={S.trRules}>important information page</Out>, which we read on 31 December 2026. Use only that site. A copy that asks for money for a PNR is not the
+            official one.
+          </p>
+        </Prose>
+      </Section>
+
+      <Section tone="alt">
         <SectionHeading
           eyebrow="Price"
           title="What is the Turkey visa price in Pakistan?"
@@ -104,7 +132,7 @@ export default function TurkeyVisitVisaPage() {
         </Prose>
       </Section>
 
-      <Section tone="alt">
+      <Section tone="paper">
         <SectionHeading eyebrow="e-Visa or sticker" title="Can Pakistanis get a Turkey e-visa online?" />
         <CompareTable
           caption="Which Turkish visa a Pakistani ordinary passport holder needs"
@@ -124,7 +152,7 @@ export default function TurkeyVisitVisaPage() {
         </Prose>
       </Section>
 
-      <Section tone="paper">
+      <Section tone="alt">
         <SectionHeading
           eyebrow="Documents"
           title="Which documents do you need for a Turkey visit visa?"
@@ -156,7 +184,7 @@ export default function TurkeyVisitVisaPage() {
 
       <MidPagePrompt />
 
-      <Section tone="alt">
+      <Section tone="paper">
         <SectionHeading
           eyebrow="Where to go"
           title="Where do you apply for a Turkey visa in Pakistan?"
@@ -181,7 +209,7 @@ export default function TurkeyVisitVisaPage() {
         </Prose>
       </Section>
 
-      <Section tone="paper">
+      <Section tone="alt">
         <SectionHeading eyebrow="Refusals" title="Can you apply again after a Turkey visa refusal?" />
         <Prose>
           <p>
@@ -202,7 +230,7 @@ export default function TurkeyVisitVisaPage() {
         </div>
       </Section>
 
-      <Section tone="alt">
+      <Section tone="paper">
         <SectionHeading eyebrow="Our part" title="How do we help with a Turkey visit visa?" subtitle="You can apply without us. People come to us when their papers are not simple." />
         <VisitHelp>
           <li>You still go to the visa centre yourself, to give fingerprints and sign.</li>
@@ -210,14 +238,14 @@ export default function TurkeyVisitVisaPage() {
         <OtherVisits path="/visit-visa/turkey" />
       </Section>
 
-      <Section tone="paper">
+      <Section tone="alt">
         <SectionHeading eyebrow="Straight answers" title="What else do people ask about the Turkey visa?" />
         <div className="mt-10">
           <FAQ items={FAQS} />
         </div>
       </Section>
 
-      <Section tone="alt" size="sm">
+      <Section tone="paper" size="sm">
         <SectionHeading eyebrow="Read it at the source" title="Where does this information come from?" subtitle={`We read these on ${VISIT_CHECKED}. If one has changed, follow it, not us.`} />
         <VisitSources>
           <li>
