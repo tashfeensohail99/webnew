@@ -166,7 +166,8 @@ export default async function ProcessingTimesPage() {
         </div>
         <p className="mt-8 max-w-3xl text-ink-600 text-pretty">
           Applying from Pakistan? See the documents, fee and steps for a{' '}
-          <Link href="/canada-visit-visa" className={a}>Canada visit visa from Pakistan</Link>. If you own a business, read about the{' '}
+          <Link href="/canada-visit-visa" className={a}>Canada visit visa from Pakistan</Link>, and{' '}
+          <Link href="/canada-visit-visa/processing-time" className={a}>how its waiting time has moved since 2018</Link>. If you own a business, read about the{' '}
           <Link href="/work-permit-canada" className={a}>C11 work permit</Link>.
         </p>
         <p className="mt-4 max-w-3xl text-ink-600 text-pretty">

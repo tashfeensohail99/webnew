@@ -48,6 +48,38 @@ export const VISIT_SRC = {
   auHelp: 'https://immi.homeaffairs.gov.au/help-support/who-can-help-with-your-application',
 } as const;
 
+/**
+ * Germany (batch 56). Read on 31 December 2026 on the German missions' own site: fees,
+ * waiting lists, document lists and the end of remonstration on 1 July 2025. The €75
+ * long-stay fee is also in section 46 of the Residence Ordinance. RE-CHECK MONTHLY.
+ */
+export const GERMANY_CHECKED = '31 December 2026';
+export const GERMANY_SRC = {
+  general: 'https://pakistan.diplo.de/pk-en/service/2208622-2208622',
+  short: 'https://pakistan.diplo.de/pk-en/service/visa-shortterm-1673126',
+  tourist: 'https://pakistan.diplo.de/pk-en/service/3-tourist-visa-seite-1673122',
+  visitor: 'https://pakistan.diplo.de/pk-en/service/2-visitors-visa-seite-1673128',
+  work: 'https://pakistan.diplo.de/pk-en/service/4-work-jobseeker-1676106',
+  study: 'https://pakistan.diplo.de/pk-en/service/2-study-visa-seite-1676104',
+  karachi: 'https://pakistan.diplo.de/pk-en/vertretungen/generalkonsulat1',
+  bookIslamabad: 'https://service2.diplo.de/rktermin/extern/choose_category.do?locationCode=isla&realmId=108&categoryId=3102&request_locale=en',
+  bookKarachi: 'https://service2.diplo.de/rktermin/extern/choose_realmList.do?locationCode=kara&request_locale=en',
+  videx: 'https://videx.diplo.de/',
+  law20a: 'https://www.gesetze-im-internet.de/aufenthg_2004/__20a.html',
+  law46: 'https://www.gesetze-im-internet.de/aufenthv/__46.html',
+} as const;
+export const GERMANY_FEE = { short: 90, shortChild: 45, long: 75, longChild: 37.5 } as const;
+/**
+ * Visas issued out of visas issued plus not issued, European Commission consulate files:
+ * 2025 Islamabad 7,290 and 2,107, Karachi 7,119 and 2,490; 2024 Islamabad 6,075 and
+ * 2,537, Karachi 7,976 and 3,955.
+ */
+export const GERMANY_RESULT = {
+  all: { applied: '18,792', y2025: '75.8%', y2024: '68.4%' },
+  islamabad: { y2025: '77.6%', y2024: '70.5%' },
+  karachi: { y2025: '74.1%', y2024: '66.9%' },
+} as const;
+
 /** Rupees, before GST. */
 export const TURKEY_FEE = { single3: 52_200, single6: 58_000, single12: 63_800, multi12: 98_600 } as const;
 /** Rupees charged by Spain's centre, before the change announced in late December 2026. */

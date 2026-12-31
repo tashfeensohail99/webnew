@@ -371,10 +371,13 @@ export default function SchengenVisaPakistanPage() {
               : the online application, the host’s invitation and the appeal
             </li>
             <li>
-              <Link href="/blog/germany-spouse-visa-pakistan" className={a}>
+              <Link href="/europe/germany-visa-pakistan" className={a}>
                 Germany
               </Link>
-              : the long-stay visa for a husband or wife
+              : appointments, price and documents, and the{' '}
+              <Link href="/blog/germany-spouse-visa-pakistan" className={a}>
+                visa for a husband or wife
+              </Link>
             </li>
             <li>
               <Link href="/blog/austria-red-white-red-card" className={a}>

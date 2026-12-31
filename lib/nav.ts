@@ -216,6 +216,7 @@ export const NAV: NavGroup[] = [
         heading: 'Visit Canada',
         items: [
           { href: '/canada-visit-visa', label: 'Canada visit visa', status: 'live' },
+          { href: '/canada-visit-visa/processing-time', label: 'Visit visa processing time', status: 'live' },
           { href: '/canada-visa-ratio-pakistan', label: 'Canada visa ratio for Pakistan', status: 'live' },
           { href: '/canada-visa-from-uae', label: 'Applying from the UAE', status: 'live' },
           { href: '/canada-visa-from-saudi-arabia', label: 'Applying from Saudi Arabia', status: 'live' },
@@ -237,6 +238,7 @@ export const NAV: NavGroup[] = [
           { href: '/visit-visa/turkey', label: 'Turkey visit visa', status: 'live' },
           { href: '/visit-visa/australia', label: 'Australia visit visa', status: 'live' },
           { href: '/visit-visa/japan', label: 'Japan visit visa', status: 'live' },
+          { href: '/europe/germany-visa-pakistan', label: 'Germany visa', status: 'live' },
           { href: '/europe/spain-visit-visa-pakistan', label: 'Spain visit visa', status: 'live' },
           { href: '/europe/switzerland-visit-visa-pakistan', label: 'Switzerland visit visa', status: 'live' },
         ],
@@ -252,6 +254,7 @@ export const NAV: NavGroup[] = [
       {
         items: [
           { href: '/canada-visa-refused', label: 'What to do after a refusal', status: 'live' },
+          { href: '/refusals/visitor-visa-appeal', label: 'Visitor visa refused: can you appeal?', status: 'live' },
           { href: '/refusals/gcms-notes', label: 'GCMS notes (the officer’s notes)', status: 'live' },
           { href: '/refusals/reconsideration', label: 'Reconsideration requests', status: 'live' },
           { href: '/refusals/judicial-review', label: 'Judicial review', status: 'live' },

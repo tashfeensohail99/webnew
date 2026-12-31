@@ -330,7 +330,11 @@ export default function VisaRefusedPage() {
           applies to your decision and work out the date.
         </p>
         <p className="mx-auto mt-10 max-w-3xl text-center text-ink-600 text-pretty">
-          Two narrower situations have their own pages:{' '}
+          Refused a visitor visa? Read{' '}
+          <Link href="/refusals/visitor-visa-appeal" className="font-semibold text-accent-500 link-underline">
+            whether you can appeal, and which route fits your letter
+          </Link>
+          . Two narrower situations have their own pages:{' '}
           <Link href="/refusals/reconsideration" className="font-semibold text-accent-500 link-underline">
             asking the office to look again
           </Link>{' '}

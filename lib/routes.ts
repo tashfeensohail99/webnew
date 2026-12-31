@@ -56,6 +56,10 @@ export const ROUTES: Route[] = [
   { path: '/visit-visa/japan', reviewed: '2026-12-28', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
   { path: '/europe/spain-visit-visa-pakistan', reviewed: '2026-12-28', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
   { path: '/europe/switzerland-visit-visa-pakistan', reviewed: '2026-12-28', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  // Batch 56, 31 Dec 2026. Germany's facts are in lib/visit-fees.ts; the time page reads IRCC live; the appeal page rests on IRCC and Federal Court pages.
+  { path: '/europe/germany-visa-pakistan', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
+  { path: '/canada-visit-visa/processing-time', reviewed: '2026-12-31', priority: 0.9, changeFrequency: 'weekly', dataPage: true },
+  { path: '/refusals/visitor-visa-appeal', reviewed: '2026-12-31', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
   { path: '/study-visa-ratio-pakistan', reviewed: '2026-12-16', priority: 0.8, changeFrequency: 'monthly', dataPage: true },
 
   // Trust. The team page is the highest-value page on the site once it has names.

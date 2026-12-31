@@ -239,6 +239,10 @@
    "label": "How much are Canada visa fees from Pakistan?"
   },
   {
+   "id": "how-much-is-the-canada-visit-visa-fee-in-pakistani-rupees",
+   "label": "How much is the Canada visit visa fee in Pakistani rupees?"
+  },
+  {
    "id": "how-long-does-a-canada-visa-take-from-pakistan",
    "label": "How long does a Canada visa take from Pakistan?"
   },
@@ -415,6 +419,32 @@
   {
    "id": "where-does-this-information-come-from",
    "label": "Where does this information come from?"
+  }
+ ],
+ "/canada-visit-visa/processing-time": [
+  {
+   "id": "how-has-the-canada-visit-visa-time-from-pakistan-changed",
+   "label": "How has the Canada visit visa time from Pakistan changed?"
+  },
+  {
+   "id": "when-should-you-apply-for-a-canada-visit-visa",
+   "label": "When should you apply for a Canada visit visa?"
+  },
+  {
+   "id": "how-do-other-canada-applications-from-pakistan-compare",
+   "label": "How do other Canada applications from Pakistan compare?"
+  },
+  {
+   "id": "what-makes-a-canada-visit-visa-take-longer",
+   "label": "What makes a Canada visit visa take longer?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-waiting-time",
+   "label": "What else do people ask about the waiting time?"
+  },
+  {
+   "id": "where-do-these-times-come-from",
+   "label": "Where do these times come from?"
   }
  ],
  "/canadian-immigration-lawyer-pakistan": [
@@ -633,6 +663,48 @@
   {
    "id": "what-else-do-applicants-from-pakistan-ask",
    "label": "What else do applicants from Pakistan ask?"
+  }
+ ],
+ "/europe/germany-visa-pakistan": [
+  {
+   "id": "how-do-you-book-a-germany-visa-appointment-in-islamabad-or-karachi",
+   "label": "How do you book a Germany visa appointment in Islamabad or Karachi?"
+  },
+  {
+   "id": "what-is-the-germany-visa-price-in-pakistan",
+   "label": "What is the Germany visa price in Pakistan?"
+  },
+  {
+   "id": "which-documents-do-you-need-for-a-germany-visit-visa",
+   "label": "Which documents do you need for a Germany visit visa?"
+  },
+  {
+   "id": "how-do-you-apply-for-a-germany-work-visa-from-pakistan",
+   "label": "How do you apply for a Germany work visa from Pakistan?"
+  },
+  {
+   "id": "where-do-you-apply-for-a-germany-study-or-spouse-visa",
+   "label": "Where do you apply for a Germany study or spouse visa?"
+  },
+  {
+   "id": "what-is-the-germany-visa-ratio-from-pakistan",
+   "label": "What is the Germany visa ratio from Pakistan?"
+  },
+  {
+   "id": "what-can-you-do-if-germany-refuses-your-visa",
+   "label": "What can you do if Germany refuses your visa?"
+  },
+  {
+   "id": "how-do-we-help-with-a-germany-visit-visa",
+   "label": "How do we help with a Germany visit visa?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-the-germany-visa",
+   "label": "What else do people ask about the Germany visa?"
+  },
+  {
+   "id": "where-does-this-information-come-from",
+   "label": "Where does this information come from?"
   }
  ],
  "/europe/italy-visa-pakistan": [
@@ -1741,6 +1813,32 @@
   {
    "id": "questions-about-reconsideration",
    "label": "Questions about reconsideration"
+  }
+ ],
+ "/refusals/visitor-visa-appeal": [
+  {
+   "id": "what-can-you-do-instead-of-an-appeal",
+   "label": "What can you do instead of an appeal?"
+  },
+  {
+   "id": "which-route-fits-the-reason-in-your-letter",
+   "label": "Which route fits the reason in your letter?"
+  },
+  {
+   "id": "how-long-does-a-federal-court-review-take",
+   "label": "How long does a Federal Court review take?"
+  },
+  {
+   "id": "what-should-you-do-first-after-a-visitor-visa-refusal",
+   "label": "What should you do first after a visitor visa refusal?"
+  },
+  {
+   "id": "what-else-do-people-ask-about-visitor-visa-refusals",
+   "label": "What else do people ask about visitor visa refusals?"
+  },
+  {
+   "id": "where-does-this-information-come-from",
+   "label": "Where does this information come from?"
   }
  ],
  "/rural-community-immigration": [

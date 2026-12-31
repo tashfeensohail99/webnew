@@ -396,7 +396,11 @@ export default async function VisitVisaPage() {
             </p>
             <p>It leaves out the time you need to give fingerprints. A medical exam or a missing paper can add weeks.</p>
             <p>
-              Nobody can pay to make it faster. You can see how the time has moved since 2018, and the figure for any other country, in our{' '}
+              Nobody can pay to make it faster. See{' '}
+              <Link href="/canada-visit-visa/processing-time" className={textLink}>
+                how the Pakistan time has moved since 2018 and when to apply
+              </Link>
+              , or the figure for any other country in our{' '}
               <Link href="/tools/processing-times" className={textLink}>
                 processing times tool
               </Link>
@@ -507,7 +511,11 @@ export default async function VisitVisaPage() {
               the real reason.
             </p>
             <p>
-              There is no ordinary appeal for a visit visa. You can apply again with a stronger file, or{' '}
+              There is{' '}
+              <Link href="/refusals/visitor-visa-appeal" className={textLink}>
+                no ordinary appeal for a visit visa
+              </Link>
+              . You can apply again with a stronger file, or{' '}
               <Link href="/refusals/judicial-review" className={textLink}>
                 ask the Federal Court to review the decision
               </Link>

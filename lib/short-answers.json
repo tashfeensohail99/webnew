@@ -56,6 +56,10 @@
   "question": "What do you need for a Canada visit visa from Pakistan?"
  },
  {
+  "path": "/canada-visit-visa/processing-time",
+  "question": "How long does a Canada visit visa take from Pakistan?"
+ },
+ {
   "path": "/canadian-immigration-lawyer-pakistan",
   "question": "Who can I legally pay to help with my Canadian immigration application, and how do I check them?"
  },
@@ -74,6 +78,10 @@
  {
   "path": "/europe/denmark-visit-visa",
   "question": "How do I apply for a Denmark visit visa from Pakistan, and why are so many refused?"
+ },
+ {
+  "path": "/europe/germany-visa-pakistan",
+  "question": "How do you get a Germany visa from Pakistan?"
  },
  {
   "path": "/europe/italy-visa-pakistan",
@@ -142,6 +150,10 @@
  {
   "path": "/refusals/reconsideration",
   "question": "What is an IRCC reconsideration request after a refusal?"
+ },
+ {
+  "path": "/refusals/visitor-visa-appeal",
+  "question": "How do you appeal a Canada visitor visa refusal?"
  },
  {
   "path": "/study-in-canada/bringing-family",

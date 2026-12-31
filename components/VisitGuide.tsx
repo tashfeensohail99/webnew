@@ -55,6 +55,7 @@ const OTHERS: [string, string][] = [
   ['/visit-visa/turkey', 'Turkey'],
   ['/visit-visa/japan', 'Japan'],
   ['/europe/schengen-visa-pakistan', 'Schengen countries'],
+  ['/europe/germany-visa-pakistan', 'Germany'],
   ['/europe/spain-visit-visa-pakistan', 'Spain'],
   ['/europe/switzerland-visit-visa-pakistan', 'Switzerland'],
 ];

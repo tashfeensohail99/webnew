@@ -44,6 +44,15 @@ const money = (n: number) => (
   </>
 );
 
+/** Visa fee for each person (capped for five or more) plus the biometrics fee (capped for families). */
+const VISIT_GROUPS: [string, number][] = [
+  ['One person', FEE.visitorVisa + FEE.biometrics],
+  ['A couple', 2 * FEE.visitorVisa + FEE.biometricsFamily],
+  ['A family of three', 3 * FEE.visitorVisa + FEE.biometricsFamily],
+  ['A family of four', 4 * FEE.visitorVisa + FEE.biometricsFamily],
+  ['A family of five or more', FEE.visitorVisaFamily + FEE.biometricsFamily],
+];
+
 const FAQS = [
   {
     q: 'How much is a Canada visit visa from Pakistan?',
@@ -179,8 +188,28 @@ export default function VisaFeesPage() {
         </div>
       </Section>
 
-      {/* ===================== TEMPORARY TIMES ===================== */}
+      {/* ===================== VISIT VISA BY FAMILY SIZE ===================== */}
       <Section tone="alt">
+        <SectionHeading
+          eyebrow="Visit visa"
+          title="How much is the Canada visit visa fee in Pakistani rupees?"
+          subtitle="The visa and biometrics fees together, if everyone has to give fingerprints."
+        />
+        <CompareTable
+          caption="Canada visit visa fee from Pakistan by number of people, in Canadian dollars and rupees"
+          columns={['Who is applying', 'Canadian dollars', 'Rupee guide']}
+          rows={VISIT_GROUPS.map(([label, total]) => ({ label, cells: [<strong key="c" className="text-ink-900">{cad(total)}</strong>, pkr(total)] }))}
+        />
+        <Prose>
+          <p>
+            You pay this whether the visa is for one visit or many, and whether it is approved or refused. The visa centre’s charges are separate. So if someone quotes
+            you several lakh rupees for a “Canada visa”, ask how much of it is this fee.
+          </p>
+        </Prose>
+      </Section>
+
+      {/* ===================== TEMPORARY TIMES ===================== */}
+      <Section tone="paper">
         <SectionHeading
           eyebrow="Processing times"
           title="How long does a Canada visa take from Pakistan?"
@@ -198,7 +227,11 @@ export default function VisaFeesPage() {
         />
         <Prose>
           <p>
-            IRCC says these times are “not a maximum or a guarantee”. They change often, so look at the{' '}
+            See{' '}
+            <Link href="/canada-visit-visa/processing-time" className={a}>
+              how the visit visa time from Pakistan has moved
+            </Link>
+            . IRCC says these times are “not a maximum or a guarantee”. They change often, so look at the{' '}
             <Out href={OFFICIAL.times}>official tool</Out> again before you book anything.
           </p>
           <p>
@@ -216,7 +249,7 @@ export default function VisaFeesPage() {
       </Section>
 
       {/* ===================== PR ===================== */}
-      <Section tone="paper">
+      <Section tone="alt">
         <SectionHeading
           eyebrow="Permanent residence"
           title="What do Canada PR and family sponsorship cost?"
@@ -261,7 +294,7 @@ export default function VisaFeesPage() {
       </Section>
 
       {/* ===================== OTHER COSTS ===================== */}
-      <Section tone="alt">
+      <Section tone="paper">
         <SectionHeading
           eyebrow="Beyond IRCC’s fee"
           title="What else will you pay for in Pakistan?"
@@ -306,7 +339,7 @@ export default function VisaFeesPage() {
       </Section>
 
       {/* ===================== QUOTES ===================== */}
-      <Section tone="paper">
+      <Section tone="alt">
         <SectionHeading
           eyebrow="Before you pay anyone"
           title="Why is the price you were quoted higher than this?"
@@ -340,7 +373,7 @@ export default function VisaFeesPage() {
       </Section>
 
       {/* ===================== SOURCES ===================== */}
-      <Section tone="alt">
+      <Section tone="paper">
         <SectionHeading
           eyebrow="Read it at the source"
           title="What do the official sources say?"
@@ -365,7 +398,7 @@ export default function VisaFeesPage() {
       </Section>
 
       {/* ===================== FAQ ===================== */}
-      <Section tone="paper">
+      <Section tone="alt">
         <SectionHeading eyebrow="Straight answers" title="What else do people ask about Canada visa fees?" />
         <div className="mt-10">
           <FAQ items={FAQS} />
